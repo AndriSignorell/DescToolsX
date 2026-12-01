@@ -29,6 +29,19 @@
 #' Relative weights (survey or design weights) call for `type = 2`,
 #' replication counts for `type = 7`.
 #'
+#' **Harrell-Davis estimator** (`type = "hd"`, unweighted only). Instead of
+#' interpolating between one or two order statistics, the Harrell-Davis
+#' estimator is a weighted average of *all* of them,
+#' \deqn{\hat{Q}(p) = \sum_{i=1}^n W_i\, x_{(i)}, \qquad
+#'   W_i = I_{i/n}(a, b) - I_{(i-1)/n}(a, b),}
+#' with \eqn{I} the regularized incomplete beta function,
+#' \eqn{a = (n+1)p} and \eqn{b = (n+1)(1-p)}. It is the bootstrap
+#' expectation of the sample quantile, smoother and, for continuous data,
+#' usually more efficient than the classical types, especially in small
+#' samples and in the tails. It is not robust in the breakdown sense, as
+#' every observation receives a positive weight. For \eqn{p = 0} and
+#' \eqn{p = 1} the minimum and maximum are returned.
+#'
 #' **Missing values.** `NA` and `NaN` are treated alike, in `x` and in
 #' `weights`; an observation is missing if its value or its weight is.
 #' With `na.rm = FALSE`, a missing observation yields `NA` for every
@@ -56,9 +69,10 @@
 #'   missing weight are removed before the computation
 #' @param names logical; if true, the result has a [names()] attribute. Set
 #'   to `FALSE` for speedup with many `probs`.
-#' @param type an integer selecting the quantile algorithm. Without weights
-#'   one of the nine types of [stats::quantile()] (default 7). With weights
-#'   2 (alias 5) or 7 (default); see Details.
+#' @param type selects the quantile algorithm. Without weights one of the
+#'   nine types of [stats::quantile()] (default 7), or `"hd"` for the
+#'   Harrell-Davis estimator. With weights 2 (alias 5) or 7 (default); see
+#'   Details.
 #' @param digits used only when `names` is true: the precision to use when
 #'   formatting the percentages.
 #'
@@ -73,6 +87,9 @@
 #' Working group on Statistics on Income and Living Conditions (2004).
 #' Common cross-sectional EU indicators based on EU-SILC; the gender pay
 #' gap. *EU-SILC 131-rev/04*, Eurostat.
+#'
+#' Harrell, F. E. and Davis, C. E. (1982). A new distribution-free quantile
+#' estimator. *Biometrika*, 69(3), 635–640. \doi{10.1093/biomet/69.3.635}
 #'
 #' Hyndman, R. J., Fan, Y. (1996). Sample quantiles in statistical
 #' packages. *The American Statistician*, 50(4), 361–365.
@@ -98,6 +115,10 @@
 #' quantileX(x, weights = c(5, 5, 4, 1), type = 7)
 #' quantileX(rep(x, c(5, 5, 4, 1)), type = 7)              # identical
 #'
+#' # Harrell-Davis: a weighted average of all order statistics
+#' quantileX(x, type = "hd")
+#' quantileX(c(1:9, 100), probs = c(0.1, 0.5, 0.9), type = "hd")
+#'
 #' @seealso [medianX()], [iqrX()], [stats::quantile()], [lumen::quantileCI()]
 #'
 #' @family quantile
@@ -120,11 +141,15 @@ quantileX <- function(x, probs = seq(0, 1, 0.25), weights = NULL,
   if (isTRUE(any(probs < 0 | probs > 1)))
     stop("'probs' must be a numeric vector with values in [0,1]")
 
-  if (!(length(type) == 1L && type %in% 1:9))
-    stop("'type' must be an integer between 1 and 9")
+  isHD <- identical(type, "hd")
+  if (!isHD && !(length(type) == 1L && is.numeric(type) && type %in% 1:9))
+    stop("'type' must be an integer between 1 and 9, or \"hd\"")
 
   if (names && length(probs) > 0L)
     stopifnot(is.numeric(digits), digits >= 1)
+
+  if (isHD && !is.null(weights))
+    stop("type = \"hd\" is not implemented for weighted quantiles")
 
   if (!is.null(weights)) {
 
@@ -180,6 +205,13 @@ quantileX <- function(x, probs = seq(0, 1, 0.25), weights = NULL,
     if (!isTRUE(na.rm)) return(naResult())
     x <- x[!miss]
     if (!is.null(weights)) weights <- weights[!miss]
+  }
+
+  if (isHD) {
+    if (!is.numeric(x) && !is.logical(x))
+      stop("'x' must be a numeric vector")
+    return(.quantileXNames(.hdQuantile(as.double(x), probs),
+                           probs, names, digits))
   }
 
   if (is.null(weights))
@@ -280,6 +312,8 @@ quantileX <- function(x, probs = seq(0, 1, 0.25), weights = NULL,
 
 
 # == internal helper functions ================================================
+
+# .hdQuantile() lives in hdQuantile.R, shared byte-for-byte with lumen
 
 # names exactly as stats::quantile() would set them, "" for NA probs included
 .quantileXNames <- function(qs, probs, names, digits) {

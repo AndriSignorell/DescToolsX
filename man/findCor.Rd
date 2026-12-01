@@ -77,7 +77,8 @@ Other assoc.continuous:
 \code{\link[=partialCor]{partialCor()}},
 \code{\link[=pearsonCor]{pearsonCor()}},
 \code{\link[=polychorCor]{polychorCor()}},
-\code{\link[=spearmanCor]{spearmanCor()}}
+\code{\link[=spearmanCor]{spearmanCor()}},
+\code{\link[=winsorCor]{winsorCor()}}
 }
 \concept{assoc.continuous}
 \concept{correlation}

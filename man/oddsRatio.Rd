@@ -219,6 +219,7 @@ Chapman & Hall/CRC.
 \code{\link[stats:confint.glm]{stats::confint.glm()}}
 
 Other effect.size:
+\code{\link[=cliffDelta]{cliffDelta()}},
 \code{\link[=cohenD]{cohenD()}},
 \code{\link[=cohenH]{cohenH()}},
 \code{\link[=etaSq]{etaSq()}},

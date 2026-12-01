@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.967</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +46,22 @@
       <small>Source: <a href="https://github.com/AndriSignorell/DescToolsX/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="desctoolsx-development-version">DescToolsX (development version)<a class="anchor" aria-label="anchor" href="#desctoolsx-development-version"></a></h2>
+<div class="section level3">
+<h3 id="robust-estimators-from-wilcoxs-wrs-functions-development-version">Robust estimators (from Wilcox’s WRS functions)<a class="anchor" aria-label="anchor" href="#robust-estimators-from-wilcoxs-wrs-functions-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/varX.html">varX()</a></code> and <code><a href="../reference/varX.html">sdX()</a></code> gain <code>trim</code>: winsorized variance / SD, cut at the same positions as <code>meanX(trim =)</code>. For matrices and data frames the winsorized covariance matrix.</li>
+<li>
+<code><a href="../reference/meanSE.html">meanSE()</a></code> gains <code>trim</code>: standard error of the trimmed mean (Tukey-McLaughlin), as used by <code>lumen::meanCI(trim =)</code>.</li>
+<li>New <code><a href="../reference/winsorCor.html">winsorCor()</a></code> and <code><a href="../reference/winsorCor.html">percBendCor()</a></code>: winsorized and percentage bend correlation, with bootstrap confidence intervals (percentile by default).</li>
+<li>New <code><a href="../reference/cliffDelta.html">cliffDelta()</a></code>: Cliff’s delta with Cliff’s asymmetric interval, computed in O(n log n).</li>
+<li>
+<code><a href="../reference/cohenD.html">cohenD()</a></code> gains <code>trim</code>: with <code>trim &gt; 0</code> the robust effect size of Algina, Keselman &amp; Penfield (2005), with bootstrap interval.</li>
+<li>
+<code><a href="../reference/quantileX.html">quantileX()</a></code> gains <code>type = "hd"</code>, the Harrell-Davis estimator (also available in <code><a href="../reference/iqrX.html">iqrX()</a></code>).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.945" id="desctoolsx-000945">DescToolsX 0.0.0.945<a class="anchor" aria-label="anchor" href="#desctoolsx-000945"></a></h2>
 <div class="section level3">

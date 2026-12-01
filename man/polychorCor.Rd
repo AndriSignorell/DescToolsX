@@ -115,7 +115,8 @@ Other assoc.continuous:
 \code{\link[=keepSig]{keepSig()}},
 \code{\link[=partialCor]{partialCor()}},
 \code{\link[=pearsonCor]{pearsonCor()}},
-\code{\link[=spearmanCor]{spearmanCor()}}
+\code{\link[=spearmanCor]{spearmanCor()}},
+\code{\link[=winsorCor]{winsorCor()}}
 }
 \concept{assoc.continuous}
 \concept{correlation}

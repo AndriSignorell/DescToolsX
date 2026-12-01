@@ -15,6 +15,26 @@
 #' case, and \eqn{d / \sqrt{1/n_x + 1/n_y}} with \eqn{n_x + n_y - 2}
 #' degrees of freedom in the two-sample case.
 #'
+#' **Robust version** (`trim > 0`, Algina, Keselman & Penfield 2005).
+#' Means are replaced by trimmed means and standard deviations by
+#' winsorized ones, rescaled so that the result estimates Cohen's
+#' \eqn{d} under normality:
+#' \deqn{d_R = c_\gamma\,\frac{\bar{x}_t - \bar{y}_t}{s_{w,pooled}},}
+#' where \eqn{s_{w,pooled}} pools the winsorized variances like the
+#' ordinary ones, and \eqn{c_\gamma} is the standard deviation of a
+#' standard normal variable winsorized at \eqn{\gamma} = `trim`
+#' (\eqn{c_{0.2} = 0.642}). In the one-sample case
+#' \eqn{d_R = c_\gamma \bar{x}_t / s_w}. With normal data \eqn{d_R}
+#' and \eqn{d} agree; a few outliers, which inflate \eqn{s} and hence
+#' shrink \eqn{d}, leave \eqn{d_R} largely untouched. `trim = 0.2` is
+#' the usual choice. The noncentral-\eqn{t} interval does not apply here;
+#' the interval is a bootstrap interval (percentile by default, as
+#' recommended by Algina et al.; resampling within each sample).
+#' Arguments for the bootstrap are passed through `...`: `R` (default
+#' `999`), `type` (`"perc"`, `"basic"`, `"norm"` or `"bca"`), `parallel`
+#' and `ncpus` as in [boot::boot()]. The Hedges correction is not defined
+#' for \eqn{d_R}, so `correct = TRUE` and `trim > 0` cannot be combined.
+#'
 #' `sides` names the side on which the finite bound lies:
 #' `"left"` yields \eqn{[lci, \infty)}, `"right"` yields
 #' \eqn{(-\infty, uci]}. 
@@ -30,8 +50,13 @@
 #'
 #' @param correct logical; whether to apply the Hedges correction. Defaults to
 #' `FALSE`.
+#' @param trim the fraction (0 to < 0.5) of observations trimmed from each
+#' end of each sample. `0` (default) gives Cohen's \eqn{d}, values above 0
+#' the robust effect size of Algina et al. (2005); see Details.
 #' @param na.rm logical. Should missing values be removed? Defaults to
 #' `FALSE`.
+#' @param ... arguments for the bootstrap interval of the robust effect
+#' size (`trim > 0`), see Details. Not used otherwise.
 #'
 #' @name cohenD
 #'
@@ -43,12 +68,14 @@
 #'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #' The magnitude category and pooled standard deviation are stored in the
-#' attributes `magnitude` and `sdPooled`, respectively.
+#' attributes `magnitude` and `sdPooled`, respectively. With `trim > 0`,
+#' `sdPooled` is the rescaled winsorized standard deviation
+#' \eqn{s_{w,pooled} / c_\gamma}, i.e. the robust estimate of \eqn{\sigma}.
 #'
 #' @note
 #' Based on code by William Revelle.
 #'
-#' @seealso [glassDelta()], [meanX()], [varX()]
+#' @seealso [glassDelta()], [cliffDelta()], [meanX()], [varX()]
 #'
 #' @references Cohen, J. (1988) *Statistical power analysis for the
 #' behavioral sciences (2nd ed.)* Academic Press, New York.
@@ -58,6 +85,11 @@
 #'
 #' Smithson, M.J. (2003) *Confidence Intervals, Quantitative Applications
 #' in the Social Sciences Series*, No. 140. Thousand Oaks, CA: Sage. pp. 39-41
+#'
+#' Algina, J., Keselman, H. J. and Penfield, R. D. (2005) An alternative
+#' to Cohen's standardized mean difference effect size: a robust parameter
+#' and confidence interval in the two independent groups case.
+#' *Psychological Methods*, 10, 317-328.
 #'
 #' @examples
 #'
@@ -72,16 +104,41 @@
 #' # one-sided: the finite bound lies on the left
 #' cohenD(x, y, conf.level = 0.95, sides = "left", na.rm = TRUE)
 #'
+#' # robust effect size of Algina, Keselman & Penfield
+#' cohenD(x, y, trim = 0.2, na.rm = TRUE)
+#'
+#' # a single outlier shrinks d, but hardly d_R
+#' set.seed(2)
+#' a <- rnorm(25, mean = 1); b <- rnorm(25)
+#' c(d = cohenD(a, b), dR = cohenD(a, b, trim = 0.2))
+#' a[25] <- 30
+#' c(d = cohenD(a, b), dR = cohenD(a, b, trim = 0.2))
+#'
+#' set.seed(3)
+#' cohenD(a, b, trim = 0.2, conf.level = 0.95, R = 499)
+#'
 #' @rdname cohenD
 #' @family effect.size
 #' @concept effect-size
+#' @concept robust-statistics
 #' @export
 cohenD <- function(x, y = NULL,
                    conf.level = NA, sides = c("two.sided", "left", "right"),
-                   correct = FALSE, 
-                   na.rm = FALSE) {
+                   correct = FALSE, trim = 0,
+                   na.rm = FALSE, ...) {
 
   sides <- match.arg(sides)
+  .checkTrim(trim)
+
+  if (trim > 0) {
+    if (isTRUE(correct))
+      stop("'correct' (Hedges' correction) cannot be combined with 'trim' > 0")
+    return(.akpD(x, y, conf.level = conf.level, sides = sides, trim = trim,
+                 na.rm = na.rm, dots = list(...)))
+  }
+
+  if (...length())
+    stop("arguments in '...' are only used with 'trim' > 0")
 
   if (na.rm) {
     x <- na.omit(x)
@@ -219,4 +276,106 @@ cohenD <- function(x, y = NULL,
   c(lower = toD(unname(ncp[["lci"]])),
     effect = d,
     upper = toD(unname(ncp[["uci"]])))
+}
+
+
+# Robust effect size of Algina, Keselman & Penfield (2005): trimmed means,
+# pooled winsorized variance, rescaled by the winsorized SD of N(0, 1).
+# Identical to Wilcox's akp.effect() (two samples, EQVAR = TRUE) and to
+# D.akp.effect() (one sample) - except that D.akp.effect() always trims
+# the mean by 0.2, whatever 'tr' says.
+.akpD <- function(x, y, conf.level, sides, trim, na.rm, dots) {
+
+  if (!is.na(conf.level) &&
+      (!is.numeric(conf.level) || length(conf.level) != 1L ||
+       conf.level <= 0 || conf.level >= 1))
+    stop("'conf.level' must be a single number in (0, 1), or NA")
+  if (!is.na(conf.level) && sides != "two.sided" && conf.level <= 0.5)
+    stop("one-sided intervals require 'conf.level' > 0.5")
+
+  if (na.rm) {
+    x <- x[!is.na(x)]
+    if (!is.null(y)) y <- y[!is.na(y)]
+  }
+
+  cg <- .winsorNormSD(trim)
+  oneSample <- is.null(y)
+
+  stat <- if (oneSample) {
+    function(x) {
+      sw <- sqrt(.winVar(x, trim))
+      list(d = cg * mean(x, trim = trim) / sw, sd = sw / cg)
+    }
+  } else {
+    function(x, y) {
+      nx <- length(x); ny <- length(y)
+      sw <- sqrt(((nx - 1) * .winVar(x, trim) + (ny - 1) * .winVar(y, trim)) /
+                   (nx + ny - 2))
+      list(d = cg * (mean(x, trim = trim) - mean(y, trim = trim)) / sw,
+           sd = sw / cg)
+    }
+  }
+
+  naRes <- function() {
+    r <- if (is.na(conf.level)) NA_real_ else
+      c(est = NA_real_, lci = NA_real_, uci = NA_real_)
+    attr(r, "magnitude") <- NA_character_
+    attr(r, "sdPooled")  <- NA_real_
+    r
+  }
+
+  if (anyNA(x) || (!oneSample && anyNA(y)) ||
+      length(x) < 2L || (!oneSample && length(y) < 2L))
+    return(naRes())
+
+  x <- as.double(x)
+  if (!oneSample) y <- as.double(y)
+
+  st <- if (oneSample) stat(x) else stat(x, y)
+  d  <- st$d
+  if (!is.finite(d))
+    return(naRes())
+
+  if (is.na(conf.level)) {
+    res <- d
+
+  } else {
+
+    args <- .extractBootArgs(dots, types = c("norm", "basic", "perc", "bca"),
+                             default = "perc")
+    confAdj <- if (sides == "two.sided") conf.level else 2 * conf.level - 1
+
+    if (oneSample) {
+      b <- boot::boot(x, function(v, i) stat(v[i])$d,
+                      R = args$R, sim = "ordinary",
+                      parallel = args$parallel, ncpus = args$ncpus)
+    } else {
+      nx <- length(x)
+      g  <- rep(1:2, c(nx, length(y)))
+      b  <- boot::boot(c(x, y),
+                       function(v, i) stat(v[i[g[i] == 1L]], v[i[g[i] == 2L]])$d,
+                       R = args$R, sim = "ordinary", strata = g,
+                       parallel = args$parallel, ncpus = args$ncpus)
+    }
+
+    # a resample in which a winsorized SD is 0 gives Inf/NaN
+    ok <- is.finite(b$t[, 1L])
+    if (sum(ok) < 2L) {
+      ci <- c(NA_real_, NA_real_)
+    } else {
+      b$t <- b$t[ok, , drop = FALSE]
+      b$R <- sum(ok)
+      ci  <- .bootCIBounds(boot::boot.ci(b, conf = confAdj, type = args$type),
+                           args$type)
+    }
+
+    res <- c(est = d, applySides(ci, sides, lo = -Inf, hi = Inf))
+  }
+
+  attr(res, "magnitude") <-
+    c("negligible", "small", "medium", "large")[
+      findInterval(abs(d), c(0.2, 0.5, 0.8)) + 1]
+  attr(res, "sdPooled") <- st$sd
+
+  res
 }

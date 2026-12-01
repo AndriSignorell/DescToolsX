@@ -12,6 +12,20 @@
 #' version using the denominator \eqn{n}. With frequency weights \eqn{n} is the
 #' sum of the weights.
 #'
+#' **Winsorized variance.** With `trim > 0` the variance is computed after
+#' winsorizing `x`: the \eqn{g = \lfloor \gamma n \rfloor} smallest values
+#' are set to the \eqn{(g+1)}-th smallest, the \eqn{g} largest to the
+#' \eqn{(g+1)}-th largest (\eqn{\gamma} = `trim`). This cuts at the same
+#' positions as `meanX(x, trim = )` and [mean()], so the winsorized
+#' variance is the one belonging to the trimmed mean: it enters its
+#' standard error (see [meanSE()]) and Yuen's test ([lumen::yuenTTest()]).
+#' It estimates the variance of the winsorized distribution, *not*
+#' \eqn{\sigma^2} - under normality and `trim = 0.2` it is about
+#' \eqn{0.41\,\sigma^2}. For matrices and data frames every column is
+#' winsorized separately, which yields the winsorized covariance matrix
+#' (and with [cov2cor()] the matrix of [winsorCor()] values).
+#' `trim` and `weights` cannot be combined.
+#'
 #' These functions return `NA` when there is only one observation and
 #' when `x` has length zero. With weights, "one observation" means a total
 #' weight of at most 1.
@@ -45,6 +59,9 @@
 #' `x`, interpreted as frequency (replication) weights (see Details).
 #' Missing weights are treated like missing values in `x`.
 #' Weights are supported for vector input only.
+#' @param trim the fraction (0 to < 0.5) of observations to be winsorized at
+#' each end of `x` before the variance is computed. Default is `0`
+#' (ordinary variance). See Details.
 #' @param na.rm logical. Should missing values be removed? With weights,
 #' observations are dropped if `x` or the weight is missing.
 #' @param breaks breaks for calculating the variance for classified data as
@@ -95,6 +112,12 @@
 #' sqrt(cov.wt(cbind(1:3), wt=rep(1/3, 3))$cov)   # 1
 #'
 #'
+#' # winsorized variance: the outlier is pulled in to the next value
+#' x <- c(2.1, 2.5, 2.7, 3.0, 3.1, 3.4, 3.6, 3.9, 4.2, 25)
+#' varX(x)
+#' varX(x, trim = 0.1)
+#' sdX(x, trim = 0.2)
+#'
 #' # Variance for frequency tables
 #' varX(freq(as.table(c(6,16,24,25,17))),
 #'           breaks=c(0, 10, 20, 30, 40, 50))
@@ -104,10 +127,11 @@
 #'
 #' @family dispersion
 #' @concept dispersion
+#' @concept robust-statistics
 #'
 #' @export
 sdX <- function (x, estimator = c("unbiased", "ml"),
-                 weights = NULL, na.rm = FALSE, ...) {
+                 weights = NULL, trim = 0, na.rm = FALSE, ...) {
 
   # classified data: everything is handled by the Freq method, the
   # arguments of which are passed through the dots (breaks= in particular)
@@ -115,7 +139,8 @@ sdX <- function (x, estimator = c("unbiased", "ml"),
     return(sqrt(varX(x, ...)))
 
   sqrt(varX(if (is.vector(x) || is.factor(x)) x else as.double(x),
-            estimator = estimator, weights = weights, na.rm = na.rm, ...))
+            estimator = estimator, weights = weights, trim = trim,
+            na.rm = na.rm, ...))
 }
 
 
@@ -129,9 +154,13 @@ varX <- function (x, ...)
 #' @rdname varX
 #' @export
 varX.default <- function(x, estimator = c("unbiased", "ml"),
-                         weights = NULL, na.rm = FALSE, ...) {
+                         weights = NULL, trim = 0, na.rm = FALSE, ...) {
 
   estimator <- match.arg(estimator)
+  .checkTrim(trim)
+
+  if (trim > 0 && !is.null(weights))
+    stop("'trim' and 'weights' cannot be used together.")
 
   ## matrix / data frame: return the covariance matrix, do not subset
   ## (x[ok] would silently drop dim and turn the result into a scalar)
@@ -139,6 +168,18 @@ varX.default <- function(x, estimator = c("unbiased", "ml"),
 
     if (!is.null(weights))
       stop("Weights are not supported for matrix or data frame input.")
+
+    if (trim > 0) {
+      # winsorize on the rows var() will use: complete cases with na.rm,
+      # all rows otherwise. A column with NA is left alone - var() then
+      # returns NA for it, as without trim.
+      x <- as.matrix(x)
+      if (na.rm)
+        x <- x[stats::complete.cases(x), , drop = FALSE]
+      for (j in seq_len(ncol(x)))
+        if (!anyNA(x[, j]))
+          x[, j] <- .winsorTrim(x[, j], trim)
+    }
 
     res <- var(x, na.rm = na.rm)
 
@@ -169,6 +210,14 @@ varX.default <- function(x, estimator = c("unbiased", "ml"),
 
   ## Weights?
   if (is.null(weights)) {
+
+    # NA without na.rm gives NA - checked here, because winsorizing needs
+    # complete data
+    if (trim > 0) {
+      if (anyNA(x))
+        return(NA_real_)
+      x <- .winsorTrim(as.double(x), trim)
+    }
 
     res <- var(x = x, na.rm = na.rm)
 

@@ -168,6 +168,7 @@ Rothman, K. J., Greenland, S., & Lash, T. L. (2008).
 }
 \seealso{
 Other effect.size:
+\code{\link[=cliffDelta]{cliffDelta()}},
 \code{\link[=cohenD]{cohenD()}},
 \code{\link[=cohenH]{cohenH()}},
 \code{\link[=etaSq]{etaSq()}},

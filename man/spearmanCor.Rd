@@ -95,7 +95,8 @@ Other assoc.continuous:
 \code{\link[=keepSig]{keepSig()}},
 \code{\link[=partialCor]{partialCor()}},
 \code{\link[=pearsonCor]{pearsonCor()}},
-\code{\link[=polychorCor]{polychorCor()}}
+\code{\link[=polychorCor]{polychorCor()}},
+\code{\link[=winsorCor]{winsorCor()}}
 }
 \concept{assoc.continuous}
 \concept{correlation}

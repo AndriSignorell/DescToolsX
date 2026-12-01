@@ -4,14 +4,17 @@
 \alias{meanSE}
 \title{Standard Error of Mean}
 \usage{
-meanSE(x, sd = NULL, na.rm = FALSE)
+meanSE(x, sd = NULL, trim = 0, na.rm = FALSE)
 }
 \arguments{
 \item{x}{a non-empty numeric vector of data values}
 
 \item{sd}{the standard deviation of \code{x}. If supplied, it is interpreted
 as the population standard deviation. If \code{NULL} (default), the sample
-standard deviation \code{sd(x)} is used.}
+standard deviation \code{sd(x)} is used. Cannot be combined with \code{trim}.}
+
+\item{trim}{the fraction (0 to < 0.5) of observations trimmed from each
+end for the trimmed mean whose standard error is wanted. Default \code{0}.}
 
 \item{na.rm}{logical. Should missing values be removed? Defaults to
 \code{FALSE}.}
@@ -20,12 +23,19 @@ standard deviation \code{sd(x)} is used.}
 the standard error as a numeric scalar
 }
 \description{
-Calculates the standard error of mean.
+Calculates the standard error of the (trimmed) mean.
 }
 \details{
 \code{meanSE()} calculates the standard error of the mean defined as:
 \deqn{\frac{\sigma}{\sqrt{n}}} \eqn{\sigma} being standard deviation of
 \code{x} and n the length of \code{x}.
+
+With \code{trim > 0} the standard error of the trimmed mean
+\code{meanX(x, trim = trim)} is returned (Tukey & McLaughlin 1963):
+\deqn{\frac{s_w}{(1 - 2\gamma)\sqrt{n}}}
+where \eqn{s_w} is the winsorized standard deviation
+\code{sdX(x, trim = trim)} and \eqn{\gamma} = \code{trim}. This is the standard
+error used by \code{\link[lumen:meanCI]{lumen::meanCI()}} with \code{trim} and by Wilcox (2022).
 }
 \examples{
 
@@ -34,7 +44,18 @@ meanSE(Pizza$price, na.rm=TRUE)
 # evaluate data.frame
 sapply(Pizza[, 1:4], meanSE, na.rm=TRUE)
 
+# standard error of the 20\% trimmed mean
+meanSE(Pizza$price, trim = 0.2, na.rm=TRUE)
 
+
+}
+\references{
+Tukey, J. W. and McLaughlin, D. H. (1963) Less vulnerable confidence
+and significance procedures for location based on a single sample:
+Trimming/Winsorization 1. \emph{Sankhya A}, 25, 331-352.
+
+Wilcox, R. R. (2022) \emph{Introduction to Robust Estimation and Hypothesis
+Testing}, 5th ed. Academic Press.
 }
 \seealso{
 \link[lumen:meanCI]{lumen::meanCI}
@@ -48,3 +69,4 @@ Other dispersion:
 \code{\link[=varX]{varX()}}
 }
 \concept{dispersion}
+\concept{robust-statistics}

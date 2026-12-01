@@ -129,6 +129,7 @@ Psychological Methods 8(4), 434-447.
 \code{\link[=aov]{aov()}}, \code{\link[=anova]{anova()}}, \code{\link[car:Anova]{car::Anova()}}
 
 Other effect.size:
+\code{\link[=cliffDelta]{cliffDelta()}},
 \code{\link[=cohenD]{cohenD()}},
 \code{\link[=cohenH]{cohenH()}},
 \code{\link[=glassDelta]{glassDelta()}},

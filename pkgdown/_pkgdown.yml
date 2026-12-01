@@ -131,6 +131,7 @@ reference:
   - keepSig
   - pearsonCor
   - spearmanCor
+  - winsorCor
 
 - title: Agreement & Reliability
   desc: >
@@ -163,6 +164,7 @@ reference:
   - cohenD
   - etaSq
   - glassDelta
+  - cliffDelta
   # binary.outcome -- Binary effect measures
   - cohenH
   - oddsRatio

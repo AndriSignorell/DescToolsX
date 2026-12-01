@@ -7,11 +7,25 @@
 \alias{varX.Freq}
 \title{(Weighted) Variance and Standard Deviation}
 \usage{
-sdX(x, estimator = c("unbiased", "ml"), weights = NULL, na.rm = FALSE, ...)
+sdX(
+  x,
+  estimator = c("unbiased", "ml"),
+  weights = NULL,
+  trim = 0,
+  na.rm = FALSE,
+  ...
+)
 
 varX(x, ...)
 
-\method{varX}{default}(x, estimator = c("unbiased", "ml"), weights = NULL, na.rm = FALSE, ...)
+\method{varX}{default}(
+  x,
+  estimator = c("unbiased", "ml"),
+  weights = NULL,
+  trim = 0,
+  na.rm = FALSE,
+  ...
+)
 
 \method{varX}{Freq}(x, breaks, estimator = c("unbiased", "ml"), ...)
 }
@@ -27,6 +41,10 @@ Gaussian distribution (denominator \eqn{n}).}
 \code{x}, interpreted as frequency (replication) weights (see Details).
 Missing weights are treated like missing values in \code{x}.
 Weights are supported for vector input only.}
+
+\item{trim}{the fraction (0 to < 0.5) of observations to be winsorized at
+each end of \code{x} before the variance is computed. Default is \code{0}
+(ordinary variance). See Details.}
 
 \item{na.rm}{logical. Should missing values be removed? With weights,
 observations are dropped if \code{x} or the weight is missing.}
@@ -56,6 +74,20 @@ as "Bessel's correction") which gives an unbiased estimator of the
 (co)variance for i.i.d. observations.\cr \code{"ml"} yields the biased
 version using the denominator \eqn{n}. With frequency weights \eqn{n} is the
 sum of the weights.
+
+\strong{Winsorized variance.} With \code{trim > 0} the variance is computed after
+winsorizing \code{x}: the \eqn{g = \lfloor \gamma n \rfloor} smallest values
+are set to the \eqn{(g+1)}-th smallest, the \eqn{g} largest to the
+\eqn{(g+1)}-th largest (\eqn{\gamma} = \code{trim}). This cuts at the same
+positions as \code{meanX(x, trim = )} and \code{\link[=mean]{mean()}}, so the winsorized
+variance is the one belonging to the trimmed mean: it enters its
+standard error (see \code{\link[=meanSE]{meanSE()}}) and Yuen's test (\code{\link[lumen:yuenTTest]{lumen::yuenTTest()}}).
+It estimates the variance of the winsorized distribution, \emph{not}
+\eqn{\sigma^2} - under normality and \code{trim = 0.2} it is about
+\eqn{0.41\,\sigma^2}. For matrices and data frames every column is
+winsorized separately, which yields the winsorized covariance matrix
+(and with \code{\link[=cov2cor]{cov2cor()}} the matrix of \code{\link[=winsorCor]{winsorCor()}} values).
+\code{trim} and \code{weights} cannot be combined.
 
 These functions return \code{NA} when there is only one observation and
 when \code{x} has length zero. With weights, "one observation" means a total
@@ -109,6 +141,12 @@ sdX(1:3, weights=rep(4/3, 3))     # 0.942809, four observations
 sqrt(cov.wt(cbind(1:3), wt=rep(1/3, 3))$cov)   # 1
 
 
+# winsorized variance: the outlier is pulled in to the next value
+x <- c(2.1, 2.5, 2.7, 3.0, 3.1, 3.4, 3.6, 3.9, 4.2, 25)
+varX(x)
+varX(x, trim = 0.1)
+sdX(x, trim = 0.2)
+
 # Variance for frequency tables
 varX(freq(as.table(c(6,16,24,25,17))),
           breaks=c(0, 10, 20, 30, 40, 50))
@@ -133,3 +171,4 @@ Other dispersion:
 \code{\link[=rangeX]{rangeX()}}
 }
 \concept{dispersion}
+\concept{robust-statistics}

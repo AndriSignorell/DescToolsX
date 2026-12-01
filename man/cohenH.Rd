@@ -103,6 +103,7 @@ Sciences (2nd ed.). Lawrence Erlbaum Associates.
 }
 \seealso{
 Other effect.size:
+\code{\link[=cliffDelta]{cliffDelta()}},
 \code{\link[=cohenD]{cohenD()}},
 \code{\link[=etaSq]{etaSq()}},
 \code{\link[=glassDelta]{glassDelta()}},

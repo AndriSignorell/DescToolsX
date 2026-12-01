@@ -97,7 +97,8 @@ Other assoc.continuous:
 \code{\link[=keepSig]{keepSig()}},
 \code{\link[=pearsonCor]{pearsonCor()}},
 \code{\link[=polychorCor]{polychorCor()}},
-\code{\link[=spearmanCor]{spearmanCor()}}
+\code{\link[=spearmanCor]{spearmanCor()}},
+\code{\link[=winsorCor]{winsorCor()}}
 }
 \concept{assoc.continuous}
 \concept{association-measure}
