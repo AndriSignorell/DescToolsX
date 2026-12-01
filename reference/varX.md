@@ -9,12 +9,26 @@ variance (which is a biased estimator for the sample variance).
 ## Usage
 
 ``` r
-sdX(x, estimator = c("unbiased", "ml"), weights = NULL, na.rm = FALSE, ...)
+sdX(
+  x,
+  estimator = c("unbiased", "ml"),
+  weights = NULL,
+  trim = 0,
+  na.rm = FALSE,
+  ...
+)
 
 varX(x, ...)
 
 # Default S3 method
-varX(x, estimator = c("unbiased", "ml"), weights = NULL, na.rm = FALSE, ...)
+varX(
+  x,
+  estimator = c("unbiased", "ml"),
+  weights = NULL,
+  trim = 0,
+  na.rm = FALSE,
+  ...
+)
 
 # S3 method for class 'Freq'
 varX(x, breaks, estimator = c("unbiased", "ml"), ...)
@@ -39,6 +53,12 @@ varX(x, breaks, estimator = c("unbiased", "ml"), ...)
   interpreted as frequency (replication) weights (see Details). Missing
   weights are treated like missing values in `x`. Weights are supported
   for vector input only.
+
+- trim:
+
+  the fraction (0 to \< 0.5) of observations to be winsorized at each
+  end of `x` before the variance is computed. Default is `0` (ordinary
+  variance). See Details.
 
 - na.rm:
 
@@ -72,6 +92,23 @@ Using estimator `"unbiased"` the denominator \\n - 1\\ is used (known as
 (co)variance for i.i.d. observations.  
 `"ml"` yields the biased version using the denominator \\n\\. With
 frequency weights \\n\\ is the sum of the weights.
+
+**Winsorized variance.** With `trim > 0` the variance is computed after
+winsorizing `x`: the \\g = \lfloor \gamma n \rfloor\\ smallest values
+are set to the \\(g+1)\\-th smallest, the \\g\\ largest to the
+\\(g+1)\\-th largest (\\\gamma\\ = `trim`). This cuts at the same
+positions as `meanX(x, trim = )` and
+[`mean()`](https://rdrr.io/r/base/mean.html), so the winsorized variance
+is the one belonging to the trimmed mean: it enters its standard error
+(see [`meanSE()`](meanSE.md)) and Yuen's test
+([`lumen::yuenTTest()`](https://andrisignorell.github.io/lumen/reference/yuenTTest.html)).
+It estimates the variance of the winsorized distribution, *not*
+\\\sigma^2\\ - under normality and `trim = 0.2` it is about
+\\0.41\\\sigma^2\\. For matrices and data frames every column is
+winsorized separately, which yields the winsorized covariance matrix
+(and with [`cov2cor()`](https://rdrr.io/r/stats/cor.html) the matrix of
+[`winsorCor()`](winsorCor.md) values). `trim` and `weights` cannot be
+combined.
 
 These functions return `NA` when there is only one observation and when
 `x` has length zero. With weights, "one observation" means a total
@@ -161,6 +198,15 @@ sqrt(cov.wt(cbind(1:3), wt=rep(1/3, 3))$cov)   # 1
 #>      [,1]
 #> [1,]    1
 
+
+# winsorized variance: the outlier is pulled in to the next value
+x <- c(2.1, 2.5, 2.7, 3.0, 3.1, 3.4, 3.6, 3.9, 4.2, 25)
+varX(x)
+#> [1] 48.07833
+varX(x, trim = 0.1)
+#> [1] 0.4276667
+sdX(x, trim = 0.2)
+#> [1] 0.515213
 
 # Variance for frequency tables
 varX(freq(as.table(c(6,16,24,25,17))),

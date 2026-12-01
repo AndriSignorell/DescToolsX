@@ -118,9 +118,9 @@ Software*, 20(8), 1-24.
 
 ## See also
 
-Other effect.size: [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md),
-[`etaSq()`](etaSq.md), [`oddsRatio()`](oddsRatio.md),
-[`relRisk()`](relRisk.md)
+Other effect.size: [`cliffDelta()`](cliffDelta.md),
+[`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
+[`oddsRatio()`](oddsRatio.md), [`relRisk()`](relRisk.md)
 
 ## Examples
 

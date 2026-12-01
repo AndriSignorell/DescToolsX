@@ -21,7 +21,7 @@ deviation following the same logic."><meta property="og:image" content="/logo.pn
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.968</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,12 +65,26 @@ deviation following the same logic.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">sdX</span><span class="op">(</span><span class="va">x</span>, estimator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unbiased"</span>, <span class="st">"ml"</span><span class="op">)</span>, weights <span class="op">=</span> <span class="cn">NULL</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">sdX</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  estimator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unbiased"</span>, <span class="st">"ml"</span><span class="op">)</span>,</span>
+<span>  weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  trim <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">varX</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Default S3 method</span></span>
-<span><span class="fu">varX</span><span class="op">(</span><span class="va">x</span>, estimator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unbiased"</span>, <span class="st">"ml"</span><span class="op">)</span>, weights <span class="op">=</span> <span class="cn">NULL</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">varX</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  estimator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unbiased"</span>, <span class="st">"ml"</span><span class="op">)</span>,</span>
+<span>  weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  trim <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'Freq'</span></span>
 <span><span class="fu">varX</span><span class="op">(</span><span class="va">x</span>, <span class="va">breaks</span>, estimator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unbiased"</span>, <span class="st">"ml"</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
@@ -96,6 +110,12 @@ Gaussian distribution (denominator \(n\)).</p></dd>
 <code>x</code>, interpreted as frequency (replication) weights (see Details).
 Missing weights are treated like missing values in <code>x</code>.
 Weights are supported for vector input only.</p></dd>
+
+
+<dt id="arg-trim">trim<a class="anchor" aria-label="anchor" href="#arg-trim"></a></dt>
+<dd><p>the fraction (0 to &lt; 0.5) of observations to be winsorized at
+each end of <code>x</code> before the variance is computed. Default is <code>0</code>
+(ordinary variance). See Details.</p></dd>
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
@@ -131,6 +151,19 @@ as "Bessel's correction") which gives an unbiased estimator of the
 (co)variance for i.i.d. observations.<br><code>"ml"</code> yields the biased
 version using the denominator \(n\). With frequency weights \(n\) is the
 sum of the weights.</p>
+<p><strong>Winsorized variance.</strong> With <code>trim &gt; 0</code> the variance is computed after
+winsorizing <code>x</code>: the \(g = \lfloor \gamma n \rfloor\) smallest values
+are set to the \((g+1)\)-th smallest, the \(g\) largest to the
+\((g+1)\)-th largest (\(\gamma\) = <code>trim</code>). This cuts at the same
+positions as <code>meanX(x, trim = )</code> and <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, so the winsorized
+variance is the one belonging to the trimmed mean: it enters its
+standard error (see <code><a href="meanSE.html">meanSE()</a></code>) and Yuen's test (<code><a href="https://andrisignorell.github.io/lumen/reference/yuenTTest.html" class="external-link">lumen::yuenTTest()</a></code>).
+It estimates the variance of the winsorized distribution, <em>not</em>
+\(\sigma^2\) - under normality and <code>trim = 0.2</code> it is about
+\(0.41\,\sigma^2\). For matrices and data frames every column is
+winsorized separately, which yields the winsorized covariance matrix
+(and with <code><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cov2cor()</a></code> the matrix of <code><a href="winsorCor.html">winsorCor()</a></code> values).
+<code>trim</code> and <code>weights</code> cannot be combined.</p>
 <p>These functions return <code>NA</code> when there is only one observation and
 when <code>x</code> has length zero. With weights, "one observation" means a total
 weight of at most 1.</p>
@@ -214,6 +247,15 @@ New S Language</em>.  Wadsworth &amp; Brooks/Cole.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      [,1]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1,]    1</span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># winsorized variance: the outlier is pulled in to the next value</span></span></span>
+<span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.1</span>, <span class="fl">2.5</span>, <span class="fl">2.7</span>, <span class="fl">3.0</span>, <span class="fl">3.1</span>, <span class="fl">3.4</span>, <span class="fl">3.6</span>, <span class="fl">3.9</span>, <span class="fl">4.2</span>, <span class="fl">25</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">varX</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 48.07833</span>
+<span class="r-in"><span><span class="fu">varX</span><span class="op">(</span><span class="va">x</span>, trim <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.4276667</span>
+<span class="r-in"><span><span class="fu">sdX</span><span class="op">(</span><span class="va">x</span>, trim <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.515213</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Variance for frequency tables</span></span></span>
 <span class="r-in"><span><span class="fu">varX</span><span class="op">(</span><span class="fu"><a href="freq.html">freq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">as.table</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">6</span>,<span class="fl">16</span>,<span class="fl">24</span>,<span class="fl">25</span>,<span class="fl">17</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span></span>

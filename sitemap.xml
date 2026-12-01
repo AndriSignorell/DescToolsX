@@ -27,6 +27,7 @@
 <url><loc>/reference/cStat.html</loc></url>
 <url><loc>/reference/ccc.html</loc></url>
 <url><loc>/reference/chainedIndex.html</loc></url>
+<url><loc>/reference/cliffDelta.html</loc></url>
 <url><loc>/reference/coefVar.html</loc></url>
 <url><loc>/reference/cohenD.html</loc></url>
 <url><loc>/reference/cohenH.html</loc></url>
@@ -128,6 +129,7 @@
 <url><loc>/reference/tukeyBiweight.html</loc></url>
 <url><loc>/reference/uncertCoef.html</loc></url>
 <url><loc>/reference/varX.html</loc></url>
+<url><loc>/reference/winsorCor.html</loc></url>
 <url><loc>/reference/yeoJohnson.html</loc></url>
 <url><loc>/reference/yule.html</loc></url>
 <url><loc>/reference/zodiac.html</loc></url>

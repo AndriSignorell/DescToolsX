@@ -155,6 +155,8 @@ tools.
 - [`pearsonCor()`](pearsonCor.md) : Confidence Intervals for Pearson
   Correlation
 - [`spearmanCor()`](spearmanCor.md) : Spearman Rank Correlation
+- [`winsorCor()`](winsorCor.md) [`percBendCor()`](winsorCor.md) :
+  Winsorized and Percentage Bend Correlation
 
 ## Agreement & Reliability
 
@@ -192,6 +194,7 @@ Standardized effects, ANOVA effects, odds ratios, and relative risks.
 - [`etaSq()`](etaSq.md) [`aovlDetails()`](etaSq.md)
   [`aovlErrorTerms()`](etaSq.md) : Effect Size Calculations for ANOVAs
 - [`glassDelta()`](glassDelta.md) : Glass' Delta Effect Size
+- [`cliffDelta()`](cliffDelta.md) : Cliff's Delta
 - [`cohenH()`](cohenH.md) : Cohen's h for a 2x2 Table
 - [`oddsRatio()`](oddsRatio.md)
   [`print(`*`<OddsRatio>`*`)`](oddsRatio.md) : Compute Odds Ratios

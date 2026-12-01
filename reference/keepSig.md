@@ -73,7 +73,7 @@ matrix with the same dimensions and dimnames as `m`, with `NA` wherever
 Other assoc.continuous: [`findCor()`](findCor.md),
 [`hoeffdingD()`](hoeffdingD.md), [`partialCor()`](partialCor.md),
 [`pearsonCor()`](pearsonCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md)
+[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
 
 ## Examples
 

@@ -85,7 +85,7 @@ standards.
 Other assoc.continuous: [`findCor()`](findCor.md),
 [`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),
 [`partialCor()`](partialCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md)
+[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
 
 ## Examples
 

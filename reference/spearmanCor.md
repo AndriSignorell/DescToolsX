@@ -91,7 +91,7 @@ Wiley
 Other assoc.continuous: [`findCor()`](findCor.md),
 [`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),
 [`partialCor()`](partialCor.md), [`pearsonCor()`](pearsonCor.md),
-[`polychorCor()`](polychorCor.md)
+[`polychorCor()`](polychorCor.md), [`winsorCor()`](winsorCor.md)
 
 ## Examples
 

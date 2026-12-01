@@ -1,5 +1,29 @@
 # Changelog
 
+## DescToolsX (development version)
+
+### Robust estimators (from Wilcox’s WRS functions)
+
+- [`varX()`](../reference/varX.md) and [`sdX()`](../reference/varX.md)
+  gain `trim`: winsorized variance / SD, cut at the same positions as
+  `meanX(trim =)`. For matrices and data frames the winsorized
+  covariance matrix.
+- [`meanSE()`](../reference/meanSE.md) gains `trim`: standard error of
+  the trimmed mean (Tukey-McLaughlin), as used by
+  `lumen::meanCI(trim =)`.
+- New [`winsorCor()`](../reference/winsorCor.md) and
+  [`percBendCor()`](../reference/winsorCor.md): winsorized and
+  percentage bend correlation, with bootstrap confidence intervals
+  (percentile by default).
+- New [`cliffDelta()`](../reference/cliffDelta.md): Cliff’s delta with
+  Cliff’s asymmetric interval, computed in O(n log n).
+- [`cohenD()`](../reference/cohenD.md) gains `trim`: with `trim > 0` the
+  robust effect size of Algina, Keselman & Penfield (2005), with
+  bootstrap interval.
+- [`quantileX()`](../reference/quantileX.md) gains `type = "hd"`, the
+  Harrell-Davis estimator (also available in
+  [`iqrX()`](../reference/iqrX.md)).
+
 ## DescToolsX 0.0.0.945
 
 ### New features

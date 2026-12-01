@@ -89,7 +89,7 @@ solution.
 Other assoc.continuous: [`hoeffdingD()`](hoeffdingD.md),
 [`keepSig()`](keepSig.md), [`partialCor()`](partialCor.md),
 [`pearsonCor()`](pearsonCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md)
+[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
 
 ## Examples
 

@@ -179,7 +179,7 @@ statistics. *Annals of Statistics* **20**, 655-674.
 Other assoc.continuous: [`findCor()`](findCor.md),
 [`keepSig()`](keepSig.md), [`partialCor()`](partialCor.md),
 [`pearsonCor()`](pearsonCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md)
+[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
 
 ## Examples
 

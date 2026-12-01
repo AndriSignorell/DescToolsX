@@ -100,7 +100,8 @@ Cohen J (1988). Statistical Power Analysis for the Behavioral Sciences
 
 ## See also
 
-Other effect.size: [`cohenD()`](cohenD.md), [`etaSq()`](etaSq.md),
+Other effect.size: [`cliffDelta()`](cliffDelta.md),
+[`cohenD()`](cohenD.md), [`etaSq()`](etaSq.md),
 [`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
 [`relRisk()`](relRisk.md)
 

@@ -234,51 +234,51 @@ cbind(year = year(d), isoYear = isoYear(d), week = week(d))
 
 # month: numeric, abbreviated, full name
 month(x)
-#> [1] 11
+#> [1] 12
 month(x, fmt = "mm",  lang = "en")
-#> [1] Nov
+#> [1] Dec
 #> 12 Levels: Jan < Feb < Mar < Apr < May < Jun < Jul < Aug < Sep < ... < Dec
 month(x, fmt = "mm",  lang = "local")
-#> [1] Nov
+#> [1] Dec
 #> 12 Levels: Jan < Feb < Mar < Apr < May < Jun < Jul < Aug < Sep < ... < Dec
 month(x, fmt = "mmm", lang = "en")
-#> [1] November
+#> [1] December
 #> 12 Levels: January < February < March < April < May < June < ... < December
 month(x, fmt = "mmm", lang = "local")
-#> [1] November
+#> [1] December
 #> 12 Levels: January < February < March < April < May < June < ... < December
 
 week(x)
-#> [1] 48
+#> [1] 49
 week(x, method = "us")
-#> [1] 47
+#> [1] 48
 
 # day is both readable and writable
 day(x)
-#> [1] 23
+#> [1] 1
 day(x) <- 20
 x
-#> [1] "2026-11-20"
+#> [1] "2026-12-20"
 
 # weekday: numeric, abbreviated, full name
 weekday(x)
-#> [1] 5
+#> [1] 7
 weekday(x, fmt = "dd",  lang = "en")
-#> [1] Fri
+#> [1] Sun
 #> Levels: Mon < Tue < Wed < Thu < Fri < Sat < Sun
 weekday(x, fmt = "ddd", lang = "local")
-#> [1] Friday
+#> [1] Sunday
 #> 7 Levels: Monday < Tuesday < Wednesday < Thursday < Friday < ... < Sunday
 
 dayOfYear(x)
-#> [1] 324
+#> [1] 354
 yearWeek(x)
-#> [1] 202647
+#> [1] 202651
 yearMonth(x)
-#> [1] 202611
+#> [1] 202612
 
 isWeekend(x)
-#> [1] FALSE
+#> [1] TRUE
 isLeapYear(x)
 #> [1] FALSE
 isLeapYear(2000L)
@@ -286,7 +286,7 @@ isLeapYear(2000L)
 
 # month names for a weekly time sequence
 month(seq(Sys.Date(), Sys.Date() + 150, by = "weeks"), fmt = "mm")
-#>  [1] Nov Nov Dec Dec Dec Dec Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Mar
+#>  [1] Dec Dec Dec Dec Dec Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Mar Apr
 #> [20] Apr Apr Apr
 #> 12 Levels: Jan < Feb < Mar < Apr < May < Jun < Jul < Aug < Sep < ... < Dec
 
@@ -296,7 +296,7 @@ lastDayOfMonth(as.Date(c("2014-10-12", "2013-01-31", "2011-12-05")))
 
 # days in month / year
 daysInMonth(x)
-#> [1] 30
+#> [1] 31
 daysInYear(x)
 #> [1] 365
 

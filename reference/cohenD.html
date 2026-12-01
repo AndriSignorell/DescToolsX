@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.968</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,9 @@
 <span>  conf.level <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  sides <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span>,</span>
 <span>  correct <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  trim <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -91,9 +93,20 @@ interval (one of <code>"two.sided"</code> (default), <code>"left"</code> or
 <code>FALSE</code>.</p></dd>
 
 
+<dt id="arg-trim">trim<a class="anchor" aria-label="anchor" href="#arg-trim"></a></dt>
+<dd><p>the fraction (0 to &lt; 0.5) of observations trimmed from each
+end of each sample. <code>0</code> (default) gives Cohen's \(d\), values above 0
+the robust effect size of Algina et al. (2005); see Details.</p></dd>
+
+
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
 <dd><p>logical. Should missing values be removed? Defaults to
 <code>FALSE</code>.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>arguments for the bootstrap interval of the robust effect
+size (<code>trim &gt; 0</code>), see Details. Not used otherwise.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -110,7 +123,9 @@ size; otherwise a named numeric vector with elements:</p><dl><dt><code>est</code
 
 
 </dl><p>The magnitude category and pooled standard deviation are stored in the
-attributes <code>magnitude</code> and <code>sdPooled</code>, respectively.</p>
+attributes <code>magnitude</code> and <code>sdPooled</code>, respectively. With <code>trim &gt; 0</code>,
+<code>sdPooled</code> is the rescaled winsorized standard deviation
+\(s_{w,pooled} / c_\gamma\), i.e. the robust estimate of \(\sigma\).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -124,6 +139,25 @@ computed, to the interval.</p>
 \(d\sqrt{n}\) with \(n - 1\) degrees of freedom in the one-sample
 case, and \(d / \sqrt{1/n_x + 1/n_y}\) with \(n_x + n_y - 2\)
 degrees of freedom in the two-sample case.</p>
+<p><strong>Robust version</strong> (<code>trim &gt; 0</code>, Algina, Keselman &amp; Penfield 2005).
+Means are replaced by trimmed means and standard deviations by
+winsorized ones, rescaled so that the result estimates Cohen's
+\(d\) under normality:
+$$d_R = c_\gamma\,\frac{\bar{x}_t - \bar{y}_t}{s_{w,pooled}},$$
+where \(s_{w,pooled}\) pools the winsorized variances like the
+ordinary ones, and \(c_\gamma\) is the standard deviation of a
+standard normal variable winsorized at \(\gamma\) = <code>trim</code>
+(\(c_{0.2} = 0.642\)). In the one-sample case
+\(d_R = c_\gamma \bar{x}_t / s_w\). With normal data \(d_R\)
+and \(d\) agree; a few outliers, which inflate \(s\) and hence
+shrink \(d\), leave \(d_R\) largely untouched. <code>trim = 0.2</code> is
+the usual choice. The noncentral-\(t\) interval does not apply here;
+the interval is a bootstrap interval (percentile by default, as
+recommended by Algina et al.; resampling within each sample).
+Arguments for the bootstrap are passed through <code>...</code>: <code>R</code> (default
+<code>999</code>), <code>type</code> (<code>"perc"</code>, <code>"basic"</code>, <code>"norm"</code> or <code>"bca"</code>), <code>parallel</code>
+and <code>ncpus</code> as in <code><a href="https://rdrr.io/pkg/boot/man/boot.html" class="external-link">boot::boot()</a></code>. The Hedges correction is not defined
+for \(d_R\), so <code>correct = TRUE</code> and <code>trim &gt; 0</code> cannot be combined.</p>
 <p><code>sides</code> names the side on which the finite bound lies:
 <code>"left"</code> yields \([lci, \infty)\), <code>"right"</code> yields
 \((-\infty, uci]\).</p>
@@ -140,11 +174,16 @@ behavioral sciences (2nd ed.)</em> Academic Press, New York.</p>
 meta-analysis</em> Academic Press, Orlando, FL</p>
 <p>Smithson, M.J. (2003) <em>Confidence Intervals, Quantitative Applications
 in the Social Sciences Series</em>, No. 140. Thousand Oaks, CA: Sage. pp. 39-41</p>
+<p>Algina, J., Keselman, H. J. and Penfield, R. D. (2005) An alternative
+to Cohen's standardized mean difference effect size: a robust parameter
+and confidence interval in the two independent groups case.
+<em>Psychological Methods</em>, 10, 317-328.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="glassDelta.html">glassDelta()</a></code>, <code><a href="meanX.html">meanX()</a></code>, <code><a href="varX.html">varX()</a></code></p>
+    <div class="dont-index"><p><code><a href="glassDelta.html">glassDelta()</a></code>, <code><a href="cliffDelta.html">cliffDelta()</a></code>, <code><a href="meanX.html">meanX()</a></code>, <code><a href="varX.html">varX()</a></code></p>
 <p>Other effect.size:
+<code><a href="cliffDelta.html">cliffDelta()</a></code>,
 <code><a href="cohenH.html">cohenH()</a></code>,
 <code><a href="etaSq.html">etaSq()</a></code>,
 <code><a href="glassDelta.html">glassDelta()</a></code>,
@@ -183,6 +222,34 @@ in the Social Sciences Series</em>, No. 140. Thousand Oaks, CA: Sage. pp. 39-41<
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "small"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"sdPooled")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 21.54513</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># robust effect size of Algina, Keselman &amp; Penfield</span></span></span>
+<span class="r-in"><span><span class="fu">cohenD</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, trim <span class="op">=</span> <span class="fl">0.2</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.2142624</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"magnitude")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "small"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"sdPooled")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 23.64795</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># a single outlier shrinks d, but hardly d_R</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">25</span>, mean <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>; <span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">25</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>d <span class="op">=</span> <span class="fu">cohenD</span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span><span class="op">)</span>, dR <span class="op">=</span> <span class="fu">cohenD</span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span>, trim <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        d       dR </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1.379422 1.469267 </span>
+<span class="r-in"><span><span class="va">a</span><span class="op">[</span><span class="fl">25</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">30</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>d <span class="op">=</span> <span class="fu">cohenD</span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span><span class="op">)</span>, dR <span class="op">=</span> <span class="fu">cohenD</span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span>, trim <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         d        dR </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.6402337 1.5347568 </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">cohenD</span><span class="op">(</span><span class="va">a</span>, <span class="va">b</span>, trim <span class="op">=</span> <span class="fl">0.2</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span>, R <span class="op">=</span> <span class="fl">499</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       est       lci       uci </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1.5347568 0.8001885 2.4010677 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"magnitude")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "large"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"sdPooled")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1.097514</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -217,9 +217,9 @@ Hall/CRC.
 [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html),
 [`stats::confint.glm()`](https://rdrr.io/r/stats/confint.html)
 
-Other effect.size: [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md),
-[`etaSq()`](etaSq.md), [`glassDelta()`](glassDelta.md),
-[`relRisk()`](relRisk.md)
+Other effect.size: [`cliffDelta()`](cliffDelta.md),
+[`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
+[`glassDelta()`](glassDelta.md), [`relRisk()`](relRisk.md)
 
 ## Examples
 

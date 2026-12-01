@@ -147,7 +147,7 @@ Models*.
 Other assoc.continuous: [`findCor()`](findCor.md),
 [`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),
 [`partialCor()`](partialCor.md), [`pearsonCor()`](pearsonCor.md),
-[`spearmanCor()`](spearmanCor.md)
+[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
 
 ## Examples
 

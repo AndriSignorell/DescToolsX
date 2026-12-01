@@ -92,7 +92,8 @@ Psychological Methods 8(4), 434-447.
 [`aov()`](https://rdrr.io/r/stats/aov.html),
 [`anova()`](https://rdrr.io/r/stats/anova.html), `car::Anova()`
 
-Other effect.size: [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md),
+Other effect.size: [`cliffDelta()`](cliffDelta.md),
+[`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md),
 [`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
 [`relRisk()`](relRisk.md)
 
