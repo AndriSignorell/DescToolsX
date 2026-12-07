@@ -15,7 +15,7 @@ conDisPairs(x, y = NULL)
 
 - x:
 
-  a numeric vector, an ordered factor, or a contingency table
+  a numeric vector, an ordered factor, or a contingency table.
 
 - y:
 
@@ -35,23 +35,23 @@ a named numeric vector with elements:
 
 - `C`:
 
-  number of concordant pairs
+  number of concordant pairs.
 
 - `D`:
 
-  number of discordant pairs
+  number of discordant pairs.
 
 - `Ties_X`:
 
-  pairs tied in `x` only
+  pairs tied in `x` only.
 
 - `Ties_Y`:
 
-  pairs tied in `y` only
+  pairs tied in `y` only.
 
 - `Ties_XY`:
 
-  pairs tied in both
+  pairs tied in both.
 
 If fewer than two observations remain, all five elements are `NA`.
 
@@ -165,6 +165,6 @@ set.seed(1)
 n <- 2e5
 system.time(conDisPairs(rnorm(n), rnorm(n)))
 #>    user  system elapsed 
-#>   0.084   0.000   0.084 
+#>   0.089   0.000   0.089 
 # }
 ```

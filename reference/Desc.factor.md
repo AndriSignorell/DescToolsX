@@ -14,7 +14,7 @@ desc(
   order = NULL,
   conf.level = 0.95,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   digits = NULL,
   ...
@@ -27,7 +27,7 @@ desc(
   order = NULL,
   conf.level = 0.95,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   digits = NULL,
   ...
@@ -41,7 +41,7 @@ print(x, digits = NULL, ...)
 
 - x:
 
-  factor, ordered factor, or character vector to describe
+  factor, ordered factor, or character vector to describe.
 
 - maxrows:
 
@@ -85,10 +85,17 @@ print(x, digits = NULL, ...)
   (`main = NULL`) the title will be composed as: (\<class(es)\>). If
   `NA`, no title is printed.
 
-- verbose:
+- output:
 
-  integer controlling verbosity of table output. One of `1` (minimal),
-  `2` (default), `3` (extensive). Applies to tables only.
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
+  option `output` (see
+  [`setDescToolsXOption()`](setDescToolsXOption.md)), and `"default"` if
+  that is not set. Everything is computed in any case, so the level can
+  also be chosen when printing: `print(x, output = "extended")`. The
+  levels differ for dates, tables and the variable pairs numeric ~
+  numeric, categorical ~ numeric and categorical ~ categorical; the
+  other descriptions accept the argument but have a single level.
 
 - plotit:
 
@@ -99,11 +106,11 @@ print(x, digits = NULL, ...)
 - digits:
 
   number of digits used to format relative frequencies; the default can
-  be set with `setDescToolsXOption(digits = x)`
+  be set with `setDescToolsXOption(digits = x)`.
 
 - ...:
 
-  further arguments passed to methods
+  further arguments passed to methods.
 
 ## Value
 

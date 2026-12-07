@@ -62,15 +62,15 @@ with elements:
 
 - `est`:
 
-  point estimate of the harmonic mean
+  point estimate of the harmonic mean.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

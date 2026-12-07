@@ -13,7 +13,7 @@ expFreq(x, scale = c("count", "proportion"))
 
 - x:
 
-  a table
+  a table.
 
 - scale:
 

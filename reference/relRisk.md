@@ -67,7 +67,7 @@ relRisk(
 - ...:
 
   further arguments passed to
-  [`table()`](https://rdrr.io/r/base/table.html) when `y` is supplied
+  [`table()`](https://rdrr.io/r/base/table.html) when `y` is supplied.
 
 ## Value
 

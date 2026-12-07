@@ -16,15 +16,15 @@ print(x, digits = 3, ...)
 - x:
 
   an object of class `"BlandAltman"` as returned by
-  [`blandAltmanData()`](blandAltmanData.md)
+  [`blandAltmanData()`](blandAltmanData.md).
 
 - digits:
 
-  number of decimal places to display
+  number of decimal places to display.
 
 - ...:
 
-  further arguments passed to or from other methods
+  further arguments passed to or from other methods.
 
 ## Value
 

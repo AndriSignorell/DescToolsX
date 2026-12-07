@@ -21,7 +21,7 @@ gini(
 
 - x:
 
-  numeric vector of non-negative values
+  numeric vector of non-negative values.
 
 - conf.level:
 
@@ -43,11 +43,11 @@ gini(
 
 - weights:
 
-  optional non-negative numeric vector with the same length as `x`
+  optional non-negative numeric vector with the same length as `x`.
 
 - na.rm:
 
-  logical; whether to remove missing values before computation
+  logical; whether to remove missing values before computation.
 
 - ...:
 
@@ -76,15 +76,15 @@ with elements:
 
 - `est`:
 
-  point estimate of the Gini coefficient
+  point estimate of the Gini coefficient.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

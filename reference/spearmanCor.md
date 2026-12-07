@@ -22,7 +22,7 @@ spearmanCor(
 - x:
 
   either a contingency table, a two-column object (matrix, data.frame or
-  list), or a vector of observations (together with `y`)
+  list), or a vector of observations (together with `y`).
 
 - y:
 
@@ -51,15 +51,15 @@ with elements:
 
 - `est`:
 
-  point estimate of Spearman's rank correlation
+  point estimate of Spearman's rank correlation.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

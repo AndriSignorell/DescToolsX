@@ -36,25 +36,25 @@ print(x, ...)
 
 - ...:
 
-  further arguments; currently unused
+  further arguments; currently unused.
 
 ## Value
 
 - `asYm()`:
 
-  an integer vector of class `"ym"`
+  an integer vector of class `"ym"`.
 
 - `as.Date.ym()`:
 
-  a vector of class `"Date"`
+  a vector of class `"Date"`.
 
 - [`addMonths.ym()`](AddMonths.md):
 
-  an integer vector of class `"ym"`
+  an integer vector of class `"ym"`.
 
 - `print.ym()`:
 
-  invisibly, `x`
+  invisibly, `x`.
 
 ## Details
 

@@ -31,7 +31,7 @@ x[i, j, ..., drop = FALSE]
 
 - groups:
 
-  the grouping variable
+  the grouping variable.
 
 - addLength:
 
@@ -40,17 +40,17 @@ x[i, j, ..., drop = FALSE]
 
 - colNames:
 
-  a vector of column names for the result table
+  a vector of column names for the result table.
 
 - varNames:
 
   a vector of variable names to be placed in the first column instead of
-  the real names
+  the real names.
 
 - total:
 
   logical (default `TRUE`), defines whether the results should also be
-  displayed for the whole, ungrouped variable
+  displayed for the whole, ungrouped variable.
 
 - align:
 
@@ -86,7 +86,7 @@ x[i, j, ..., drop = FALSE]
 - fmt:
 
   fm codes for absolute, numeric and percentage values, and for the
-  p-values of the tests
+  p-values of the tests.
 
 - ...:
 

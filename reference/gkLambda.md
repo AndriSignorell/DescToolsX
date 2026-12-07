@@ -27,7 +27,7 @@ gkLambda(
 - x:
 
   either a contingency table, a two-column object (matrix, data.frame or
-  list), or a vector of observations (together with `y`)
+  list), or a vector of observations (together with `y`).
 
 - y:
 
@@ -64,15 +64,15 @@ with elements:
 
 - `est`:
 
-  point estimate of Goodman–Kruskal lambda
+  point estimate of Goodman–Kruskal lambda.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

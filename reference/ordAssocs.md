@@ -51,15 +51,15 @@ somersDelta(
 
 - x:
 
-  numeric or ordinal vector, or a two-dimensional contingency table
+  numeric or ordinal vector, or a two-dimensional contingency table.
 
 - y:
 
-  optional second vector of the same length as `x`
+  optional second vector of the same length as `x`.
 
 - conf.level:
 
-  confidence level of the interval; `NA` returns only the estimate
+  confidence level of the interval; `NA` returns only the estimate.
 
 - sides:
 
@@ -73,11 +73,11 @@ somersDelta(
 - which:
 
   measure returned by `ordAssocs()`: `"all"`, `"gamma"`, `"tauA"`,
-  `"tauB"`, `"tauC"`, `"somers"`, or `"cstat"`
+  `"tauB"`, `"tauC"`, `"somers"`, or `"cstat"`.
 
 - direction:
 
-  direction of Somers' \\D\\; `"row"` or `"column"`
+  direction of Somers' \\D\\; `"row"` or `"column"`.
 
 ## Value
 
@@ -86,15 +86,15 @@ The extractor functions return am unnamed numeric scalar if
 
 - `est`:
 
-  point estimate
+  point estimate.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 `ordAssocs()` returns the same structure in a named list containing the
 selected measures.

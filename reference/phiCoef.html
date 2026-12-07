@@ -15,7 +15,7 @@ categorical variables."><meta property="og:image" content="/logo.png"></head><bo
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,7 @@ categorical variables.</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a vector of categorical data or a contingency table
-(matrix or <code>table</code>)</p></dd>
+(matrix or <code>table</code>).</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
@@ -74,7 +74,7 @@ table is constructed from <code>x</code> and <code>y</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>additional arguments passed to <code><a href="https://rdrr.io/r/base/table.html" class="external-link">base::table()</a></code></p></dd>
+<dd><p>additional arguments passed to <code><a href="https://rdrr.io/r/base/table.html" class="external-link">base::table()</a></code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -100,6 +100,9 @@ coefficient \((n_{11} n_{22} - n_{12} n_{21}) /
 correlation of the two 0/1 indicators and lies in \([-1, 1]\); the value
 returned here is its absolute value, so the direction of the association
 is not reported. See <code><a href="pearsonCor.html">pearsonCor()</a></code> if the sign is needed.</p>
+<p>Empty rows and columns, such as unused factor levels, are ignored. If
+fewer than two rows or columns remain, the association is not defined and
+the result is <code>NA</code>.</p>
 <p>For contingency tables larger than 2x2, Phi is not bounded by 1 and
 may exceed 1. In such cases, <code><a href="cramerV.html">cramerV()</a></code> is usually preferred.</p>
     </div>

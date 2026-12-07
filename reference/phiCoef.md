@@ -14,7 +14,7 @@ phiCoef(x, y = NULL, ...)
 - x:
 
   a vector of categorical data or a contingency table (matrix or
-  `table`)
+  `table`).
 
 - y:
 
@@ -24,7 +24,7 @@ phiCoef(x, y = NULL, ...)
 - ...:
 
   additional arguments passed to
-  [`base::table()`](https://rdrr.io/r/base/table.html)
+  [`base::table()`](https://rdrr.io/r/base/table.html).
 
 ## Value
 
@@ -49,6 +49,10 @@ n\_{\cdot 1} n\_{\cdot 2}}\\ equals the Pearson correlation of the two
 0/1 indicators and lies in \\\[-1, 1\]\\; the value returned here is its
 absolute value, so the direction of the association is not reported. See
 [`pearsonCor()`](pearsonCor.md) if the sign is needed.
+
+Empty rows and columns, such as unused factor levels, are ignored. If
+fewer than two rows or columns remain, the association is not defined
+and the result is `NA`.
 
 For contingency tables larger than 2x2, Phi is not bounded by 1 and may
 exceed 1. In such cases, [`cramerV()`](cramerV.md) is usually preferred.

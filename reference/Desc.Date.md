@@ -13,7 +13,7 @@ desc(
   x,
   main = NULL,
   plotit = NULL,
-  verbose = NULL,
+  output = NULL,
   wprobs = rep(1/7, 7),
   mprobs = NULL,
   ...
@@ -24,7 +24,7 @@ desc(
 
 - x:
 
-  a dichotomous numeric, integer, factor, character, or logical vector
+  a dichotomous numeric, integer, factor, character, or logical vector.
 
 - main:
 
@@ -38,10 +38,17 @@ desc(
   classes of the variables. Default can be defined by the option
   `plotit`, if it does not exist then it's set to `FALSE`.
 
-- verbose:
+- output:
 
-  integer controlling verbosity of table output. One of `1` (minimal),
-  `2` (default), `3` (extensive). Applies to tables only.
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
+  option `output` (see
+  [`setDescToolsXOption()`](setDescToolsXOption.md)), and `"default"` if
+  that is not set. Everything is computed in any case, so the level can
+  also be chosen when printing: `print(x, output = "extended")`. The
+  levels differ for dates, tables and the variable pairs numeric ~
+  numeric, categorical ~ numeric and categorical ~ categorical; the
+  other descriptions accept the argument but have a single level.
 
 - wprobs:
 
@@ -58,7 +65,7 @@ desc(
 
 - ...:
 
-  further arguments passed to methods
+  further arguments passed to methods.
 
 ## Value
 
@@ -66,26 +73,26 @@ an object of class `c("Desc.Date", "Desc")` with components:
 
 - `core`:
 
-  time-axis statistics
+  time-axis statistics.
 
 - `weekday`:
 
   observed and expected weekday counts, standardized residuals, and
-  p-value
+  p-value.
 
 - `month`:
 
   observed and expected month counts, standardized residuals, and
-  p-value
+  p-value.
 
 - `sentinel`:
 
   heuristic data-quality diagnostics: `flag`, `reason` (character vector
-  of all triggered checks, empty if none), `lowest`, `highest`
+  of all triggered checks, empty if none), `lowest`, `highest`.
 
 - `meta`:
 
-  metadata
+  metadata.
 
 ## Details
 
@@ -126,7 +133,8 @@ diagnostic aid rather than a formal validation procedure.
 
 ## See also
 
-[`desc()`](Desc.md), [`print.Desc.Date()`](print.Desc.Date.md)
+[`desc()`](Desc.md), [`print.Desc.Date()`](print.Desc.Date.md),
+[`plot.Desc.Date()`](plot.Desc.Date.md)
 
 Other desc: [`desc()`](Desc.md), [`desc.factor()`](Desc.factor.md),
 [`desc.nn`](Desc.nn.md), [`desc.nq`](desc.nq.md),

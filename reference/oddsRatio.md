@@ -40,7 +40,7 @@ print(x, digits = 3, ...)
   a 2x2 contingency table of finite, non-negative integer counts with
   positive row and column totals, an exposure vector to be
   cross-tabulated with `y`, or a binomial
-  [`stats::glm()`](https://rdrr.io/r/stats/glm.html) object
+  [`stats::glm()`](https://rdrr.io/r/stats/glm.html) object.
 
 - ...:
 
@@ -84,7 +84,7 @@ print(x, digits = 3, ...)
 
 - digits:
 
-  number of digits used for printing
+  number of digits used for printing.
 
 ## Value
 
@@ -98,24 +98,24 @@ For a binomial model an object of class `"OddsRatio"`, a list with:
 
   a data frame with one row per coefficient and the columns `term`,
   `est` (the exponentiated coefficient), `logEst` (the coefficient
-  itself), `stdError` (on the log scale), `pValue`, `lci` and `uci`
+  itself), `stdError` (on the log scale), `pValue`, `lci` and `uci`.
 
 - `source`:
 
-  `"glm"`
+  `"glm"`.
 
 - `method`, `conf.level`, `sides`:
 
   as supplied - with `sides` recording what was computed, which for
-  `method = "profile"` is always `"two.sided"`
+  `method = "profile"` is always `"two.sided"`.
 
 - `nObs`:
 
-  number of observations used in the fit
+  number of observations used in the fit.
 
 - `call`:
 
-  the model call
+  the model call.
 
 There is a `print` method; the interval bounds are on the odds scale,
 the standard error on the log scale.

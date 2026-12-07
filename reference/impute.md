@@ -14,21 +14,21 @@ impute(x, FUN = median, na.rm = TRUE, ...)
 
 - x:
 
-  atomic vector
+  atomic vector.
 
 - FUN:
 
   function used to compute the imputation value, or a scalar value;
-  default is `median`
+  default is `median`.
 
 - na.rm:
 
   logical; whether to remove missing values before computing the summary
-  statistic
+  statistic.
 
 - ...:
 
-  additional arguments passed to `FUN`
+  additional arguments passed to `FUN`.
 
 ## Value
 

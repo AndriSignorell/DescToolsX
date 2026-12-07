@@ -27,12 +27,12 @@ partialCor(m, x, y)
 - x:
 
   column indices (whole numbers, no duplicates) of the variables of
-  interest for which partial correlations are computed
+  interest for which partial correlations are computed.
 
 - y:
 
   column indices (whole numbers, no duplicates) of the control variables
-  (conditioning set); must not overlap with `x`
+  (conditioning set); must not overlap with `x`.
 
 ## Value
 

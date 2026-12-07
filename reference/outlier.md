@@ -18,7 +18,7 @@ outlier(
 
 - x:
 
-  a non-empty numeric vector of data values
+  a non-empty numeric vector of data values.
 
 - method:
 

@@ -13,7 +13,7 @@ rosenbluth(x, weights = NULL, na.rm = FALSE)
 - x:
 
   numeric vector of non-negative values, such as market shares or
-  frequencies
+  frequencies.
 
 - weights:
 

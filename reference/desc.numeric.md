@@ -14,7 +14,7 @@ desc(
   conf.level = 0.95,
   includeX = TRUE,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   digits = NULL,
   ...
@@ -26,7 +26,7 @@ desc(
 - x:
 
   numeric vector to describe, or an object of class `"Desc.numeric"` for
-  the print and plot methods
+  the print and plot methods.
 
 - maxrows:
 
@@ -37,11 +37,11 @@ desc(
 
 - conf.level:
 
-  confidence level for interval estimates (default 0.95)
+  confidence level for interval estimates (default 0.95).
 
 - includeX:
 
-  logical; if `TRUE`, the original vector is retained in the result
+  logical; if `TRUE`, the original vector is retained in the result.
 
 - main:
 
@@ -49,10 +49,17 @@ desc(
   (`main = NULL`) the title will be composed as: (\<class(es)\>). If
   `NA`, no title is printed.
 
-- verbose:
+- output:
 
-  integer controlling verbosity of table output. One of `1` (minimal),
-  `2` (default), `3` (extensive). Applies to tables only.
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
+  option `output` (see
+  [`setDescToolsXOption()`](setDescToolsXOption.md)), and `"default"` if
+  that is not set. Everything is computed in any case, so the level can
+  also be chosen when printing: `print(x, output = "extended")`. The
+  levels differ for dates, tables and the variable pairs numeric ~
+  numeric, categorical ~ numeric and categorical ~ categorical; the
+  other descriptions accept the argument but have a single level.
 
 - plotit:
 
@@ -62,11 +69,11 @@ desc(
 
 - digits:
 
-  number of digits used to format numeric values
+  number of digits used to format numeric values.
 
 - ...:
 
-  further arguments passed to methods
+  further arguments passed to methods.
 
 ## Value
 

@@ -34,16 +34,16 @@ coefVarCI(
 - x:
 
   a non-empty numeric vector of data values, or a fitted model for the
-  `lm`/`aov` methods
+  `lm`/`aov` methods.
 
 - ...:
 
-  further arguments
+  further arguments.
 
 - weights:
 
   a numeric vector of weights the same length as `x` giving the weights
-  to use for elements of `x`
+  to use for elements of `x`.
 
 - unbiased:
 

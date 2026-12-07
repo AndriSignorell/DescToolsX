@@ -21,16 +21,16 @@ cStat(x, ref, conf.level = NA, sides = c("two.sided", "left", "right"), ...)
 
 - ...:
 
-  additional arguments passed to methods
+  additional arguments passed to methods.
 
 - ref:
 
-  binary response vector (numeric, logical, or factor)
+  binary response vector (numeric, logical, or factor).
 
 - conf.level:
 
   confidence level for the interval; `NA` (default) suppresses interval
-  calculation
+  calculation.
 
 - sides:
 

@@ -23,12 +23,12 @@ madX(
 
 - x:
 
-  a numeric vector
+  a numeric vector.
 
 - weights:
 
   a numerical vector of weights the same length as `x` giving the
-  weights to use for elements of `x`
+  weights to use for elements of `x`.
 
 - center:
 
@@ -38,17 +38,17 @@ madX(
 
 - constant:
 
-  scale factor (default is `1.4826`)
+  scale factor (default is `1.4826`).
 
 - medianType:
 
   character string selecting the `"standard"`, `"low"`, or `"high"`
-  median for even sample sizes
+  median for even sample sizes.
 
 - na.rm:
 
   if `TRUE` then `NA` values are stripped from `x` before computation
-  takes place
+  takes place.
 
 ## Value
 

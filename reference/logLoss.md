@@ -16,11 +16,11 @@ logLoss(x, ref, eps = .Machine$double.eps, ...)
 
 - x:
 
-  a numeric vector containing predicted probabilities in \\\[0,1\]\\
+  a numeric vector containing predicted probabilities in \\\[0,1\]\\.
 
 - ...:
 
-  further arguments passed to methods
+  further arguments passed to methods.
 
 - ref:
 

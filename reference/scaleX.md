@@ -14,7 +14,7 @@ scaleX(x, center = TRUE, scale = TRUE, robust = FALSE, na.rm = FALSE)
 
 - x:
 
-  a numeric matrix-like object
+  a numeric matrix-like object.
 
 - center:
 
@@ -33,7 +33,7 @@ scaleX(x, center = TRUE, scale = TRUE, robust = FALSE, na.rm = FALSE)
 - robust:
 
   logical; whether to standardize by median and MAD rather than by mean
-  and standard deviation
+  and standard deviation.
 
 - na.rm:
 

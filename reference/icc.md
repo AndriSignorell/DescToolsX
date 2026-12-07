@@ -24,7 +24,7 @@ icc(
 - x:
 
   numeric matrix or data frame with subjects in rows and raters in
-  columns
+  columns.
 
 - conf.level:
 
@@ -44,19 +44,19 @@ icc(
 - method:
 
   character string specifying the estimation and confidence interval
-  method; defaults to `"anova"`
+  method; defaults to `"anova"`.
 
 - model:
 
-  character string, either `"one-way"` or `"two-way"`
+  character string, either `"one-way"` or `"two-way"`.
 
 - definition:
 
-  character string, either `"agreement"` or `"consistency"`
+  character string, either `"agreement"` or `"consistency"`.
 
 - unit:
 
-  character string, either `"single"` or `"average"`
+  character string, either `"single"` or `"average"`.
 
 - na.rm:
 
@@ -76,15 +76,15 @@ with elements:
 
 - `est`:
 
-  point estimate of the intraclass correlation
+  point estimate of the intraclass correlation.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

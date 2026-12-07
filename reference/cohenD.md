@@ -21,11 +21,11 @@ cohenD(
 
 - x:
 
-  a non-empty numeric vector of data values
+  a non-empty numeric vector of data values.
 
 - y:
 
-  an optional non-empty numeric vector of data values
+  an optional non-empty numeric vector of data values.
 
 - conf.level:
 

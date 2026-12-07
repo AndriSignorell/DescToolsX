@@ -26,11 +26,11 @@ chainedIndex(
 
 - p:
 
-  numeric vector of prices, one value per item and period
+  numeric vector of prices, one value per item and period.
 
 - id:
 
-  vector identifying the item of each price
+  vector identifying the item of each price.
 
 - period:
 
@@ -40,12 +40,12 @@ chainedIndex(
 - q:
 
   numeric vector of quantities belonging to `p`, or `NULL` for the
-  unweighted estimators
+  unweighted estimators.
 
 - estimator:
 
   the index formula used for the links, see
-  [`priceIndex()`](priceIndex.md)
+  [`priceIndex()`](priceIndex.md).
 
 - base:
 
@@ -64,20 +64,20 @@ A data frame with one row per period and the columns
 
 - `period`:
 
-  the period
+  the period.
 
 - `index`:
 
-  the chained index, 1 in the base period
+  the chained index, 1 in the base period.
 
 - `link`:
 
   the bilateral index against the previous period, `NA` in the first
-  period
+  period.
 
 - `n`:
 
-  the number of matched items the link is based on
+  the number of matched items the link is based on.
 
 ## Details
 

@@ -66,15 +66,15 @@ otherwise a named numeric vector with elements:
 
 - `est`:
 
-  point estimate of the geometric mean
+  point estimate of the geometric mean.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

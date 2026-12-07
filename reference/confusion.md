@@ -41,7 +41,7 @@ specificity(x, ...)
 
 - ...:
 
-  further arguments passed to specific methods
+  further arguments passed to specific methods.
 
 - pos:
 
@@ -51,7 +51,7 @@ specificity(x, ...)
 
 - conf.level:
 
-  confidence level for the accuracy interval; defaults to 0.95
+  confidence level for the accuracy interval; defaults to 0.95.
 
 - ref:
 
@@ -66,11 +66,11 @@ specificity(x, ...)
 
 - digits:
 
-  integer; number of decimal places for printing
+  integer; number of decimal places for printing.
 
 - main:
 
-  character string specifying the plot title
+  character string specifying the plot title.
 
 ## Value
 
@@ -78,47 +78,47 @@ specificity(x, ...)
 
 - `table`:
 
-  confusion matrix
+  confusion matrix.
 
 - `pos`:
 
-  positive class (binary only, else `NULL`)
+  positive class (binary only, else `NULL`).
 
 - `diag`:
 
-  number of correct predictions
+  number of correct predictions.
 
 - `n`:
 
-  total number of observations
+  total number of observations.
 
 - `acc`, `accLci`, `accUci`:
 
-  accuracy and CI
+  accuracy and CI.
 
 - `conf.level`:
 
-  confidence level used for the accuracy CI
+  confidence level used for the accuracy CI.
 
 - `nir`:
 
-  no-information rate
+  no-information rate.
 
 - `accPValue`:
 
-  p-value for accuracy greater than the no-information rate
+  p-value for accuracy greater than the no-information rate.
 
 - `kappa`:
 
-  Cohen's kappa
+  Cohen's kappa.
 
 - `mcnemarPValue`:
 
-  McNemar test p-value
+  McNemar test p-value.
 
 - `byclass`:
 
-  matrix of class-wise metrics
+  matrix of class-wise metrics.
 
 `sensitivity()` and `specificity()` return a named numeric vector
 containing the sensitivity or specificity, respectively, for each

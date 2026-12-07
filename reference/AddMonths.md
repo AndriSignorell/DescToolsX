@@ -20,18 +20,18 @@ addMonths(x, n, ...)
 - x:
 
   a `Date` object or an object coercible to one with
-  [`as.Date()`](https://rdrr.io/r/base/as.Date.html)
+  [`as.Date()`](https://rdrr.io/r/base/as.Date.html).
 
 - n:
 
   numeric vector containing finite whole numbers of months or missing
-  values
+  values.
 
 - ...:
 
   further arguments passed to
   [`as.Date()`](https://rdrr.io/r/base/as.Date.html), such as `origin`,
-  `format`, or `tz`
+  `format`, or `tz`.
 
 ## Value
 

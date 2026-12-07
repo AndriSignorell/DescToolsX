@@ -23,7 +23,7 @@ cramerV(
 - x:
 
   either a contingency table, a two-column object (matrix, data.frame or
-  list), or a vector of observations (together with `y`)
+  list), or a vector of observations (together with `y`).
 
 - y:
 
@@ -45,12 +45,13 @@ cramerV(
   character string specifying the confidence interval method:
   `"ncchisq"` (default, using the noncentral chi-squared distribution),
   `"ncchisq-adj"`, `"fisher"` (using fisher z transformation), or
-  `"fisher-adj"` (using the Fisher z transformation and bias correction)
+  `"fisher-adj"` (using the Fisher z transformation and bias
+  correction).
 
 - correct:
 
   logical; whether to apply the bias correction of Bergsma (2013);
-  defaults to `FALSE`
+  defaults to `FALSE`.
 
 - ...:
 
@@ -86,6 +87,10 @@ independence.
 the chi-squared statistic, so estimate and bounds always live on the
 same scale. Formerly the two noncentral chi-squared methods returned an
 uncorrected interval around a corrected estimate.
+
+Empty rows and columns, such as unused factor levels, are ignored. If
+fewer than two rows or columns remain, the association is not defined
+and the result is `NA`.
 
 All four methods are analytical; there is no bootstrap here, and none is
 needed - unlike [contCoef](contCoef.md), where no generally accepted

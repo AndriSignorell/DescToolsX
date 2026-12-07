@@ -24,7 +24,7 @@ cutAge(
 
 - x:
 
-  continuous variable
+  continuous variable.
 
 - breaks:
 
@@ -46,7 +46,7 @@ cutAge(
 - full:
 
   logical; whether to retain empty levels at the edges of the
-  distribution
+  distribution.
 
 - labels:
 
@@ -57,7 +57,7 @@ cutAge(
 
   further arguments passed to
   [`cut()`](https://rdrr.io/r/base/cut.html), for example to change the
-  labels
+  labels.
 
 ## Value
 

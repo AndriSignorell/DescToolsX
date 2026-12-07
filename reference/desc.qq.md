@@ -11,7 +11,7 @@ categorical.
 .descQQ(x, y, ...)
 
 # S3 method for class 'Desc.qq'
-print(x, digits = NULL, ...)
+print(x, digits = NULL, output = NULL, ...)
 
 # S3 method for class 'Desc.qq'
 plot(x, main = x$meta$main, which = 1, ...)
@@ -22,11 +22,18 @@ plot(x, main = x$meta$main, which = 1, ...)
 - x:
 
   a categorical variable for `.descQQ()`, or an object of class
-  `"Desc.qq"` for the print and plot methods
+  `"Desc.qq"` for the print and plot methods.
 
 - digits:
 
-  currently unused
+  currently unused.
+
+- output:
+
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`, see
+  [`desc.table()`](desc.table.md). `NULL` (default) uses the level given
+  to [`desc()`](Desc.md).
 
 - ...:
 
@@ -38,7 +45,8 @@ plot(x, main = x$meta$main, which = 1, ...)
 
 - main:
 
-  main title for the plot; defaults to the title stored in `x$meta$main`
+  main title for the plot; defaults to the title stored in
+  `x$meta$main`.
 
 - which:
 
@@ -48,7 +56,7 @@ plot(x, main = x$meta$main, which = 1, ...)
 
 - y:
 
-  a categorical variable
+  a categorical variable.
 
 ## Value
 
@@ -187,7 +195,6 @@ d
 
 # the plots, see pharos::plot.Desc.table()
 plot(d, which = 1)
-
 plot(d, which = 2)
 
 plot(d, which = 3)

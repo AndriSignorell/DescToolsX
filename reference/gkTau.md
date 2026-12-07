@@ -61,15 +61,15 @@ with elements:
 
 - `est`:
 
-  point estimate of Goodman-Kruskal's tau
+  point estimate of Goodman-Kruskal's tau.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 
@@ -89,9 +89,8 @@ Goodman Kruskal tau reduces to \\\phi^2\\ (see:
 
 The measure lies in \\\[0, 1\]\\ by construction. Both ends are reached
 by cancellation, so an estimate within a few machine epsilons of a bound
-is reported as that bound. Tau is undefined when the dependent variable
-has fewer than two non-empty categories (the denominator is then zero),
-which is signalled with an error.
+is reported as that bound. If one of the variables has fewer than two
+non-empty categories, no association is defined and the result is `NA`.
 
 The confidence interval uses the asymptotic standard error of Liebetrau
 (1983). That variance vanishes at both ends of the range: under exact

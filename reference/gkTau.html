@@ -17,7 +17,7 @@ table or two vectors."><meta property="og:image" content="/logo.png"></head><bod
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,13 +111,13 @@ vector interface; supplying them without <code>y</code> is an error.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>if <code>conf.level = NA</code>, a numeric scalar. Otherwise a named
 numeric vector with elements:</p><dl><dt><code>est</code></dt>
-<dd><p>point estimate of Goodman-Kruskal's tau</p></dd>
+<dd><p>point estimate of Goodman-Kruskal's tau.</p></dd>
 
 <dt><code>lci</code></dt>
-<dd><p>lower confidence interval bound</p></dd>
+<dd><p>lower confidence interval bound.</p></dd>
 
 <dt><code>uci</code></dt>
-<dd><p>upper confidence interval bound</p></dd>
+<dd><p>upper confidence interval bound.</p></dd>
 
 
 </dl></div>
@@ -136,9 +136,8 @@ probabilities specified by marginal or conditional proportion.</p>
 2x2-table case.<br></p>
 <p>The measure lies in \([0, 1]\) by construction. Both ends are reached by
 cancellation, so an estimate within a few machine epsilons of a bound is
-reported as that bound. Tau is undefined when the dependent variable has
-fewer than two non-empty categories (the denominator is then zero), which is
-signalled with an error.</p>
+reported as that bound. If one of the variables has fewer than two non-empty
+categories, no association is defined and the result is <code>NA</code>.</p>
 <p>The confidence interval uses the asymptotic standard error of Liebetrau
 (1983). That variance vanishes at both ends of the range: under exact
 independence (\(\tau = 0\), where the limiting distribution is a weighted

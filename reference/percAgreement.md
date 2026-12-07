@@ -24,11 +24,11 @@ percAgreement(
 - x:
 
   a confusion matrix or a matrix or data frame of ratings with subjects
-  in rows and raters in columns
+  in rows and raters in columns.
 
 - y:
 
-  optional second rating vector used to construct a confusion matrix
+  optional second rating vector used to construct a confusion matrix.
 
 - conf.level:
 
@@ -46,17 +46,17 @@ percAgreement(
 - input:
 
   character string specifying the input format: `"auto"`, `"confusion"`,
-  or `"ratings"`
+  or `"ratings"`.
 
 - fpc:
 
   finite population correction, the sampling fraction \\n/N\\ in \\\[0,
-  1)\\ (default `0`)
+  1)\\ (default `0`).
 
 - output:
 
-  output format, either `"default"` (default) or `"extended"` for
-  extended results
+  character string, either `"default"` for the estimate only, or
+  `"extended"` for the full list of results, see Value.
 
 - ...:
 
@@ -70,15 +70,15 @@ otherwise a named numeric vector with elements:
 
 - `est`:
 
-  proportion of agreement
+  proportion of agreement.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 if `output = "extended"`, a list with the elements `est`, `se`, `ci`
 (the named triple above), `n`, `nPairable` and `method`.

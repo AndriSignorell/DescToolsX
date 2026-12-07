@@ -14,16 +14,16 @@ entropy(x, y = NULL, base = 2, normalize = FALSE, na.rm = FALSE, ...)
 - x:
 
   a table, matrix or array of counts, or a categorical vector (factor,
-  character or logical), which is tabulated first
+  character or logical), which is tabulated first.
 
 - y:
 
   an optional second variable used together with `x` to create a
-  contingency table via `table(x, y, ...)`
+  contingency table via `table(x, y, ...)`.
 
 - base:
 
-  logarithm base; defaults to `2` (bits)
+  logarithm base; defaults to `2` (bits).
 
 - normalize:
 
@@ -38,7 +38,7 @@ entropy(x, y = NULL, base = 2, normalize = FALSE, na.rm = FALSE, ...)
 - ...:
 
   additional arguments passed to
-  [`table()`](https://rdrr.io/r/base/table.html)
+  [`table()`](https://rdrr.io/r/base/table.html).
 
 ## Value
 

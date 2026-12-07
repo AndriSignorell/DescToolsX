@@ -14,7 +14,7 @@ setDescToolsXOption(...)
 
 - ...:
 
-  named option values
+  named option values.
 
 ## Value
 
@@ -27,6 +27,11 @@ Options used by descriptive methods include:
 - `plotit`:
 
   whether descriptive functions create plots by default
+
+- `output`:
+
+  amount of output printed by descriptive functions, one of `"default"`,
+  `"reduced"` or `"extended"`, see [`desc()`](Desc.md)
 
 - `footnote`:
 

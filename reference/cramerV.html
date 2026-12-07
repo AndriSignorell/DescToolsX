@@ -17,7 +17,7 @@ a contingency table (see Association)."><meta property="og:image" content="/logo
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,7 @@ a contingency table (see <a href="Association.html">Association</a>).</p>
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>either a contingency table, a two-column object
 (matrix, data.frame or list), or a vector of observations
-(together with <code>y</code>)</p></dd>
+(together with <code>y</code>).</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
@@ -100,12 +100,12 @@ interval (one of <code>"two.sided"</code> (default), <code>"left"</code> or
 <dd><p>character string specifying the confidence interval method:
 <code>"ncchisq"</code> (default, using the noncentral chi-squared distribution),
 <code>"ncchisq-adj"</code>, <code>"fisher"</code> (using fisher z transformation),
-or <code>"fisher-adj"</code> (using the Fisher z transformation and bias correction)</p></dd>
+or <code>"fisher-adj"</code> (using the Fisher z transformation and bias correction).</p></dd>
 
 
 <dt id="arg-correct">correct<a class="anchor" aria-label="anchor" href="#arg-correct"></a></dt>
 <dd><p>logical; whether to apply the bias correction of Bergsma
-(2013); defaults to <code>FALSE</code></p></dd>
+(2013); defaults to <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -136,6 +136,9 @@ estimate <em>and</em> to the interval: both are put through the same
 transformation of the chi-squared statistic, so estimate and bounds
 always live on the same scale. Formerly the two noncentral chi-squared
 methods returned an uncorrected interval around a corrected estimate.</p>
+<p>Empty rows and columns, such as unused factor levels, are ignored. If
+fewer than two rows or columns remain, the association is not defined and
+the result is <code>NA</code>.</p>
 <p>All four methods are analytical; there is no bootstrap here, and none is
 needed - unlike <a href="contCoef.html">contCoef</a>, where no generally accepted analytical
 interval exists.</p>

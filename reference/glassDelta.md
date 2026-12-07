@@ -22,11 +22,11 @@ glassDelta(
 
 - x:
 
-  numeric vector containing the treatment group
+  numeric vector containing the treatment group.
 
 - y:
 
-  numeric vector containing the control group
+  numeric vector containing the control group.
 
 - conf.level:
 
@@ -42,7 +42,7 @@ glassDelta(
 - useControlSd:
 
   logical, if `TRUE` (default) the standard deviation of the control
-  group `y` is used for standardization, otherwise the one of `x`
+  group `y` is used for standardization, otherwise the one of `x`.
 
 - correct:
 
@@ -63,15 +63,15 @@ otherwise the vector has elements:
 
 - `est`:
 
-  point estimate of Glass' delta
+  point estimate of Glass' delta.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 In both cases the result carries the attribute `"magnitude"` with the
 conventional interpretation of the estimate's absolute size

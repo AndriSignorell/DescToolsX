@@ -20,12 +20,12 @@ cohenH(
 - x:
 
   a 2x2 contingency table or matrix, or a categorical vector when `y` is
-  supplied
+  supplied.
 
 - y:
 
   an optional second variable used together with `x` to create a
-  contingency table via `table(x, y, ...)`
+  contingency table via `table(x, y, ...)`.
 
 - conf.level:
 
@@ -44,7 +44,7 @@ cohenH(
 - ...:
 
   additional arguments passed to
-  [`table()`](https://rdrr.io/r/base/table.html)
+  [`table()`](https://rdrr.io/r/base/table.html).
 
 ## Value
 

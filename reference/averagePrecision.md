@@ -20,12 +20,12 @@ averagePrecision(x, ref, ...)
 
 - ...:
 
-  further arguments passed to methods
+  further arguments passed to methods.
 
 - ref:
 
   numeric vector of observed binary outcomes (0/1), the reference the
-  predictions are scored against
+  predictions are scored against.
 
 ## Value
 

@@ -91,7 +91,7 @@ isLeapYear(x)
 
 - x:
 
-  a `Date`, `POSIXct`, `POSIXlt`, or `ym` object to evaluate
+  a `Date`, `POSIXct`, `POSIXlt`, or `ym` object to evaluate.
 
 - ...:
 
@@ -117,7 +117,7 @@ isLeapYear(x)
 
   logical; if `TRUE` (default), character results from `month()` and
   `weekday()` are returned as ordered factors whose levels follow
-  calendar order
+  calendar order.
 
 - method:
 
@@ -127,11 +127,11 @@ isLeapYear(x)
 
 - value:
 
-  replacement value for the `day<-` assignment function
+  replacement value for the `day<-` assignment function.
 
 - from, to:
 
-  start and end dates for `diffDays360()`
+  start and end dates for `diffDays360()`.
 
 ## Value
 
@@ -249,13 +249,13 @@ month(x, fmt = "mmm", lang = "local")
 #> 12 Levels: January < February < March < April < May < June < ... < December
 
 week(x)
-#> [1] 49
+#> [1] 50
 week(x, method = "us")
-#> [1] 48
+#> [1] 49
 
 # day is both readable and writable
 day(x)
-#> [1] 1
+#> [1] 7
 day(x) <- 20
 x
 #> [1] "2026-12-20"
@@ -286,8 +286,8 @@ isLeapYear(2000L)
 
 # month names for a weekly time sequence
 month(seq(Sys.Date(), Sys.Date() + 150, by = "weeks"), fmt = "mm")
-#>  [1] Dec Dec Dec Dec Dec Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Mar Apr
-#> [20] Apr Apr Apr
+#>  [1] Dec Dec Dec Dec Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Mar Apr Apr
+#> [20] Apr Apr May
 #> 12 Levels: Jan < Feb < Mar < Apr < May < Jun < Jul < Aug < Sep < ... < Dec
 
 # last day of month for several dates

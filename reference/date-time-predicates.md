@@ -19,12 +19,12 @@ hasVaryingTime(x, na.rm = FALSE)
 
 - x:
 
-  an object to examine
+  an object to examine.
 
 - na.rm:
 
   logical; if `TRUE`, missing values are removed before the time
-  components are compared (`hasVaryingTime` only)
+  components are compared (`hasVaryingTime` only).
 
 ## Value
 

@@ -14,12 +14,12 @@ mutInf(x, y = NULL, base = 2, normalize = FALSE, ...)
 - x:
 
   a contingency table, matrix, or vector that can be coerced into a
-  contingency table
+  contingency table.
 
 - y:
 
   an optional second variable used together with `x` to create a
-  contingency table via `table(x, y, ...)`
+  contingency table via `table(x, y, ...)`.
 
 - base:
 
@@ -32,7 +32,7 @@ mutInf(x, y = NULL, base = 2, normalize = FALSE, ...)
 - ...:
 
   additional arguments passed to
-  [`table()`](https://rdrr.io/r/base/table.html)
+  [`table()`](https://rdrr.io/r/base/table.html).
 
 ## Value
 

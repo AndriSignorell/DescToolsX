@@ -21,7 +21,7 @@ cohenKappa(
 - x:
 
   a square confusion matrix (or data frame), or a categorical vector
-  when `y` is provided
+  when `y` is provided.
 
 - y:
 
@@ -45,13 +45,13 @@ cohenKappa(
   either a character string selecting a built-in weight scheme –
   `"unweighted"` (default), `"equal-spacing"`, or `"fleiss-cohen"` – or
   a numeric matrix with the same dimensions as `x` supplying
-  user-defined weights for each cell
+  user-defined weights for each cell.
 
 - ...:
 
   further arguments passed to
   [`table()`](https://rdrr.io/r/base/table.html) for the vector
-  interface, for example `useNA`
+  interface, for example `useNA`.
 
 ## Value
 

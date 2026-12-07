@@ -35,7 +35,7 @@ yuleY(
 
 - y:
 
-  optional second variable for cross-tabulation
+  optional second variable for cross-tabulation.
 
 - conf.level:
 
@@ -51,12 +51,12 @@ yuleY(
 - correct:
 
   logical; if `TRUE`, applies the Haldane–Anscombe correction by adding
-  0.5 to all cells
+  0.5 to all cells.
 
 - ...:
 
   further arguments passed to
-  [`table()`](https://rdrr.io/r/base/table.html)
+  [`table()`](https://rdrr.io/r/base/table.html).
 
 ## Value
 
@@ -65,15 +65,15 @@ with elements:
 
 - `est`:
 
-  point estimate of Yule's Q or Y
+  point estimate of Yule's Q or Y.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

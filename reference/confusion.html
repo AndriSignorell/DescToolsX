@@ -15,7 +15,7 @@ for predicted vs. observed labels."><meta property="og:image" content="/logo.png
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,7 +90,7 @@ for predicted vs. observed labels.</p>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>further arguments passed to specific methods</p></dd>
+<dd><p>further arguments passed to specific methods.</p></dd>
 
 
 <dt id="arg-pos">pos<a class="anchor" aria-label="anchor" href="#arg-pos"></a></dt>
@@ -101,7 +101,7 @@ a message is issued.</p></dd>
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
 <dd><p>confidence level for the accuracy interval; defaults
-to 0.95</p></dd>
+to 0.95.</p></dd>
 
 
 <dt id="arg-ref">ref<a class="anchor" aria-label="anchor" href="#arg-ref"></a></dt>
@@ -117,48 +117,48 @@ is still returned.</p></dd>
 
 
 <dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
-<dd><p>integer; number of decimal places for printing</p></dd>
+<dd><p>integer; number of decimal places for printing.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
-<dd><p>character string specifying the plot title</p></dd>
+<dd><p>character string specifying the plot title.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>confusion()</code> returns an object of class <code>"Confusion"</code> containing:</p><dl><dt><code>table</code></dt>
-<dd><p>confusion matrix</p></dd>
+<dd><p>confusion matrix.</p></dd>
 
 <dt><code>pos</code></dt>
-<dd><p>positive class (binary only, else <code>NULL</code>)</p></dd>
+<dd><p>positive class (binary only, else <code>NULL</code>).</p></dd>
 
 <dt><code>diag</code></dt>
-<dd><p>number of correct predictions</p></dd>
+<dd><p>number of correct predictions.</p></dd>
 
 <dt><code>n</code></dt>
-<dd><p>total number of observations</p></dd>
+<dd><p>total number of observations.</p></dd>
 
 <dt><code>acc</code>, <code>accLci</code>, <code>accUci</code></dt>
-<dd><p>accuracy and CI</p></dd>
+<dd><p>accuracy and CI.</p></dd>
 
 <dt><code>conf.level</code></dt>
-<dd><p>confidence level used for the accuracy CI</p></dd>
+<dd><p>confidence level used for the accuracy CI.</p></dd>
 
 <dt><code>nir</code></dt>
-<dd><p>no-information rate</p></dd>
+<dd><p>no-information rate.</p></dd>
 
 <dt><code>accPValue</code></dt>
 <dd><p>p-value for accuracy greater than the
-no-information rate</p></dd>
+no-information rate.</p></dd>
 
 <dt><code>kappa</code></dt>
-<dd><p>Cohen's kappa</p></dd>
+<dd><p>Cohen's kappa.</p></dd>
 
 <dt><code>mcnemarPValue</code></dt>
-<dd><p>McNemar test p-value</p></dd>
+<dd><p>McNemar test p-value.</p></dd>
 
 <dt><code>byclass</code></dt>
-<dd><p>matrix of class-wise metrics</p></dd>
+<dd><p>matrix of class-wise metrics.</p></dd>
 
 
 </dl><p><code>sensitivity()</code> and <code>specificity()</code> return a named numeric vector containing

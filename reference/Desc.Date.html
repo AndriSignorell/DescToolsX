@@ -19,7 +19,7 @@ weekdays and months."><meta property="og:image" content="/logo.png"></head><body
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,7 +67,7 @@ weekdays and months.</p>
 <span>  <span class="va">x</span>,</span>
 <span>  main <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  plotit <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  output <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  wprobs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">/</span><span class="fl">7</span>, <span class="fl">7</span><span class="op">)</span>,</span>
 <span>  mprobs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
@@ -80,7 +80,7 @@ weekdays and months.</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a dichotomous numeric, integer, factor, character, or logical
-vector</p></dd>
+vector.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
@@ -96,10 +96,16 @@ on the classes of the variables. Default can be defined by
 the option <code>plotit</code>, if it does not exist then it's set to <code>FALSE</code>.</p></dd>
 
 
-<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>integer controlling verbosity of table output.
-One of <code>1</code> (minimal), <code>2</code> (default), <code>3</code> (extensive).
-Applies to tables only.</p></dd>
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>character string controlling the amount of printed output,
+one of <code>"default"</code>, <code>"reduced"</code> or <code>"extended"</code>. <code>NULL</code> (default) uses
+the option <code>output</code> (see <code><a href="setDescToolsXOption.html">setDescToolsXOption()</a></code>), and <code>"default"</code> if
+that is not set. Everything is computed in any case, so the level can
+also be chosen when printing: <code>print(x, output = "extended")</code>.
+The levels differ for dates, tables and the variable pairs
+numeric ~ numeric, categorical ~ numeric and
+categorical ~ categorical; the other descriptions accept the argument
+but have a single level.</p></dd>
 
 
 <dt id="arg-wprobs">wprobs<a class="anchor" aria-label="anchor" href="#arg-wprobs"></a></dt>
@@ -116,29 +122,29 @@ in a non-leap year are used.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>further arguments passed to methods</p></dd>
+<dd><p>further arguments passed to methods.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>an object of class <code>c("Desc.Date", "Desc")</code> with components:</p><dl><dt><code>core</code></dt>
-<dd><p>time-axis statistics</p></dd>
+<dd><p>time-axis statistics.</p></dd>
 
 <dt><code>weekday</code></dt>
 <dd><p>observed and expected weekday counts, standardized
-residuals, and p-value</p></dd>
+residuals, and p-value.</p></dd>
 
 <dt><code>month</code></dt>
 <dd><p>observed and expected month counts, standardized
-residuals, and p-value</p></dd>
+residuals, and p-value.</p></dd>
 
 <dt><code>sentinel</code></dt>
 <dd><p>heuristic data-quality diagnostics: <code>flag</code>,
 <code>reason</code> (character vector of all triggered checks, empty if
-none), <code>lowest</code>, <code>highest</code></p></dd>
+none), <code>lowest</code>, <code>highest</code>.</p></dd>
 
 <dt><code>meta</code></dt>
-<dd><p>metadata</p></dd>
+<dd><p>metadata.</p></dd>
 
 
 </dl></div>
@@ -170,7 +176,7 @@ as a diagnostic aid rather than a formal validation procedure.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="Desc.html">desc()</a></code>, <code><a href="print.Desc.Date.html">print.Desc.Date()</a></code></p>
+    <div class="dont-index"><p><code><a href="Desc.html">desc()</a></code>, <code><a href="print.Desc.Date.html">print.Desc.Date()</a></code>, <code><a href="plot.Desc.Date.html">plot.Desc.Date()</a></code></p>
 <p>Other desc:
 <code><a href="Desc.html">desc()</a></code>,
 <code><a href="Desc.factor.html">desc.factor()</a></code>,

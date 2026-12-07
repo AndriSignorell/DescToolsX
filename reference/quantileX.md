@@ -20,12 +20,12 @@ quantileX(
 
 - x:
 
-  a numeric vector
+  a numeric vector.
 
 - probs:
 
   numeric vector of probabilities with values in \\\[0,1\]\\; `NA` is
-  allowed
+  allowed.
 
 - weights:
 
@@ -36,7 +36,7 @@ quantileX(
 - na.rm:
 
   logical; if `TRUE`, observations with a missing value or a missing
-  weight are removed before the computation
+  weight are removed before the computation.
 
 - names:
 

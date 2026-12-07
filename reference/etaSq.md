@@ -5,13 +5,13 @@ Calculates eta-squared, partial eta-squared and generalized eta-squared
 ## Usage
 
 ``` r
-etaSq(fit, type = 2, anova = FALSE)
+etaSq(fit, type = 2, output = c("default", "extended"))
 
 # S3 method for class 'lm'
-etaSq(fit, type = 2, anova = FALSE)
+etaSq(fit, type = 2, output = c("default", "extended"))
 
 # S3 method for class 'aovlist'
-etaSq(fit, type = 1, anova = FALSE)
+etaSq(fit, type = 1, output = c("default", "extended"))
 
 aovlDetails(fit)
 
@@ -32,30 +32,32 @@ aovlErrorTerms(fit)
   type of sums of squares to calculate. `etaSq.aovlist()` requires
   `type = 1`, which is its default.
 
-- anova:
+- output:
 
-  logical; whether to include the full ANOVA table with the effect sizes
+  character string, either `"default"` for the effect sizes only, or
+  `"extended"` to include the full ANOVA table.
 
 ## Value
 
 for `etaSq.lm()`, a numeric matrix with one row per model term and
 columns `eta.sq` and `eta.sq.part`; for `etaSq.aovlist()`, a numeric
-matrix that additionally contains `eta.sq.gen`. If `anova = TRUE`, ANOVA
-statistics are included in additional columns. `aovlDetails()` returns a
-data frame of effect terms and their ANOVA statistics, while
-`aovlErrorTerms()` returns a list with components:
+matrix that additionally contains `eta.sq.gen`. If
+`output = "extended"`, ANOVA statistics are included in additional
+columns. `aovlDetails()` returns a data frame of effect terms and their
+ANOVA statistics, while `aovlErrorTerms()` returns a list with
+components:
 
 - `SS`:
 
-  error sums of squares
+  error sums of squares.
 
 - `MS`:
 
-  error mean squares
+  error mean squares.
 
 - `DF`:
 
-  error degrees of freedom
+  error degrees of freedom.
 
 ## Details
 
@@ -170,7 +172,7 @@ dfSPF <- data.frame(id=factor(rep(1:(3*10), times=3)),
           IVwth=factor(rep(1:3, each=3*10)),
           DV=c(DV_t1, DV_t2, DV_t3))
 spf <- aov(DV ~ IVbtw*IVwth + Error(id/IVwth), data=dfSPF)
-etaSq(spf, type=1, anova=TRUE)
+etaSq(spf, type=1, output="extended")
 #>                 eta.sq eta.sq.part eta.sq.gen         SS df        MS      SSE
 #> IVbtw       0.01359217  0.03775582 0.01693141  1.1645622  2 0.5822811 29.68002
 #> IVwth       0.18569613  0.29547219 0.19048057 15.9102422  2 7.9551211 37.93659

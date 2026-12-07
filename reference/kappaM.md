@@ -20,7 +20,7 @@ kappaM(
 - x:
 
   a \\n \times m\\ matrix or data frame, \\n\\ subjects in rows and
-  \\m\\ raters in columns
+  \\m\\ raters in columns.
 
 - conf.level:
 
@@ -57,15 +57,15 @@ otherwise the vector has elements:
 
 - `est`:
 
-  point estimate of the selected kappa coefficient
+  point estimate of the selected kappa coefficient.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

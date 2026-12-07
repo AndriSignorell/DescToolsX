@@ -22,11 +22,11 @@ hodgesLehmann(
 
 - x:
 
-  numeric vector
+  numeric vector.
 
 - y:
 
-  optional numeric vector
+  optional numeric vector.
 
 - conf.level:
 
@@ -50,7 +50,7 @@ hodgesLehmann(
 - na.rm:
 
   logical; if `TRUE`, missing values are removed from `x` and `y`
-  separately before the computation
+  separately before the computation.
 
 - ...:
 
@@ -66,15 +66,15 @@ with elements:
 
 - `est`:
 
-  point estimate of the Hodges-Lehmann location
+  point estimate of the Hodges-Lehmann location.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

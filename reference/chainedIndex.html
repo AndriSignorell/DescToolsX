@@ -21,7 +21,7 @@ time, and the weights are updated with every link."><meta property="og:image" co
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,11 +83,11 @@ time, and the weights are updated with every link.</p>
 
 
 <dl><dt id="arg-p">p<a class="anchor" aria-label="anchor" href="#arg-p"></a></dt>
-<dd><p>numeric vector of prices, one value per item and period</p></dd>
+<dd><p>numeric vector of prices, one value per item and period.</p></dd>
 
 
 <dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>vector identifying the item of each price</p></dd>
+<dd><p>vector identifying the item of each price.</p></dd>
 
 
 <dt id="arg-period">period<a class="anchor" aria-label="anchor" href="#arg-period"></a></dt>
@@ -97,11 +97,11 @@ type (numeric, Date, factor, ...)</p></dd>
 
 <dt id="arg-q">q<a class="anchor" aria-label="anchor" href="#arg-q"></a></dt>
 <dd><p>numeric vector of quantities belonging to <code>p</code>, or <code>NULL</code> for the
-unweighted estimators</p></dd>
+unweighted estimators.</p></dd>
 
 
 <dt id="arg-estimator">estimator<a class="anchor" aria-label="anchor" href="#arg-estimator"></a></dt>
-<dd><p>the index formula used for the links, see <code><a href="priceIndex.html">priceIndex()</a></code></p></dd>
+<dd><p>the index formula used for the links, see <code><a href="priceIndex.html">priceIndex()</a></code>.</p></dd>
 
 
 <dt id="arg-base">base<a class="anchor" aria-label="anchor" href="#arg-base"></a></dt>
@@ -118,17 +118,17 @@ value is <code>NA</code>.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame with one row per period and the columns</p><dl><dt><code>period</code></dt>
-<dd><p>the period</p></dd>
+<dd><p>the period.</p></dd>
 
 <dt><code>index</code></dt>
-<dd><p>the chained index, 1 in the base period</p></dd>
+<dd><p>the chained index, 1 in the base period.</p></dd>
 
 <dt><code>link</code></dt>
 <dd><p>the bilateral index against the previous period, <code>NA</code> in
-the first period</p></dd>
+the first period.</p></dd>
 
 <dt><code>n</code></dt>
-<dd><p>the number of matched items the link is based on</p></dd>
+<dd><p>the number of matched items the link is based on.</p></dd>
 
 
 </dl></div>

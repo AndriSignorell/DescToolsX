@@ -17,7 +17,7 @@ highLow(x, nLow = 5L, nHigh = nLow, na.last = NA)
 
 - x:
 
-  a numeric vector
+  a numeric vector.
 
 - k:
 
@@ -40,12 +40,12 @@ highLow(x, nLow = 5L, nHigh = nLow, na.last = NA)
 - nLow:
 
   number of smallest values included in the formatted output; defaults
-  to 5
+  to 5.
 
 - nHigh:
 
   number of largest values included in the formatted output; defaults to
-  `nLow`
+  `nLow`.
 
 ## Value
 
@@ -54,11 +54,11 @@ for `large()` and `small()`, a vector of extreme values when
 
 - `value`:
 
-  extreme values
+  extreme values.
 
 - `frequency`:
 
-  corresponding frequencies
+  corresponding frequencies.
 
 `highLow()` returns a character scalar containing formatted lowest and
 highest values with frequencies.

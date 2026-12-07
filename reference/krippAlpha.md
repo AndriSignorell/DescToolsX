@@ -24,7 +24,7 @@ krippAlpha(
 - x:
 
   a data frame, matrix, or similar wide-format object containing ratings
-  (columns = raters, rows = subjects/items)
+  (columns = raters, rows = subjects/items).
 
 - conf.level:
 
@@ -62,8 +62,8 @@ krippAlpha(
 
 - output:
 
-  output format, either `"default"` (default) or `"extended"` for
-  extended results
+  character string, either `"default"` for the estimate only, or
+  `"extended"` for the full list of results, see Value.
 
 - ...:
 
@@ -81,46 +81,46 @@ numeric vector with elements:
 
 - `est`:
 
-  point estimate of Krippendorff's alpha
+  point estimate of Krippendorff's alpha.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 If `output = "extended"`, a list with elements:
 
-- `alpha`:
+- `est`:
 
-  point estimate of Krippendorff's alpha
+  point estimate of Krippendorff's alpha.
 
 - `Do`:
 
-  observed disagreement
+  observed disagreement.
 
 - `De`:
 
-  expected disagreement under chance
+  expected disagreement under chance.
 
 - `O`:
 
-  coincidence matrix
+  coincidence matrix.
 
 - `nV`:
 
-  category totals in coincidence space
+  category totals in coincidence space.
 
 - `delta2`:
 
-  pairwise distance matrix for the selected metric
+  pairwise distance matrix for the selected metric.
 
 - `ci`:
 
   named numeric vector with `est`, `lci`, and `uci`, or `NA` if no
-  interval is requested
+  interval is requested.
 
 ## Details
 

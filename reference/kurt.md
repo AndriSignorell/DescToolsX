@@ -76,15 +76,15 @@ with elements:
 
 - `est`:
 
-  kurtosis estimate
+  kurtosis estimate.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

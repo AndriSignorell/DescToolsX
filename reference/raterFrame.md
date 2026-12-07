@@ -14,24 +14,24 @@ raterFrame(formula, data, subset, na.action, dropSubj = FALSE)
 
 - formula:
 
-  something like `rating ~ subjects | raters`
+  something like `rating ~ subjects | raters`.
 
 - data:
 
-  the data
+  the data.
 
 - subset:
 
-  potential subset, evaluated in the long-format data
+  potential subset, evaluated in the long-format data.
 
 - na.action:
 
   what should happen with missings, applied per subject (i.e. to the
-  rows of the wide result)
+  rows of the wide result).
 
 - dropSubj:
 
-  logical; whether to drop the subject column (default `FALSE`)
+  logical; whether to drop the subject column (default `FALSE`).
 
 ## Value
 

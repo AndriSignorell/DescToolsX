@@ -23,11 +23,11 @@ hoeffdingD(
 
 - x:
 
-  numeric vector
+  numeric vector.
 
 - y:
 
-  numeric vector with the same length as `x`
+  numeric vector with the same length as `x`.
 
 - engine:
 

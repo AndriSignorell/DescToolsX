@@ -27,13 +27,13 @@ medianX(x, breaks, ...)
 - x:
 
   an object for which a method has been defined, or a numeric vector
-  containing the values whose median is to be computed
+  containing the values whose median is to be computed.
 
 - ...:
 
   further arguments passed to
   [`stats::median()`](https://rdrr.io/r/stats/median.html) in the
-  unweighted default method, otherwise unused
+  unweighted default method, otherwise unused.
 
 - weights:
 
@@ -45,7 +45,7 @@ medianX(x, breaks, ...)
 - na.rm:
 
   a logical value indicating whether `NA` values should be stripped
-  before the computation proceeds
+  before the computation proceeds.
 
 - breaks:
 

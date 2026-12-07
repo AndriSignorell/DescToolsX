@@ -49,21 +49,21 @@ percTable(
 
 - ...:
 
-  further arguments passed to `print.PercTable()`
+  further arguments passed to `print.PercTable()`.
 
 - x:
 
-  a table, a matrix, or a vector to be tabulated
+  a table, a matrix, or a vector to be tabulated.
 
 - y:
 
-  an optional second vector to be tabulated against `x`
+  an optional second vector to be tabulated against `x`.
 
 - formula:
 
   a formula of the form `lhs ~ rhs` where `lhs` will be tabled versus
   rhs (`table(lhs, rhs)`); `lhs ~ a:b` tables `lhs` against the cells of
-  `a` and `b`
+  `a` and `b`.
 
 - data:
 
@@ -76,7 +76,7 @@ percTable(
 
   an optional expression specifying a subset of observations, evaluated
   in `data` (`subset = wine_delivered == 0`), as in
-  [`xtabs()`](https://rdrr.io/r/stats/xtabs.html)
+  [`xtabs()`](https://rdrr.io/r/stats/xtabs.html).
 
 - na.action:
 
@@ -90,11 +90,11 @@ percTable(
 - prop:
 
   character vector specifying the proportions to display, using
-  `"rows"`, `"cols"`, `"total"`, or `"none"`
+  `"rows"`, `"cols"`, `"total"`, or `"none"`.
 
 - expected:
 
-  logical; whether to include expected counts under independence
+  logical; whether to include expected counts under independence.
 
 - margins:
 
@@ -109,12 +109,12 @@ percTable(
 
 - row.vars:
 
-  a vector of row variables (see Details)
+  a vector of row variables (see Details).
 
 - justify:
 
   either `"left"` or `"right"` for defining the alignment of the table
-  cells
+  cells.
 
 - blockSep:
 

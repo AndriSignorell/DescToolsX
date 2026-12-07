@@ -13,15 +13,15 @@ nmae(x, ref, trainY, na.rm = FALSE)
 
 - x:
 
-  numeric vector of predicted values
+  numeric vector of predicted values.
 
 - ref:
 
-  numeric vector of reference (true) values
+  numeric vector of reference (true) values.
 
 - trainY:
 
-  numeric vector used as the normalization baseline
+  numeric vector used as the normalization baseline.
 
 - na.rm:
 

@@ -17,7 +17,7 @@ likelihood (ml) estimation are supported."><meta property="og:image" content="/l
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,9 +63,9 @@ likelihood (ml) estimation are supported.</p>
 <span>  <span class="va">x</span>,</span>
 <span>  y <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  estimator <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two-step"</span>, <span class="st">"ml"</span><span class="op">)</span>,</span>
-<span>  returnSE <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  maxCor <span class="op">=</span> <span class="fl">0.9999</span>,</span>
+<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"default"</span>, <span class="st">"extended"</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -75,7 +75,7 @@ likelihood (ml) estimation are supported.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>a contingency table or an ordinal vector</p></dd>
+<dd><p>a contingency table or an ordinal vector.</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
@@ -94,40 +94,42 @@ is constructed via <code>table(x, y, \dots)</code>.</p></dd>
 </dl></dd>
 
 
-<dt id="arg-returnse">returnSE<a class="anchor" aria-label="anchor" href="#arg-returnse"></a></dt>
-<dd><p>logical; if <code>TRUE</code>, standard errors are computed via the
-Hessian matrix. This requires ml estimation, so it is an error to
-combine it with <code>estimator = "two-step"</code>.</p></dd>
-
-
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
-<dd><p>a list of control parameters passed to <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">stats::optim()</a></code></p></dd>
+<dd><p>a list of control parameters passed to <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">stats::optim()</a></code>.</p></dd>
 
 
 <dt id="arg-maxcor">maxCor<a class="anchor" aria-label="anchor" href="#arg-maxcor"></a></dt>
 <dd><p>numeric; maximum absolute correlation allowed (default
-<code>0.9999</code>) to avoid numerical issues near the boundary</p></dd>
+<code>0.9999</code>) to avoid numerical issues near the boundary.</p></dd>
+
+
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>character string, either <code>"default"</code> for the correlation
+only, or <code>"extended"</code> for the full set of estimates with standard
+errors computed via the Hessian matrix. The latter requires
+ml estimation, so it is an error to combine it with
+<code>estimator = "two-step"</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>further arguments passed to <code><a href="https://rdrr.io/r/base/table.html" class="external-link">table()</a></code> when <code>y</code>
-is supplied, for example <code>useNA</code></p></dd>
+is supplied, for example <code>useNA</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>if <code>returnSE = FALSE</code>, a numeric value giving the estimated correlation.</p>
-<p>If <code>returnSE = TRUE</code>, a list with components:</p><dl><dt><code>type</code></dt>
-<dd><p>type of correlation</p></dd>
+    <p>if <code>output = "default"</code>, a numeric value giving the estimated correlation.</p>
+<p>If <code>output = "extended"</code>, a list with components:</p><dl><dt><code>type</code></dt>
+<dd><p>type of correlation.</p></dd>
 
 <dt><code>rho</code></dt>
-<dd><p>estimated polychoric correlation</p></dd>
+<dd><p>estimated polychoric correlation.</p></dd>
 
 <dt><code>rowCuts</code></dt>
-<dd><p>estimated row thresholds</p></dd>
+<dd><p>estimated row thresholds.</p></dd>
 
 <dt><code>colCuts</code></dt>
-<dd><p>estimated column thresholds</p></dd>
+<dd><p>estimated column thresholds.</p></dd>
 
 <dt><code>var</code></dt>
 <dd><p>variance-covariance matrix of the estimates, on the
@@ -136,16 +138,16 @@ scale of <code>rho</code> and the thresholds. The optimiser works on
 back with the delta method, factor \((1 - \rho^2)\).</p></dd>
 
 <dt><code>n</code></dt>
-<dd><p>total sample size</p></dd>
+<dd><p>total sample size.</p></dd>
 
 <dt><code>chisq</code></dt>
-<dd><p>likelihood-ratio test statistic</p></dd>
+<dd><p>likelihood-ratio test statistic.</p></dd>
 
 <dt><code>df</code></dt>
-<dd><p>degrees of freedom</p></dd>
+<dd><p>degrees of freedom.</p></dd>
 
 <dt><code>estimator</code></dt>
-<dd><p>estimation method actually used</p></dd>
+<dd><p>estimation method actually used.</p></dd>
 
 
 </dl><p>The returned object has class <code>"Polychor"</code>.</p>
@@ -200,7 +202,7 @@ correlation coefficient. <em>Psychometrika</em>, 44(4), 443–460.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.6290183</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># With standard errors</span></span></span>
-<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">polychorCor</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, estimator <span class="op">=</span> <span class="st">"ml"</span>, returnSE <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">polychorCor</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, estimator <span class="op">=</span> <span class="st">"ml"</span>, output <span class="op">=</span> <span class="st">"extended"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">res</span><span class="op">$</span><span class="va">rho</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.6290183</span>
 <span class="r-in"><span></span></span>

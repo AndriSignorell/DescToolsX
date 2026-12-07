@@ -15,7 +15,7 @@ extending classical descriptive statistics with key time series diagnostics."><m
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@ extending classical descriptive statistics with key time series diagnostics.</p>
 <span>  maxLag <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  main <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  plotit <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  output <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  digits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -79,11 +79,11 @@ extending classical descriptive statistics with key time series diagnostics.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>a univariate object of class <code>"ts"</code></p></dd>
+<dd><p>a univariate object of class <code>"ts"</code>.</p></dd>
 
 
 <dt id="arg-maxlag">maxLag<a class="anchor" aria-label="anchor" href="#arg-maxlag"></a></dt>
-<dd><p>number of lags used in the Ljung-Box test; defaults to 12</p></dd>
+<dd><p>number of lags used in the Ljung-Box test; defaults to 12.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
@@ -99,18 +99,24 @@ on the classes of the variables. Default can be defined by
 the option <code>plotit</code>, if it does not exist then it's set to <code>FALSE</code>.</p></dd>
 
 
-<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>integer controlling verbosity of table output.
-One of <code>1</code> (minimal), <code>2</code> (default), <code>3</code> (extensive).
-Applies to tables only.</p></dd>
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>character string controlling the amount of printed output,
+one of <code>"default"</code>, <code>"reduced"</code> or <code>"extended"</code>. <code>NULL</code> (default) uses
+the option <code>output</code> (see <code><a href="setDescToolsXOption.html">setDescToolsXOption()</a></code>), and <code>"default"</code> if
+that is not set. Everything is computed in any case, so the level can
+also be chosen when printing: <code>print(x, output = "extended")</code>.
+The levels differ for dates, tables and the variable pairs
+numeric ~ numeric, categorical ~ numeric and
+categorical ~ categorical; the other descriptions accept the argument
+but have a single level.</p></dd>
 
 
 <dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
-<dd><p>number of digits used to format numeric values</p></dd>
+<dd><p>number of digits used to format numeric values.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>further arguments passed to methods</p></dd>
+<dd><p>further arguments passed to methods.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -10,10 +10,10 @@ quantitative variables. The function is dispatched automatically by
 .descNN(y, x, conf.level = 0.95)
 
 # S3 method for class 'Desc.nn'
-print(x, verbose = NULL, ...)
+print(x, output = NULL, ...)
 
 # S3 method for class 'Desc.nn'
-plot(x, main = x$meta$main, which = 1, verbose = NULL, ...)
+plot(x, main = x$meta$main, which = 1, ...)
 ```
 
 ## Arguments
@@ -21,14 +21,13 @@ plot(x, main = x$meta$main, which = 1, verbose = NULL, ...)
 - x:
 
   numeric predictor for `.descNN()`, or an object of class `"Desc.nn"`
-  for the print and plot methods
+  for the print and plot methods.
 
-- verbose:
+- output:
 
-  integer controlling the amount of printed output (1, 2, or 3). `NULL`
-  (default) falls back to
-  `x$meta$verbose \%||\% getOption("DescTools.verbose", 2)`. Has no
-  effect on [`plot()`](https://rdrr.io/r/graphics/plot.default.html).
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
+  level given to [`desc()`](Desc.md).
 
 - ...:
 
@@ -53,11 +52,11 @@ plot(x, main = x$meta$main, which = 1, verbose = NULL, ...)
 
 - y:
 
-  numeric response variable
+  numeric response variable.
 
 - conf.level:
 
-  confidence level for interval estimates (default 0.95)
+  confidence level for interval estimates (default 0.95).
 
 ## Value
 
@@ -66,38 +65,38 @@ plot(x, main = x$meta$main, which = 1, verbose = NULL, ...)
 
 - `est`:
 
-  point estimate of the coefficient
+  point estimate of the coefficient.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 - `p`:
 
-  p-value
+  p-value.
 
 The print and plot methods return `x` invisibly.
 
 ## Details
 
-**Print output by verbose level:**
+**Print output by level:**
 
-- `verbose = 1`:
+- `output = "reduced"`:
 
   Summary (n, missings), Pearson r and Spearman r each with confidence
   interval and effect size label, linear regression coefficients
   (estimate, CI, significance) and R².
 
-- `verbose = 2` (default):
+- `output = "default"`:
 
   All of the above, plus residual standard error and Shapiro-Wilk test
   on residuals.
 
-- `verbose = 3`:
+- `output = "extended"`:
 
   All of the above, plus Breusch-Pagan test for heteroscedasticity and
   Cook's distance summary.
@@ -211,7 +210,7 @@ desc(temperature ~ delivery_min, Pizza)
 
 
 # more detail
-desc(temperature ~ delivery_min, Pizza, verbose = 3)
+desc(temperature ~ delivery_min, Pizza, output = "extended")
 #> ────────────────────────────────────────────────────────────────────────────── 
 #> temperature ~ delivery_min (Pizza) (Desc.nn)
 #> 
@@ -232,10 +231,9 @@ desc(temperature ~ delivery_min, Pizza, verbose = 3)
 #>   Cook's distance: max = 0.0248,  n > 4/n threshold: 71
 #> 
 
-
 # store result, print and plot separately
 d <- desc(temperature ~ delivery_min, Pizza, plotit = FALSE)
-print(d, verbose = 1)
+print(d, output = "reduced")
 #> ────────────────────────────────────────────────────────────────────────────── 
 #> temperature ~ delivery_min (Pizza) (Desc.nn)
 #> 

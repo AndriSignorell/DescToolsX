@@ -26,7 +26,7 @@ huberM(
 
 - x:
 
-  numeric vector of data values
+  numeric vector of data values.
 
 - conf.level:
 
@@ -72,12 +72,12 @@ huberM(
 - na.rm:
 
   logical; whether to remove missing values before computation; default
-  is `FALSE`
+  is `FALSE`.
 
 - ...:
 
   further arguments passed to the bootstrap engine when
-  `method = "boot"`: `R`, `type`, `parallel`, and `ncpus`; see Details
+  `method = "boot"`: `R`, `type`, `parallel`, and `ncpus`; see Details.
 
 ## Value
 
@@ -86,15 +86,15 @@ with elements:
 
 - `est`:
 
-  location estimate from Huber's M-estimator
+  location estimate from Huber's M-estimator.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

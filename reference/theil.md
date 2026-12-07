@@ -12,7 +12,7 @@ theil(x, weights = NULL, na.rm = FALSE)
 
 - x:
 
-  numeric vector of non-negative values, such as incomes
+  numeric vector of non-negative values, such as incomes.
 
 - weights:
 

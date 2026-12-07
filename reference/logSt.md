@@ -17,7 +17,7 @@ logStInv(x, base = NULL, threshold = NULL)
 
 - x:
 
-  a vector or matrix of data to transform
+  a vector or matrix of data to transform.
 
 - base:
 
@@ -28,7 +28,7 @@ logStInv(x, base = NULL, threshold = NULL)
 - calib:
 
   a vector or matrix of data used to calibrate the transformation and
-  determine the required constant \\c\\
+  determine the required constant \\c\\.
 
 - threshold:
 
@@ -39,7 +39,7 @@ logStInv(x, base = NULL, threshold = NULL)
 - mult:
 
   a tuning constant affecting the transformation of small values, as
-  described in Details
+  described in Details.
 
 ## Value
 

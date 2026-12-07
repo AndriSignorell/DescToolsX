@@ -21,11 +21,11 @@ ccc(
 
 - x:
 
-  a numeric vector
+  a numeric vector.
 
 - y:
 
-  a numeric vector of equal length to `x`
+  a numeric vector of equal length to `x`.
 
 - conf.level:
 
@@ -49,7 +49,7 @@ ccc(
 - na.rm:
 
   logical; if `TRUE`, incomplete observation pairs are removed before
-  computation
+  computation.
 
 - ...:
 
@@ -77,31 +77,31 @@ Additional diagnostics are stored as attributes:
 
 - `nObs`:
 
-  number of observations used
+  number of observations used.
 
 - `scaleShift`:
 
-  scale shift parameter
+  scale shift parameter.
 
 - `locationShift`:
 
-  location shift parameter
+  location shift parameter.
 
 - `biasCorrection`:
 
-  bias correction factor
+  bias correction factor.
 
 - `method`:
 
-  confidence interval method, if applicable
+  confidence interval method, if applicable.
 
 - `confLevel`:
 
-  confidence level, if applicable
+  confidence level, if applicable.
 
 - `sides`:
 
-  confidence interval type, if applicable
+  confidence interval type, if applicable.
 
 ## Details
 

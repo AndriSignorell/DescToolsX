@@ -8,37 +8,37 @@ as range, span, coverage and fundamental quantiles.
 
 ``` r
 # S3 method for class 'Desc.Date'
-print(x, verbose = NULL, ...)
+print(x, output = NULL, ...)
 ```
 
 ## Arguments
 
 - x:
 
-  an object of class `"Desc.Date"`
+  an object of class `"Desc.Date"`.
 
-- verbose:
+- output:
 
-  integer controlling the amount of printed detail. If `NULL`, the
-  verbosity stored in the object metadata is used.
+  character string controlling the amount of printed output. If `NULL`
+  (default), the level given to [`desc()`](Desc.md) is used.
 
-  0–1
+  `"reduced"`
 
   :   core statistics only (range, span, coverage, quantiles, and
       sentinel detection)
 
-  2
+  `"default"`
 
   :   additionally prints weekday distribution with observed counts,
       expected counts, standardized residuals and chi-square p-value
 
-  3
+  `"extended"`
 
   :   additionally prints month distribution
 
 - ...:
 
-  further arguments passed to underlying print methods
+  further arguments passed to underlying print methods.
 
 ## Value
 
@@ -47,9 +47,9 @@ the console.
 
 ## Details
 
-Depending on the selected verbosity level, weekday and month
-distributions are shown including observed and expected counts,
-standardized residuals and chi-square p-values.
+Depending on `output`, weekday and month distributions are shown
+including observed and expected counts, standardized residuals and
+chi-square p-values.
 
 Standardized residuals are displayed together with a directional
 deviation marker using "+" and "-" symbols. These markers reflect the

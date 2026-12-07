@@ -135,5 +135,4 @@ p <- outer(
 )
 dimnames(p) <- list(vars, vars)
 plotWeb(keepSig(m, p = p))
-
 ```

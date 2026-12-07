@@ -22,7 +22,7 @@ contCoef(
 - x:
 
   either a contingency table, a two-column object (matrix, data.frame or
-  list), or a vector of observations (together with `y`)
+  list), or a vector of observations (together with `y`).
 
 - y:
 
@@ -42,7 +42,7 @@ contCoef(
 - correct:
 
   logical; whether Sakoda's adjusted Pearson's C should be returned;
-  defaults to `FALSE`
+  defaults to `FALSE`.
 
 - ...:
 
@@ -59,15 +59,15 @@ coefficient; otherwise a named numeric vector with elements:
 
 - `est`:
 
-  point estimate of the contingency coefficient
+  point estimate of the contingency coefficient.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

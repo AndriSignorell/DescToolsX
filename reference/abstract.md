@@ -27,15 +27,15 @@ print(x, width = NULL, truncate = NULL, print.gap = 2, ...)
 
 - x:
 
-  a `data.frame` to be described
+  a `data.frame` to be described.
 
 - sep:
 
-  the separator for concatenating the levels of a factor
+  the separator for concatenating the levels of a factor.
 
 - zeroForm:
 
-  a symbol to be used when a variable has zero NAs
+  a symbol to be used when a variable has zero NAs.
 
 - maxLevels:
 
@@ -59,11 +59,11 @@ print(x, width = NULL, truncate = NULL, print.gap = 2, ...)
 
 - print.gap:
 
-  integer; number of spaces between columns
+  integer; number of spaces between columns.
 
 - ...:
 
-  further arguments passed to the `print` method
+  further arguments passed to the `print` method.
 
 ## Value
 
@@ -71,27 +71,27 @@ a data frame of class `Abstract` with columns:
 
 - `Nr`:
 
-  column number
+  column number.
 
 - `Class`:
 
-  column class
+  column class.
 
 - `ColName`:
 
-  column name
+  column name.
 
 - `NAs`:
 
-  number of missing values
+  number of missing values.
 
 - `Levels`:
 
-  factor levels, if applicable
+  factor levels, if applicable.
 
 - `Label`:
 
-  descriptive column label
+  descriptive column label.
 
 When printing, the `Label` column is hidden if no labels are set.
 

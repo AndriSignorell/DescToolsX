@@ -17,7 +17,7 @@ based confidence interval and an optional small-sample bias correction."><meta p
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,11 +75,11 @@ based confidence interval and an optional small-sample bias correction.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>numeric vector containing the treatment group</p></dd>
+<dd><p>numeric vector containing the treatment group.</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
-<dd><p>numeric vector containing the control group</p></dd>
+<dd><p>numeric vector containing the control group.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
@@ -96,7 +96,7 @@ interval (one of <code>"two.sided"</code> (default), <code>"left"</code> or
 <dt id="arg-usecontrolsd">useControlSd<a class="anchor" aria-label="anchor" href="#arg-usecontrolsd"></a></dt>
 <dd><p>logical, if <code>TRUE</code> (default) the standard
 deviation of the control group <code>y</code> is used for standardization,
-otherwise the one of <code>x</code></p></dd>
+otherwise the one of <code>x</code>.</p></dd>
 
 
 <dt id="arg-correct">correct<a class="anchor" aria-label="anchor" href="#arg-correct"></a></dt>
@@ -116,13 +116,13 @@ values, <code>NA</code> is returned.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>a named numeric vector. If <code>conf.level = NA</code>, only
 <code>est</code> is returned; otherwise the vector has elements:</p><dl><dt><code>est</code></dt>
-<dd><p>point estimate of Glass' delta</p></dd>
+<dd><p>point estimate of Glass' delta.</p></dd>
 
 <dt><code>lci</code></dt>
-<dd><p>lower confidence interval bound</p></dd>
+<dd><p>lower confidence interval bound.</p></dd>
 
 <dt><code>uci</code></dt>
-<dd><p>upper confidence interval bound</p></dd>
+<dd><p>upper confidence interval bound.</p></dd>
 
 
 </dl><p>In both cases the result carries the attribute <code>"magnitude"</code> with

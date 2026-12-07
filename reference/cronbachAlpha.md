@@ -14,8 +14,8 @@ cronbachAlpha(
   x,
   conf.level = NA,
   sides = c("two.sided", "left", "right"),
-  returnConditional = FALSE,
-  na.rm = FALSE
+  na.rm = FALSE,
+  output = c("default", "extended")
 )
 ```
 
@@ -24,7 +24,7 @@ cronbachAlpha(
 - x:
 
   a \\n \times m\\ matrix or data frame with item responses, \\n\\
-  subjects (in rows) and \\m\\ items (in columns)
+  subjects (in rows) and \\m\\ items (in columns).
 
 - conf.level:
 
@@ -37,19 +37,19 @@ cronbachAlpha(
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
   [`ConfidenceIntervals()`](ConfidenceIntervals.md).
 
-- returnConditional:
-
-  logical; if `TRUE`, alpha is additionally calculated for the dataset
-  with each item left out
-
 - na.rm:
 
   logical; if `TRUE`, incomplete cases are removed before the
-  computation proceeds
+  computation proceeds.
+
+- output:
+
+  character string, either `"default"` for alpha of all items, or
+  `"extended"` to additionally calculate alpha with each item left out.
 
 ## Value
 
-a named numeric vector, or a list when `returnConditional = TRUE`.
+a named numeric vector, or a list when `output = "extended"`.
 
 If `na.rm = FALSE` and `x` contains missing values, the same structure
 is returned with `NA_real_` throughout.
@@ -69,11 +69,11 @@ it has elements:
 
   upper confidence interval bound.
 
-If `returnConditional = TRUE`, a list with the components:
+If `output = "extended"`, a list with the components:
 
 - `unconditional`:
 
-  alpha for the full set of items, as above
+  alpha for the full set of items, as above.
 
 - `conditional`:
 
@@ -149,7 +149,7 @@ cronbachAlpha(tmp[, 1:4], conf.level = 0.95)
 #>  0.4029851 -0.1799176  0.7377321 
 
 # the conditional table is labelled with the column names of x
-cronbachAlpha(tmp[, 1:4], returnConditional = TRUE, conf.level = 0.95)
+cronbachAlpha(tmp[, 1:4], output = "extended", conf.level = 0.95)
 #> $unconditional
 #>        est        lci        uci 
 #>  0.4029851 -0.1799176  0.7377321 
@@ -163,7 +163,7 @@ cronbachAlpha(tmp[, 1:4], returnConditional = TRUE, conf.level = 0.95)
 #> 
 
 # fewer than 3 items: the conditional component is NULL
-cronbachAlpha(tmp[, 1:2], returnConditional = TRUE, conf.level = 0.95)
+cronbachAlpha(tmp[, 1:2], output = "extended", conf.level = 0.95)
 #> $unconditional
 #>         est         lci         uci 
 #> -0.04678363 -1.64464747  0.58567031 

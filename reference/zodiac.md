@@ -13,7 +13,8 @@ zodiac(x, lang = .getOption("lang"), stringsAsFactors = TRUE)
 - x:
 
   the date to transform, a `Date` or anything that
-  [`month()`](date_functions.md) and [`day()`](date_functions.md) accept
+  [`month()`](date_functions.md) and [`day()`](date_functions.md)
+  accept.
 
 - lang:
 

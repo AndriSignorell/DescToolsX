@@ -9,30 +9,32 @@ categorical variable `y` and a numeric variable `x`.
 .descQN(y, x, conf.level = 0.95, breaks, right)
 
 # S3 method for class 'Desc.qn'
-print(x, verbose = NULL, ...)
+print(x, output = NULL, ...)
 ```
 
 ## Arguments
 
 - x:
 
-  a numeric variable
+  a numeric variable.
 
-- verbose:
+- output:
 
-  amount of printed output
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
+  level given to [`desc()`](Desc.md).
 
 - ...:
 
-  further arguments passed to methods
+  further arguments passed to methods.
 
 - y:
 
-  a categorical variable (factor or coercible to factor)
+  a categorical variable (factor or coercible to factor).
 
 - conf.level:
 
-  confidence level for interval estimates (default 0.95)
+  confidence level for interval estimates (default 0.95).
 
 - breaks:
 
@@ -42,7 +44,7 @@ print(x, verbose = NULL, ...)
 - right:
 
   logical; passed to [`cut()`](https://rdrr.io/r/base/cut.html),
-  defining interval closure
+  defining interval closure.
 
 ## Value
 
@@ -50,31 +52,31 @@ an object of class `c("Desc.qn", "Desc")` with components:
 
 - `grpTable`:
 
-  group-wise summary table
+  group-wise summary table.
 
 - `kw`:
 
-  result of the Kruskal-Wallis test
+  result of the Kruskal-Wallis test.
 
 - `eta2`:
 
-  effect size
+  effect size.
 
 - `levene`:
 
-  result of Levene's test
+  result of Levene's test.
 
 - `tauB`:
 
-  estimate, confidence interval, and p-value for Kendall's tau-b
+  estimate, confidence interval, and p-value for Kendall's tau-b.
 
 - `spearman`:
 
-  estimate, confidence interval, and p-value for Spearman's correlation
+  estimate, confidence interval, and p-value for Spearman's correlation.
 
 - `auc`:
 
-  area under the curve for a binary outcome
+  area under the curve for a binary outcome.
 
 - `prevTable`:
 
@@ -82,27 +84,27 @@ an object of class `c("Desc.qn", "Desc")` with components:
 
   `quantile`
 
-  :   quantile group
+  :   quantile group.
 
   `n`
 
-  :   number of complete cases in the group
+  :   number of complete cases in the group.
 
   `est`
 
-  :   point estimate of the prevalence
+  :   point estimate of the prevalence.
 
   `lci`
 
-  :   lower confidence interval bound
+  :   lower confidence interval bound.
 
   `uci`
 
-  :   upper confidence interval bound
+  :   upper confidence interval bound.
 
 - `caTest`:
 
-  result of the Cochran-Armitage test for a binary outcome
+  result of the Cochran-Armitage test for a binary outcome.
 
 ## Details
 
@@ -119,7 +121,7 @@ of a categorical variable `y`.
 
 - Kendall's Tau-b with confidence interval and p-value
 
-- Spearman correlation (reported for higher verbosity levels)
+- Spearman correlation (reported at `output = "extended"`)
 
 **Binary outcomes** If `y` has two levels:
 
@@ -213,7 +215,7 @@ desc(quality ~ delivery_min, Pizza)
 
 
 # more detail
-desc(quality ~ delivery_min, Pizza, verbose = 3)
+desc(quality ~ delivery_min, Pizza, output = "extended")
 #> ────────────────────────────────────────────────────────────────────────────── 
 #> quality ~ delivery_min (Pizza) (Desc.qn)
 #> 
@@ -248,10 +250,9 @@ desc(quality ~ delivery_min, Pizza, verbose = 3)
 #>   high   64.8%  58.2%   45.1%   29.6%  
 #> 
 
-
 # store result, print and plot separately
 d <- desc(quality ~ delivery_min, Pizza, plotit = FALSE)
-print(d, verbose = 1)
+print(d, output = "reduced")
 #> ────────────────────────────────────────────────────────────────────────────── 
 #> quality ~ delivery_min (Pizza) (Desc.qn)
 #> 

@@ -14,7 +14,7 @@ desc(
   conf.level = 0.95,
   prop = NULL,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   ...
 )
@@ -25,7 +25,7 @@ desc(
   conf.level = 0.95,
   prop = NULL,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   ...
 )
@@ -36,13 +36,13 @@ desc(
   conf.level = 0.95,
   prop = NULL,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   ...
 )
 
 # S3 method for class 'Desc.table'
-print(x, printHeader = TRUE, ...)
+print(x, output = NULL, printHeader = TRUE, ...)
 ```
 
 ## Arguments
@@ -62,31 +62,32 @@ print(x, printHeader = TRUE, ...)
   character string controlling which proportions are shown in the
   cross-tabulation. One of `"rows"`, `"cols"`, `"total"`, or `"no"`
   (frequencies only). If `NULL` (default), `"rows"` is used, and all
-  three proportions at `verbose = 3`; an explicit value is always
-  respected.
+  three proportions at `output = "extended"`; an explicit value is
+  always respected.
 
 - main:
 
-  main title for the plot
+  main title for the plot.
 
-- verbose:
+- output:
 
-  integer controlling the amount of output (1, 2, or 3). `NULL`
-  (default) falls back to `getOption("DescTools.verbose", 2)`. If set
-  explicitly in the function call, that value takes priority over the
-  global option. See Details for what each level produces.
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`. `NULL` (default) falls back
+  to the level stored in the object when printing, and to the option
+  `output` (see [`setDescToolsXOption()`](setDescToolsXOption.md)) in
+  [`desc()`](Desc.md). See Details for what each level produces.
 
 - plotit:
 
-  whether a plot is produced automatically
+  whether a plot is produced automatically.
 
 - ...:
 
-  further arguments passed to or from other methods
+  further arguments passed to or from other methods.
 
 - printHeader:
 
-  whether the header is printed
+  whether the header is printed.
 
 ## Value
 
@@ -96,36 +97,37 @@ containing all computed statistics and is intended to be used via its
 
 ## Details
 
-The `verbose` argument controls which statistics are displayed. All of
+The `output` argument controls which statistics are displayed. All of
 them are computed in any case; the lists below describe the printed
 output. The cross-tabulation always shows the frequencies together with
 the proportions selected by `prop`.
 
 **2 x 2 tables**
 
-- `verbose = 1`: chi-squared test with Yates continuity correction,
-  Fisher's exact test
+- `output = "reduced"`: chi-squared test with Yates continuity
+  correction, Fisher's exact test
 
-- `verbose = 2` (default): additionally McNemar's test and a table of
-  odds ratio, relative risks (col1, col2) and proportion difference,
-  each with confidence interval
+- `output = "default"`: additionally McNemar's test and a table of odds
+  ratio, relative risks (col1, col2) and proportion difference, each
+  with confidence interval
 
-- `verbose = 3`: additionally the uncorrected Pearson chi-squared test,
-  and relative risks (row1, row2), Cramér's V and Cohen's h in the table
-  of estimates
+- `output = "extended"`: additionally the uncorrected Pearson
+  chi-squared test, and relative risks (row1, row2), Cramér's V and
+  Cohen's h in the table of estimates
 
 **r x c tables**
 
-- `verbose = 1`: Pearson chi-squared test
+- `output = "reduced"`: Pearson chi-squared test
 
-- `verbose = 2` (default): additionally the G-test (log likelihood
-  ratio) and the Mantel-Haenszel chi-squared test, and the point
-  estimates of the first three association measures
+- `output = "default"`: additionally the G-test (log likelihood ratio)
+  and the Mantel-Haenszel chi-squared test, and the point estimates of
+  the first three association measures
 
-- `verbose = 3`: the full table of nominal and ordinal association
-  measures with confidence intervals (Cramér's V, contingency
-  coefficient, lambda, uncertainty coefficient, mutual information,
-  gamma, tau-b, tau-c, Somers' D, Pearson and Spearman correlation)
+- `output = "extended"`: the full table of nominal and ordinal
+  association measures with confidence intervals (Cramér's V,
+  contingency coefficient, lambda, uncertainty coefficient, mutual
+  information, gamma, tau-b, tau-c, Somers' D, Pearson and Spearman
+  correlation)
 
 **Table types:**
 
@@ -141,6 +143,13 @@ proportions difference).
 via the formula interface `desc(y ~ x, data)`, the type of `y` and `x`
 is known and ordinal-specific measures (tau-b and above) are activated
 automatically when both variables are `ordered` factors.
+
+**Empty rows and columns:**
+
+Rows and columns without observations, such as unused factor levels, are
+shown in the table, but left out of all tests and association measures.
+A note is printed. If fewer than two rows or columns remain, only the
+table is shown.
 
 ## Plots
 
@@ -225,7 +234,7 @@ desc(tab)
 #> Kendall Tau-b       -0.057
 #> 
 
-desc(tab, prop = "rows", verbose = 3)
+desc(tab, prop = "rows", output = "extended")
 #> ────────────────────────────────────────────────────────────────────────────── 
 #> tab (table)
 #> 
@@ -284,7 +293,6 @@ desc(tab, prop = "rows", verbose = 3)
 #> ────────────────────
 #> ¹ 95% conf. level
 #> 
-
 
 # 2x2 table — additional measures are shown automatically
 tab2 <- tab[1:2, 1:2]
@@ -377,7 +385,7 @@ m <- matrix(c(153, 153, 167, 123, 108, 109, 89, 122, 167),
             nrow = 3, byrow = TRUE,
             dimnames = list(c("Brent","Camden","Westminster"),
                             c("Allanah","Maria","Rhonda")))
-desc(m, verbose = 2)
+desc(m, output = "reduced")
 #> ────────────────────────────────────────────────────────────────────────────── 
 #> m (matrix, array)
 #> 
@@ -401,14 +409,6 @@ desc(m, verbose = 2)
 #> 
 #> Pearson's Chi-squared test:
 #>   X-squared = 17.905, df = 4, p-value = 0.001288
-#> Log likelihood ratio (G-test) test of independence:
-#>   G = 18.099, df = 4, p-value = 0.001181
-#> Mantel-Haenszel Chi-squared:
-#>   X-squared = 8.6654, df = 1, p-value = 0.003243
-#> 
-#> Contingency Coeff.  0.122
-#> Cramer V            0.087
-#> Kendall Tau-b       0.073
 #> 
 
 

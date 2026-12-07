@@ -23,36 +23,36 @@ auc(
 
 - x, y:
 
-  numeric vectors of equal length defining the curve coordinates
+  numeric vectors of equal length defining the curve coordinates.
 
 - from, to:
 
   single numeric values specifying the integration interval; by default,
-  the range of `x`
+  the range of `x`.
 
 - method:
 
   character string specifying the integration method: `"trapezoid"`,
-  `"step"`, or `"spline"`
+  `"step"`, or `"spline"`.
 
 - absoluteArea:
 
-  logical; whether areas below zero are counted as positive
+  logical; whether areas below zero are counted as positive.
 
 - subdivisions:
 
   positive whole number specifying the maximum number of subdivisions
-  used for spline integration
+  used for spline integration.
 
 - na.rm:
 
-  logical; whether incomplete `(x, y)` pairs are removed
+  logical; whether incomplete `(x, y)` pairs are removed.
 
 - ...:
 
   additional arguments passed to
   [`stats::approx()`](https://rdrr.io/r/stats/approxfun.html) for
-  trapezoidal interpolation
+  trapezoidal interpolation.
 
 ## Value
 

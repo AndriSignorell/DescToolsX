@@ -28,26 +28,27 @@ freq2D(x, y, nBins = 20, pad = 0, dnn = NULL, ...)
 - x:
 
   a vector of x values, or a data frame whose first two columns contain
-  the x and y values
+  the x and y values.
 
 - ...:
 
-  named arguments passed to the default method
+  named arguments passed to the default method.
 
 - formula:
 
-  a [`formula()`](https://rdrr.io/r/stats/formula.html), such as `y ~ x`
+  a [`formula()`](https://rdrr.io/r/stats/formula.html), such as
+  `y ~ x`.
 
 - data:
 
   a `data.frame`, `matrix`, or `list` from which the variables in
-  `formula` should be taken
+  `formula` should be taken.
 
 - subset:
 
   an optional expression specifying a subset of observations, evaluated
   in `data` (`subset = depth > 100`), as in
-  [`plot.formula()`](https://rdrr.io/r/graphics/plot.formula.html)
+  [`plot.formula()`](https://rdrr.io/r/graphics/plot.formula.html).
 
 - na.action:
 
@@ -58,20 +59,20 @@ freq2D(x, y, nBins = 20, pad = 0, dnn = NULL, ...)
 - nBins:
 
   the desired number of bins for the output, a scalar or a vector of
-  length 2
+  length 2.
 
 - pad:
 
   number of rows and columns to add to each margin, containing only
-  zeros
+  zeros.
 
 - dnn:
 
-  names for the dimensions in the result
+  names for the dimensions in the result.
 
 - y:
 
-  a vector of y values
+  a vector of y values.
 
 ## Value
 

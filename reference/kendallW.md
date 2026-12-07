@@ -7,7 +7,7 @@ The coefficient could be corrected for ties within raters.
 ## Usage
 
 ``` r
-kendallW(x, correct = FALSE, test = FALSE)
+kendallW(x, correct = FALSE, output = c("estimate", "test"))
 ```
 
 ## Arguments
@@ -15,46 +15,46 @@ kendallW(x, correct = FALSE, test = FALSE)
 - x:
 
   \\n \times m\\ matrix or dataframe, k subjects (in rows) m raters (in
-  columns)
+  columns).
 
 - correct:
 
   a logical indicating whether the coefficient should be corrected for
-  ties within raters (default `FALSE`)
+  ties within raters (default `FALSE`).
 
-- test:
+- output:
 
-  a logical indicating whether the test statistic and p-value should be
-  reported (default `FALSE`)
+  character string, either `"estimate"` (default) for the coefficient
+  only, or `"test"` for the test statistic and p-value.
 
 ## Value
 
-if `test = FALSE`, a numeric scalar containing Kendall's W. Otherwise an
-object of class `"htest"` with components:
+if `output = "estimate"`, a numeric scalar containing Kendall's W.
+Otherwise an object of class `"htest"` with components:
 
 - `statistic`:
 
-  chi-squared test statistic
+  chi-squared test statistic.
 
 - `p.value`:
 
-  p-value for the test
+  p-value for the test.
 
 - `method`:
 
-  description of the test and coefficient variant
+  description of the test and coefficient variant.
 
 - `data.name`:
 
-  name of the data
+  name of the data.
 
 - `estimate`:
 
-  coefficient of concordance W
+  coefficient of concordance W.
 
 - `parameter`:
 
-  degrees of freedom and numbers of subjects and raters
+  degrees of freedom and numbers of subjects and raters.
 
 ## Details
 
@@ -122,7 +122,7 @@ kendallW(anxiety, TRUE)
 #> [1] 0.5396569
 
 # with test results
-kendallW(anxiety, TRUE, test=TRUE)
+kendallW(anxiety, TRUE, output="test")
 #> 
 #>  Kendall's coefficient of concordance W (with ties correction)
 #> 
@@ -148,7 +148,7 @@ d.att <- data.frame(
   interest  = c(8,8,8)
 )
 
-kendallW(t(d.att[, -1]), test = TRUE)
+kendallW(t(d.att[, -1]), output = "test")
 #> 
 #>  Kendall's coefficient of concordance W
 #> 

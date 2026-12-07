@@ -22,7 +22,7 @@ isConfusionTable(
 - x:
 
   object to check, typically a `table`, `matrix`, or numeric
-  `data.frame`
+  `data.frame`.
 
 - requireDimnames:
 
@@ -37,7 +37,7 @@ isConfusionTable(
 - integerTol:
 
   numeric tolerance for integer-like counts; defaults to
-  `sqrt(.Machine$double.eps)`
+  `sqrt(.Machine$double.eps)`.
 
 - acceptProportions:
 
@@ -48,7 +48,7 @@ isConfusionTable(
 
 - requireSquare:
 
-  logical; whether to require a square table; defaults to `TRUE`
+  logical; whether to require a square table; defaults to `TRUE`.
 
 ## Value
 

@@ -17,7 +17,7 @@ secToHms(x, digits = NULL)
 - x:
 
   date-time object for `hmsToMin()`, vector of times in h:m:s format for
-  `hmsToSec()`, or numeric vector of seconds for `secToHms()`
+  `hmsToSec()`, or numeric vector of seconds for `secToHms()`.
 
 - digits:
 
@@ -34,15 +34,15 @@ depending on the function:
 
 - `hmsToMin()`:
 
-  numeric vector of times in minutes
+  numeric vector of times in minutes.
 
 - `hmsToSec()`:
 
-  numeric vector of times in seconds
+  numeric vector of times in seconds.
 
 - `secToHms()`:
 
-  character vector of times in h:m:s format
+  character vector of times in h:m:s format.
 
 Missing seconds produce `NA_character_`; infinite values are rejected.
 Hours can exceed 23. Negative times retain the existing floor-based

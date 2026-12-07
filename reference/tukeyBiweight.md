@@ -20,7 +20,7 @@ tukeyBiweight(
 
 - x:
 
-  a non-empty numeric vector of data values
+  a non-empty numeric vector of data values.
 
 - conf.level:
 
@@ -55,15 +55,15 @@ with elements:
 
 - `est`:
 
-  point estimate of Tukey's biweight mean
+  point estimate of Tukey's biweight mean.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

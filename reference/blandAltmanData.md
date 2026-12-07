@@ -20,39 +20,40 @@ blandAltmanData(formula, data, subset, conf.level = 0.95, na.rm = FALSE, ...)
 
   numeric vector, or a formula `y ~ x` with two numeric variables: the
   right-hand side is the reference method (`x`), the left-hand side the
-  method under comparison (`y`), so that the differences are `lhs - rhs`
+  method under comparison (`y`), so that the differences are
+  `lhs - rhs`.
 
 - ...:
 
-  further arguments passed to or from other methods
+  further arguments passed to or from other methods.
 
 - y:
 
-  numeric vector
+  numeric vector.
 
 - conf.level:
 
   confidence level for the intervals reported for the bias and the
-  limits of agreement
+  limits of agreement.
 
 - na.rm:
 
   logical; if `TRUE`, incomplete observation pairs are removed before
-  computation
+  computation.
 
 - formula:
 
-  a formula `y ~ x` with two numeric variables, see `x`
+  a formula `y ~ x` with two numeric variables, see `x`.
 
 - data:
 
-  optional data frame used with the formula interface
+  optional data frame used with the formula interface.
 
 - subset:
 
   an optional expression specifying a subset of observations, evaluated
   in `data` (`subset = y > 0`), as in
-  [`plot.formula()`](https://rdrr.io/r/graphics/plot.formula.html)
+  [`plot.formula()`](https://rdrr.io/r/graphics/plot.formula.html).
 
 ## Value
 
@@ -60,43 +61,43 @@ an object of class `"BlandAltman"` with components:
 
 - `mean`:
 
-  pairwise means
+  pairwise means.
 
 - `diff`:
 
-  pairwise differences (`y - x`)
+  pairwise differences (`y - x`).
 
 - `bias`:
 
-  mean difference
+  mean difference.
 
 - `loaLower`:
 
-  lower limit of agreement
+  lower limit of agreement.
 
 - `loaUpper`:
 
-  upper limit of agreement
+  upper limit of agreement.
 
 - `biasCI`:
 
-  confidence interval for the bias
+  confidence interval for the bias.
 
 - `loaLowerCI`:
 
-  confidence interval for the lower LoA
+  confidence interval for the lower LoA.
 
 - `loaUpperCI`:
 
-  confidence interval for the upper LoA
+  confidence interval for the upper LoA.
 
 - `nObs`:
 
-  number of observations used
+  number of observations used.
 
 - `conf.level`:
 
-  the confidence level used
+  the confidence level used.
 
 ## Details
 

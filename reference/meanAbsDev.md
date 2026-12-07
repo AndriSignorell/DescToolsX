@@ -13,12 +13,12 @@ meanAbsDev(x, weights = NULL, center = meanX, na.rm = FALSE)
 
 - x:
 
-  a vector containing the observations
+  a vector containing the observations.
 
 - weights:
 
   a numerical vector of weights the same length as `x` giving the
-  weights to use for elements of `x`
+  weights to use for elements of `x`.
 
 - center:
 

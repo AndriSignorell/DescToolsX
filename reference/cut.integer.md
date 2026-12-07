@@ -25,12 +25,12 @@ cut(
 
 - x:
 
-  an integer vector
+  an integer vector.
 
 - breaks:
 
   either a vector of cut points or a single number giving the number of
-  intervals
+  intervals.
 
 - labels:
 
@@ -39,7 +39,7 @@ cut(
 
 - include.lowest, right, ordered_result, ...:
 
-  passed to [`cut.default()`](https://rdrr.io/r/base/cut.html)
+  passed to [`cut.default()`](https://rdrr.io/r/base/cut.html).
 
 ## Value
 

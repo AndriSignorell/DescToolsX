@@ -38,7 +38,7 @@ varX(x, breaks, estimator = c("unbiased", "ml"), ...)
 
 - x:
 
-  a numeric vector, matrix, or data frame
+  a numeric vector, matrix, or data frame.
 
 - estimator:
 
@@ -67,23 +67,23 @@ varX(x, breaks, estimator = c("unbiased", "ml"), ...)
 
 - ...:
 
-  further arguments passed to or from other methods
+  further arguments passed to or from other methods.
 
 - breaks:
 
   breaks for calculating the variance for classified data as composed by
-  [`freq()`](freq.md)
+  [`freq()`](freq.md).
 
 ## Value
 
 - `varX()`:
 
   a numeric scalar for vector input or a covariance matrix for a matrix
-  or data frame
+  or data frame.
 
 - `sdX()`:
 
-  a numeric scalar containing the standard deviation
+  a numeric scalar containing the standard deviation.
 
 ## Details
 

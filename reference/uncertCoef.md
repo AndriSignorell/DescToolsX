@@ -24,12 +24,12 @@ uncertCoef(
 
 - x:
 
-  a numeric vector, factor, matrix, or data frame
+  a numeric vector, factor, matrix, or data frame.
 
 - y:
 
   `NULL` (default) or a vector, an ordered factor, matrix or data frame
-  with compatible dimensions to `x`
+  with compatible dimensions to `x`.
 
 - conf.level:
 
@@ -51,7 +51,7 @@ uncertCoef(
 - pZeroCorrection:
 
   small positive value used to replace zero cells before taking
-  logarithms
+  logarithms.
 
 - ...:
 
@@ -66,15 +66,15 @@ with elements:
 
 - `est`:
 
-  uncertainty coefficient estimate
+  uncertainty coefficient estimate.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

@@ -2,6 +2,52 @@
 
 ## DescToolsX (development version)
 
+### Amount of output
+
+- The amount of output is now requested with `output` throughout,
+  replacing a mixture of arguments. The former ones are gone:
+  - [`desc()`](../reference/Desc.md) and its print methods:
+    `verbose = 1/2/3` is now `output = "reduced"/"default"/"extended"`.
+    The default can be set with `setDescToolsXOption(output = )`, the
+    options `Desc.verbose`, `DescTools.verbose` and `DescToolsX.verbose`
+    are no longer read.
+  - `etaSq(anova = TRUE)`, `cronbachAlpha(returnConditional = TRUE)` and
+    `polychorCor(returnSE = TRUE)` are now `output = "extended"`.
+  - `kendallW(test = TRUE)` is now `output = "test"`, as in
+    [`hoeffdingD()`](../reference/hoeffdingD.md).
+  - [`findCor()`](../reference/findCor.md) loses `verbose`;
+    `output = "report"` contains the log.
+- `krippAlpha(output = "extended")` names the estimate `est` instead of
+  `alpha`, as [`percAgreement()`](../reference/percAgreement.md) does.
+- [`desc()`](../reference/Desc.md) of a table computes everything
+  regardless of `output`, so the level can be changed when printing.
+
+### Bug fixes
+
+- [`desc()`](../reference/Desc.md) of a 2 x 2 table printed the
+  contingency coefficient in the row labelled Cramer’s V.
+- The level of detail had no effect on categorical ~ categorical pairs,
+  nor in [`print()`](https://rdrr.io/r/base/print.html) for data frames
+  and lists.
+- [`desc()`](../reference/Desc.md) of a table stopped when a row or
+  column was empty, e.g. because of unused factor levels, and for tables
+  with a single row or column. Empty rows and columns are now ignored in
+  tests and measures.
+- All association measures now treat empty rows and columns alike: they
+  are ignored. [`cramerV()`](../reference/cramerV.md),
+  [`tschuprowT()`](../reference/tschuprowT.md) and
+  [`phiCoef()`](../reference/phiCoef.md) returned `NaN` or stopped;
+  [`stuartTauC()`](../reference/ordAssocs.md) and
+  [`uncertCoef()`](../reference/uncertCoef.md) were slightly off.
+- With fewer than two rows or columns left, all of them return `NA`
+  (mutual information 0), where they gave 0, `NaN`, `Inf` or an error
+  before.
+- [`print()`](https://rdrr.io/r/base/print.html) of a
+  [`percTable()`](../reference/percTable.md) stopped for tables with an
+  empty row or column.
+- `plotit = TRUE` had no effect for dates; they get a
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method.
+
 ### Robust estimators (from Wilcox’s WRS functions)
 
 - [`varX()`](../reference/varX.md) and [`sdX()`](../reference/varX.md)

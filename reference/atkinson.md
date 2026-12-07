@@ -12,26 +12,26 @@ atkinson(x, weights = NULL, epsilon = 0.5, tol = 0.00000001, na.rm = FALSE)
 
 - x:
 
-  numeric vector of non-negative values, such as incomes
+  numeric vector of non-negative values, such as incomes.
 
 - weights:
 
   optional frequency weights; either a single non-negative whole number
-  or a vector having the same length as `x`
+  or a vector having the same length as `x`.
 
 - epsilon:
 
   single non-negative numeric value specifying the inequality aversion
-  parameter
+  parameter.
 
 - tol:
 
   single non-negative numeric value specifying the tolerance for
-  treating `epsilon` as equal to one
+  treating `epsilon` as equal to one.
 
 - na.rm:
 
-  logical; whether missing values in `x` are removed
+  logical; whether missing values in `x` are removed.
 
 ## Value
 

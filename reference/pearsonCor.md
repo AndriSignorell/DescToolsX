@@ -20,7 +20,7 @@ pearsonCor(
 
 - x:
 
-  a numeric vector, matrix, or table
+  a numeric vector, matrix, or table.
 
 - y:
 
@@ -42,12 +42,12 @@ pearsonCor(
 
   score calculation method for table input, one of `"table"` (default),
   `"ranks"`, `"ridit"` or `"mod-ridit"`, see
-  [`lumen::scores()`](https://andrisignorell.github.io/lumen/reference/scores.html)
+  [`lumen::scores()`](https://andrisignorell.github.io/lumen/reference/scores.html).
 
 - na.rm:
 
   logical, default `FALSE` determining if complete cases should be
-  respected
+  respected.
 
 ## Value
 
@@ -56,15 +56,15 @@ with elements:
 
 - `est`:
 
-  point estimate of Pearson's correlation coefficient
+  point estimate of Pearson's correlation coefficient.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

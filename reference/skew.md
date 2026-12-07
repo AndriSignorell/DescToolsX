@@ -76,15 +76,15 @@ with elements:
 
 - `est`:
 
-  skewness estimate
+  skewness estimate.
 
 - `lci`:
 
-  lower confidence interval bound
+  lower confidence interval bound.
 
 - `uci`:
 
-  upper confidence interval bound
+  upper confidence interval bound.
 
 ## Details
 

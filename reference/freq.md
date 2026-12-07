@@ -28,7 +28,7 @@ print(x, digits = NULL, ...)
 
 - x:
 
-  variable to be described; may be any atomic type
+  variable to be described; may be any atomic type.
 
 - breaks:
 
@@ -76,7 +76,7 @@ print(x, digits = NULL, ...)
 
 - digits:
 
-  number of digits used to display relative frequencies
+  number of digits used to display relative frequencies.
 
 ## Value
 
@@ -84,23 +84,23 @@ an object of class `"Freq"` inheriting from `data.frame`, with columns:
 
 - `level`:
 
-  levels or intervals of the tabulated variable
+  levels or intervals of the tabulated variable.
 
 - `freq`:
 
-  absolute frequencies
+  absolute frequencies.
 
 - `perc`:
 
-  relative frequencies
+  relative frequencies.
 
 - `cumfreq`:
 
-  cumulative absolute frequencies
+  cumulative absolute frequencies.
 
 - `cumperc`:
 
-  cumulative relative frequencies
+  cumulative relative frequencies.
 
 ## Details
 

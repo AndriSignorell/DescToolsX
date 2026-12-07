@@ -15,7 +15,7 @@ randolphKappa(x, levels = NULL, ...)
 - x:
 
   a matrix of size \\N \times m\\ with subjects in rows and raters in
-  columns; cells contain the assigned categories
+  columns; cells contain the assigned categories.
 
 - levels:
 

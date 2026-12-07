@@ -26,16 +26,16 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
 - formula:
 
   a formula of the form `y ~ group` specifying the response and grouping
-  variable
+  variable.
 
 - data:
 
-  optional data frame in which to evaluate `formula`
+  optional data frame in which to evaluate `formula`.
 
 - subset:
 
   optional expression indicating which rows of `data` to use, evaluated
-  in `data` (`subset = x > 0.5`)
+  in `data` (`subset = x > 0.5`).
 
 - na.action:
 
@@ -53,7 +53,7 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
 
 - x:
 
-  numeric vector of non-negative values
+  numeric vector of non-negative values.
 
 - weights:
 
@@ -71,7 +71,7 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
 
 - object:
 
-  object of class `"Lc"` as returned by `lc()`
+  object of class `"Lc"` as returned by `lc()`.
 
 - newdata:
 
@@ -101,33 +101,33 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
 
   `p`
 
-  :   numeric vector of cumulative population shares starting at 0
+  :   numeric vector of cumulative population shares starting at 0.
 
   `L`
 
-  :   numeric vector of Lorenz curve values at `p`
+  :   numeric vector of Lorenz curve values at `p`.
 
   `L.general`
 
-  :   generalized Lorenz curve values
+  :   generalized Lorenz curve values.
 
   `Gini`
 
-  :   estimated Gini coefficient
+  :   estimated Gini coefficient.
 
   `x`
 
-  :   unsorted data used after missing-value removal
+  :   unsorted data used after missing-value removal.
 
   `n`
 
-  :   corresponding weights after missing-value removal
+  :   corresponding weights after missing-value removal.
 
 - `lc.formula()`:
 
   a single `"Lc"` object if the formula specifies one group, otherwise
   an object of class `"LcList"` (a named list of `"Lc"` objects, one per
-  group level)
+  group level).
 
 - `predict.Lc()`:
 

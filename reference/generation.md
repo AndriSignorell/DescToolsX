@@ -12,7 +12,7 @@ generation(x)
 
 - x:
 
-  year of birth
+  year of birth.
 
 ## Value
 

@@ -25,17 +25,17 @@ divCoef(x, dis = NULL, normalize = FALSE, tol = 0.00000001, na.rm = FALSE)
 - normalize:
 
   logical; if `TRUE`, the diversity is scaled by its maximum over all
-  relative abundances (see Details)
+  relative abundances (see Details).
 
 - tol:
 
   relative accuracy of the maximum used by `normalize = TRUE`: the
-  iteration stops once the maximum is certified to within this fraction
+  iteration stops once the maximum is certified to within this fraction.
 
 - na.rm:
 
   logical; if `TRUE`, columns containing missing values yield `NA`
-  instead of aborting
+  instead of aborting.
 
 ## Value
 

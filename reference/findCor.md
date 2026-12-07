@@ -12,8 +12,7 @@ findCor(
   x,
   cutoff = 0.9,
   method = c("mean", "max", "median"),
-  output = c("index", "names", "logical", "report"),
-  verbose = FALSE
+  output = c("index", "names", "logical", "report")
 )
 ```
 
@@ -21,7 +20,7 @@ findCor(
 
 - x:
 
-  a symmetric correlation matrix
+  a symmetric correlation matrix.
 
 - cutoff:
 
@@ -46,29 +45,25 @@ findCor(
   - `"report"` for a detailed list of removed and retained variables and
     the decision log
 
-- verbose:
-
-  logical; if `TRUE`, progress information is printed
-
 ## Value
 
 depending on `output`:
 
 - `"index"`:
 
-  integer vector of column indices to remove
+  integer vector of column indices to remove.
 
 - `"names"`:
 
-  character vector of column names
+  character vector of column names.
 
 - `"logical"`:
 
-  logical vector with one element per column
+  logical vector with one element per column.
 
 - `"report"`:
 
-  list with elements `removed`, `kept`, and `log`
+  list with elements `removed`, `kept`, and `log`.
 
 ## Details
 

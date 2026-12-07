@@ -39,7 +39,7 @@ brierScore(
 - ref:
 
   a numeric vector of observed binary outcomes (\\0\\/\\1\\), the
-  reference the predictions are scored against
+  reference the predictions are scored against.
 
 - conf.level:
 

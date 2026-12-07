@@ -14,7 +14,7 @@ herfindahl(x, weights = NULL, parameter = 1, na.rm = FALSE)
 - x:
 
   numeric vector of non-negative values, such as market shares, incomes,
-  or frequencies
+  or frequencies.
 
 - weights:
 
@@ -29,7 +29,7 @@ herfindahl(x, weights = NULL, parameter = 1, na.rm = FALSE)
 
 - na.rm:
 
-  logical; whether to remove missing values
+  logical; whether to remove missing values.
 
 ## Value
 

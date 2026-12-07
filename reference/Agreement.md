@@ -7,11 +7,11 @@ All agreement measures in this package share a common interface.
 - x:
 
   matrix or data frame of ratings (subjects x raters), or a single
-  vector if `y` is provided
+  vector if `y` is provided.
 
 - y:
 
-  optional second vector for two raters
+  optional second vector for two raters.
 
 - conf.level:
 
@@ -28,29 +28,29 @@ All agreement measures in this package share a common interface.
 
 - method:
 
-  method used for inference; available methods depend on the measure
+  method used for inference; available methods depend on the measure.
 
 - weights:
 
   optional weighting scheme for ordinal data (e.g. "linear",
-  "quadratic")
+  "quadratic").
 
 - model:
 
-  model for the ICC, `"one-way"` or `"two-way"`
+  model for the ICC, `"one-way"` or `"two-way"`.
 
 - type:
 
-  type of ICC, `"consistency"` or `"agreement"`
+  type of ICC, `"consistency"` or `"agreement"`.
 
 - unit:
 
-  unit of the ICC, `"single"` or `"average"`
+  unit of the ICC, `"single"` or `"average"`.
 
 - ...:
 
   additional arguments passed to helper functions (e.g. bootstrap
-  routines)
+  routines).
 
 ## Details
 

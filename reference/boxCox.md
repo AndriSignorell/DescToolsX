@@ -20,11 +20,12 @@ boxCoxInv(x, lambda, tol = 0.000001)
 
 - lambda:
 
-  a single numeric transformation parameter
+  a single numeric transformation parameter.
 
 - tol:
 
-  numeric tolerance for detecting the special case \\\lambda \approx 0\\
+  numeric tolerance for detecting the special case \\\lambda \approx
+  0\\.
 
 ## Value
 

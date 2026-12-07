@@ -13,7 +13,7 @@ desc(
   maxLag = 12,
   main = NULL,
   plotit = NULL,
-  verbose = NULL,
+  output = NULL,
   digits = NULL,
   ...
 )
@@ -29,11 +29,11 @@ plot(x, ...)
 
 - x:
 
-  a univariate object of class `"ts"`
+  a univariate object of class `"ts"`.
 
 - maxLag:
 
-  number of lags used in the Ljung-Box test; defaults to 12
+  number of lags used in the Ljung-Box test; defaults to 12.
 
 - main:
 
@@ -47,18 +47,25 @@ plot(x, ...)
   classes of the variables. Default can be defined by the option
   `plotit`, if it does not exist then it's set to `FALSE`.
 
-- verbose:
+- output:
 
-  integer controlling verbosity of table output. One of `1` (minimal),
-  `2` (default), `3` (extensive). Applies to tables only.
+  character string controlling the amount of printed output, one of
+  `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
+  option `output` (see
+  [`setDescToolsXOption()`](setDescToolsXOption.md)), and `"default"` if
+  that is not set. Everything is computed in any case, so the level can
+  also be chosen when printing: `print(x, output = "extended")`. The
+  levels differ for dates, tables and the variable pairs numeric ~
+  numeric, categorical ~ numeric and categorical ~ categorical; the
+  other descriptions accept the argument but have a single level.
 
 - digits:
 
-  number of digits used to format numeric values
+  number of digits used to format numeric values.
 
 - ...:
 
-  further arguments passed to methods
+  further arguments passed to methods.
 
 ## Value
 

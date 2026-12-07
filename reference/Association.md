@@ -7,7 +7,7 @@ All association measures in this package share a common interface.
 - x:
 
   either a contingency table, a two-column object (matrix, data.frame or
-  list), or a vector of observations (together with `y`)
+  list), or a vector of observations (together with `y`).
 
 - y:
 
@@ -48,6 +48,11 @@ yields an interval bounded below and corresponds to an alternative of
 Frequently there is a classic and a bootstrap approach (`"classic"`,
 `"boot"`). However most measures have their own specific confidence
 intervals methods.
+
+Rows and columns without observations, such as unused factor levels, do
+not contribute to the measures. If fewer than two rows or columns with
+observations remain, no association is defined and the result is `NA`
+(mutual information is 0 then).
 
 Some association measures define additional parameters such as
 `direction`, `base`, or `correct`. Those are documented with the

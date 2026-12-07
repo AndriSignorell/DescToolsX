@@ -17,7 +17,7 @@ such as range, span, coverage and fundamental quantiles."><meta property="og:ima
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,7 +60,7 @@ such as range, span, coverage and fundamental quantiles.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'Desc.Date'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, verbose <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, output <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -68,22 +68,22 @@ such as range, span, coverage and fundamental quantiles.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>an object of class <code>"Desc.Date"</code></p></dd>
+<dd><p>an object of class <code>"Desc.Date"</code>.</p></dd>
 
 
-<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>integer controlling the amount of printed detail.
-If <code>NULL</code>, the verbosity stored in the object metadata is used.</p>
-<dl><dt>0–1</dt>
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>character string controlling the amount of printed
+output. If <code>NULL</code> (default), the level given to <code><a href="Desc.html">desc()</a></code> is used.</p>
+<dl><dt><code>"reduced"</code></dt>
 <dd><p>core statistics only (range, span, coverage,
 quantiles, and sentinel detection)</p></dd>
 
-<dt>2</dt>
+<dt><code>"default"</code></dt>
 <dd><p>additionally prints weekday distribution with observed
 counts, expected counts, standardized residuals and
 chi-square p-value</p></dd>
 
-<dt>3</dt>
+<dt><code>"extended"</code></dt>
 <dd><p>additionally prints month distribution</p></dd>
 
 
@@ -91,7 +91,7 @@ chi-square p-value</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>further arguments passed to underlying print methods</p></dd>
+<dd><p>further arguments passed to underlying print methods.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -101,7 +101,7 @@ summary to the console.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Depending on the selected verbosity level, weekday and month
+    <p>Depending on <code>output</code>, weekday and month
 distributions are shown including observed and expected counts,
 standardized residuals and chi-square p-values.</p>
 <p>Standardized residuals are displayed together with a directional

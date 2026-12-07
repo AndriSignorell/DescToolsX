@@ -11,9 +11,9 @@ polychorCor(
   x,
   y = NULL,
   estimator = c("two-step", "ml"),
-  returnSE = FALSE,
   control = list(),
   maxCor = 0.9999,
+  output = c("default", "extended"),
   ...
 )
 ```
@@ -22,7 +22,7 @@ polychorCor(
 
 - x:
 
-  a contingency table or an ordinal vector
+  a contingency table or an ordinal vector.
 
 - y:
 
@@ -41,49 +41,51 @@ polychorCor(
 
   :   full maximum likelihood estimation
 
-- returnSE:
-
-  logical; if `TRUE`, standard errors are computed via the Hessian
-  matrix. This requires ml estimation, so it is an error to combine it
-  with `estimator = "two-step"`.
-
 - control:
 
   a list of control parameters passed to
-  [`stats::optim()`](https://rdrr.io/r/stats/optim.html)
+  [`stats::optim()`](https://rdrr.io/r/stats/optim.html).
 
 - maxCor:
 
   numeric; maximum absolute correlation allowed (default `0.9999`) to
-  avoid numerical issues near the boundary
+  avoid numerical issues near the boundary.
+
+- output:
+
+  character string, either `"default"` for the correlation only, or
+  `"extended"` for the full set of estimates with standard errors
+  computed via the Hessian matrix. The latter requires ml estimation, so
+  it is an error to combine it with `estimator = "two-step"`.
 
 - ...:
 
   further arguments passed to
   [`table()`](https://rdrr.io/r/base/table.html) when `y` is supplied,
-  for example `useNA`
+  for example `useNA`.
 
 ## Value
 
-if `returnSE = FALSE`, a numeric value giving the estimated correlation.
+if `output = "default"`, a numeric value giving the estimated
+correlation.
 
-If `returnSE = TRUE`, a list with components:
+If `output = "extended"`, a list with components:
 
 - `type`:
 
-  type of correlation
+  type of correlation.
 
 - `rho`:
 
-  estimated polychoric correlation
+  estimated polychoric correlation.
 
 - `rowCuts`:
 
-  estimated row thresholds
+  estimated row thresholds.
 
 - `colCuts`:
 
-  estimated column thresholds
+  estimated column thresholds.
 
 - `var`:
 
@@ -94,19 +96,19 @@ If `returnSE = TRUE`, a list with components:
 
 - `n`:
 
-  total sample size
+  total sample size.
 
 - `chisq`:
 
-  likelihood-ratio test statistic
+  likelihood-ratio test statistic.
 
 - `df`:
 
-  degrees of freedom
+  degrees of freedom.
 
 - `estimator`:
 
-  estimation method actually used
+  estimation method actually used.
 
 The returned object has class `"Polychor"`.
 
@@ -167,7 +169,7 @@ polychorCor(x, y, estimator = "ml")
 #> [1] 0.6290183
 
 # With standard errors
-res <- polychorCor(x, y, estimator = "ml", returnSE = TRUE)
+res <- polychorCor(x, y, estimator = "ml", output = "extended")
 res$rho
 #> [1] 0.6290183
 ```

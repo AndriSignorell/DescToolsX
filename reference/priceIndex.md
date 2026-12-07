@@ -42,11 +42,11 @@ quantityIndex(
 - q0, q1:
 
   numeric vectors of non-negative quantities in the base and in the
-  comparison period, or `NULL` where the estimator does not need them
+  comparison period, or `NULL` where the estimator does not need them.
 
 - estimator:
 
-  the index formula, see Details
+  the index formula, see Details.
 
 - na.rm:
 

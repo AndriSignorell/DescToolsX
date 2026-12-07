@@ -12,7 +12,7 @@ meanSE(x, sd = NULL, trim = 0, na.rm = FALSE)
 
 - x:
 
-  a non-empty numeric vector of data values
+  a non-empty numeric vector of data values.
 
 - sd:
 

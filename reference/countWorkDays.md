@@ -13,16 +13,16 @@ countWorkDays(from, to, holidays = NULL, nonWorkDays = c("Sat", "Sun"))
 
 - from:
 
-  initial dates
+  initial dates.
 
 - to:
 
-  final dates
+  final dates.
 
 - holidays:
 
   a vector of dates (or strings coercible with
-  [`as.Date()`](https://rdrr.io/r/base/as.Date.html)) to exclude
+  [`as.Date()`](https://rdrr.io/r/base/as.Date.html)) to exclude.
 
 - nonWorkDays:
 

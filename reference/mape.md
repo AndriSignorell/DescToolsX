@@ -21,15 +21,15 @@ mape(x, ref, na.rm = FALSE, ...)
 
 - ...:
 
-  additional arguments passed to methods
+  additional arguments passed to methods.
 
 - ref:
 
-  numeric vector of reference (true) values
+  numeric vector of reference (true) values.
 
 - na.rm:
 
-  logical; whether to remove missing values
+  logical; whether to remove missing values.
 
 ## Value
 

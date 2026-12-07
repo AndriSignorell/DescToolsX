@@ -16,16 +16,16 @@ yeoJohnsonInv(x, lambda, tol = 0.000001)
 
 - x:
 
-  a numeric vector
+  a numeric vector.
 
 - lambda:
 
-  a single numeric transformation parameter
+  a single numeric transformation parameter.
 
 - tol:
 
   numeric tolerance for detecting the special cases \\\lambda \approx
-  0\\ and \\\lambda \approx 2\\
+  0\\ and \\\lambda \approx 2\\.
 
 ## Value
 

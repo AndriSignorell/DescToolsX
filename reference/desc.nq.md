@@ -11,7 +11,7 @@ categorical.
 .descNQ(x, g, ...)
 
 # S3 method for class 'Desc.nq'
-print(x, digits = NULL, ...)
+print(x, digits = NULL, output = NULL, ...)
 
 # S3 method for class 'Desc.nq'
 plot(x, main = x$meta$main, which = 1, ...)
@@ -22,11 +22,16 @@ plot(x, main = x$meta$main, which = 1, ...)
 - x:
 
   a numeric variable for `.descNQ()`, or an object of class `"Desc.nq"`
-  for the print and plot methods
+  for the print and plot methods.
 
 - digits:
 
-  currently unused
+  currently unused.
+
+- output:
+
+  accepted for consistency with the other descriptions, see
+  [`desc()`](Desc.md); this one has a single level.
 
 - ...:
 
@@ -40,7 +45,8 @@ plot(x, main = x$meta$main, which = 1, ...)
 
 - main:
 
-  main title for the plot; defaults to the title stored in `x$meta$main`
+  main title for the plot; defaults to the title stored in
+  `x$meta$main`.
 
 - which:
 
@@ -49,7 +55,7 @@ plot(x, main = x$meta$main, which = 1, ...)
 
 - g:
 
-  a categorical grouping variable (factor or coercible to factor)
+  a categorical grouping variable (factor or coercible to factor).
 
 ## Value
 
@@ -58,19 +64,19 @@ components:
 
 - `tab`:
 
-  group-wise summary table
+  group-wise summary table.
 
 - `test`:
 
-  result of the Kruskal-Wallis test
+  result of the Kruskal-Wallis test.
 
 - `vtest`:
 
-  result of Levene's test
+  result of Levene's test.
 
 - `eta`:
 
-  effect size
+  effect size.
 
 The plot method returns `x` invisibly.
 
@@ -202,7 +208,6 @@ d
 
 # the three plots
 plot(d, which = 1)                     # boxplots          -> plotBox()
-
 plot(d, which = 2)                     # densities         -> plotDens()
 
 plot(d, which = 3)                     # density + boxplot -> plotDensBox()

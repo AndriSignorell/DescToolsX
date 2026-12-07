@@ -280,6 +280,9 @@ tables.
 
   Print method for `"Desc.Date"` objects
 
+- [`plot(`*`<Desc.Date>`*`)`](plot.Desc.Date.md) : Plot Method for
+  Desc.Date Objects
+
 - [`expFreq()`](expFreq.md) : Expected Frequencies
 
 - [`freq()`](freq.md) [`print(`*`<Freq>`*`)`](freq.md) : Frequency Table

@@ -12,12 +12,12 @@ iqrX(x, weights = NULL, na.rm = FALSE, type = NULL)
 
 - x:
 
-  numeric vector
+  numeric vector.
 
 - weights:
 
   optional numeric vector of non-negative sample weights, of the same
-  length as `x`
+  length as `x`.
 
 - na.rm:
 

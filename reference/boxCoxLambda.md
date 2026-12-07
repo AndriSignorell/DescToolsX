@@ -38,11 +38,11 @@ boxCoxLambda(
 
 - lower:
 
-  lower limit for possible lambda values; defaults to -1
+  lower limit for possible lambda values; defaults to -1.
 
 - upper:
 
-  upper limit for possible lambda values; defaults to 2
+  upper limit for possible lambda values; defaults to 2.
 
 - nonseasonalLength:
 

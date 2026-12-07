@@ -18,7 +18,7 @@ cutQ(
 
 - x:
 
-  continuous variable
+  continuous variable.
 
 - breaks:
 
@@ -46,7 +46,7 @@ cutQ(
 - ...:
 
   optional arguments passed to
-  [`cut()`](https://rdrr.io/r/base/cut.html)
+  [`cut()`](https://rdrr.io/r/base/cut.html).
 
 ## Value
 
