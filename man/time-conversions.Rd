@@ -16,7 +16,7 @@ secToHms(x, digits = NULL)
 \arguments{
 \item{x}{date-time object for \code{hmsToMin()}, vector of times in
 h:m:s format for \code{hmsToSec()}, or numeric vector of seconds for
-\code{secToHms()}}
+\code{secToHms()}.}
 
 \item{digits}{number of decimal places for seconds, an integer from 0
 to 15, or \code{NULL}. The default uses zero places if all non-missing values
@@ -27,9 +27,9 @@ compatibility, \code{digits = 0} discards fractions using \code{\link[=floor]{fl
 \value{
 depending on the function:
 \describe{
-\item{\code{hmsToMin()}}{numeric vector of times in minutes}
-\item{\code{hmsToSec()}}{numeric vector of times in seconds}
-\item{\code{secToHms()}}{character vector of times in h:m:s format}
+\item{\code{hmsToMin()}}{numeric vector of times in minutes.}
+\item{\code{hmsToSec()}}{numeric vector of times in seconds.}
+\item{\code{secToHms()}}{character vector of times in h:m:s format.}
 }
 
 Missing seconds produce \code{NA_character_}; infinite values are rejected.

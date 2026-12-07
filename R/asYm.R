@@ -22,14 +22,14 @@
 #' (a date-time in its own time zone).
 #' @param d the day to be used for converting a yearmonth to a date. Default is
 #' 1. Combinations that do not exist (e.g. 30 February) yield `NA`.
-#' @param \dots further arguments; currently unused
+#' @param \dots further arguments; currently unused.
 #' 
 #' @return
 #' \describe{
-#'   \item{`asYm()`}{an integer vector of class `"ym"`}
-#'   \item{`as.Date.ym()`}{a vector of class `"Date"`}
-#'   \item{`addMonths.ym()`}{an integer vector of class `"ym"`}
-#'   \item{`print.ym()`}{invisibly, `x`}
+#'   \item{`asYm()`}{an integer vector of class `"ym"`.}
+#'   \item{`as.Date.ym()`}{a vector of class `"Date"`.}
+#'   \item{`addMonths.ym()`}{an integer vector of class `"ym"`.}
+#'   \item{`print.ym()`}{invisibly, `x`.}
 #' }
 #'
 #' @note Based on code by Roland Rapold, adapted to conform to package standards.

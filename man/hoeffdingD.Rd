@@ -15,9 +15,9 @@ hoeffdingD(
 )
 }
 \arguments{
-\item{x}{numeric vector}
+\item{x}{numeric vector.}
 
-\item{y}{numeric vector with the same length as \code{x}}
+\item{y}{numeric vector with the same length as \code{x}.}
 
 \item{engine}{character string selecting the algorithm:
 \code{"fast"} (default) or \code{"exact"}. Both compute the same

@@ -107,7 +107,7 @@ isLeapYear(x)
 }
 \arguments{
 \item{x}{a \code{Date}, \code{POSIXct}, \code{POSIXlt}, or \code{ym} object
-to evaluate}
+to evaluate.}
 
 \item{...}{further arguments passed to methods. \code{year()} is generic
 and carries them for the sake of S3 consistency; none of the methods
@@ -127,16 +127,16 @@ option if set; otherwise \code{"local"} is used.}
 
 \item{stringsAsFactors}{logical; if \code{TRUE} (default), character results
 from \code{month()} and \code{weekday()} are returned as ordered factors
-whose levels follow calendar order}
+whose levels follow calendar order.}
 
 \item{method}{calculation convention. For \code{diffDays360()} either
 \code{"eu"} (European, default) or \code{"us"} (US); for \code{week()}
 and \code{yearWeek()} either \code{"iso"} (ISO 8601, default) or
 \code{"us"}. The two sets are not interchangeable.}
 
-\item{value}{replacement value for the \verb{day<-} assignment function}
+\item{value}{replacement value for the \verb{day<-} assignment function.}
 
-\item{from, to}{start and end dates for \code{diffDays360()}}
+\item{from, to}{start and end dates for \code{diffDays360()}.}
 }
 \value{
 a vector whose type depends on the function: numeric for

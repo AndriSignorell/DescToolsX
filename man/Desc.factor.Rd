@@ -33,7 +33,7 @@
 \method{print}{Desc.factor}(x, digits = NULL, ...)
 }
 \arguments{
-\item{x}{factor, ordered factor, or character vector to describe}
+\item{x}{factor, ordered factor, or character vector to describe.}
 
 \item{maxrows}{numeric; defines the maximum number of rows in a frequency
 table to be reported. For factors with many levels it is often not
@@ -86,9 +86,9 @@ on the classes of the variables. Default can be defined by
 the option \code{plotit}, if it does not exist then it's set to \code{FALSE}.}
 
 \item{digits}{number of digits used to format relative frequencies; the
-default can be set with \code{setDescToolsXOption(digits = x)}}
+default can be set with \code{setDescToolsXOption(digits = x)}.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 }
 \value{
 an object of class \code{c("Desc.factor", "Desc")} containing

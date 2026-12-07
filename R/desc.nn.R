@@ -14,7 +14,7 @@
 #' `desc(y ~ x, data)` when both `y` and `x` are numeric.
 #'
 #' @param x numeric predictor for `.descNN()`, or an object of class
-#' `"Desc.nn"` for the print and plot methods
+#' `"Desc.nn"` for the print and plot methods.
 #' @param output character string controlling the amount of printed output,
 #'   one of `"default"`, `"reduced"` or `"extended"`. `NULL` (default)
 #'   uses the level given to [desc()].
@@ -26,8 +26,8 @@
 #'   arguments specific to one function, such as `type` for
 #'   [pharos::plotDens2D()], belong with a single `which`.
 #'
-#' @param y numeric response variable
-#' @param conf.level confidence level for interval estimates (default 0.95)
+#' @param y numeric response variable.
+#' @param conf.level confidence level for interval estimates (default 0.95).
 #'
 #' @name desc.nn
 #' @aliases .descNN
@@ -88,10 +88,10 @@
 #' `c("Desc.nn", "Desc")`. Its `lm$intercept` and `lm$slope`
 #' components contain:
 #' \describe{
-#'   \item{`est`}{point estimate of the coefficient}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
-#'   \item{`p`}{p-value}
+#'   \item{`est`}{point estimate of the coefficient.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
+#'   \item{`p`}{p-value.}
 #' }
 #' The print and plot methods return `x` invisibly.
 #'

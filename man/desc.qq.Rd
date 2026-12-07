@@ -15,9 +15,9 @@
 }
 \arguments{
 \item{x}{a categorical variable for \code{.descQQ()}, or an object of class
-\code{"Desc.qq"} for the print and plot methods}
+\code{"Desc.qq"} for the print and plot methods.}
 
-\item{digits}{currently unused}
+\item{digits}{currently unused.}
 
 \item{output}{character string controlling the amount of printed output,
 one of \code{"default"}, \code{"reduced"} or \code{"extended"}, see \code{\link[=desc.table]{desc.table()}}.
@@ -28,12 +28,12 @@ one of \code{"default"}, \code{"reduced"} or \code{"extended"}, see \code{\link[
 \code{\link[pharos:plot.Desc.table]{pharos::plot.Desc.table()}}.}
 
 \item{main}{main title for the plot; defaults to the title stored in
-\code{x$meta$main}}
+\code{x$meta$main}.}
 
 \item{which}{integer vector selecting the plots to draw, passed on to
 \code{\link[pharos:plot.Desc.table]{pharos::plot.Desc.table()}}, see section \strong{Plots}. Default \code{1}.}
 
-\item{y}{a categorical variable}
+\item{y}{a categorical variable.}
 }
 \value{
 \code{.descQQ()} returns an object of class \code{c("Desc.qq", "Desc")}.

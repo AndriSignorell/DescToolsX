@@ -17,7 +17,7 @@ freq(
 \method{print}{Freq}(x, digits = NULL, ...)
 }
 \arguments{
-\item{x}{variable to be described; may be any atomic type}
+\item{x}{variable to be described; may be any atomic type.}
 
 \item{breaks}{either a vector of two or more cut points or a single number
 (greater than or equal to 2) giving the number of intervals into which x is
@@ -51,17 +51,17 @@ group names. Use the argument \code{right} to define if the intervals should
 be closed on the right (and open on the left) or vice versa. \cr In
 \code{print.Freq} the dots are not used.}
 
-\item{digits}{number of digits used to display relative frequencies}
+\item{digits}{number of digits used to display relative frequencies.}
 }
 \value{
 an object of class \code{"Freq"} inheriting from \code{data.frame},
 with columns:
 \describe{
-\item{\code{level}}{levels or intervals of the tabulated variable}
-\item{\code{freq}}{absolute frequencies}
-\item{\code{perc}}{relative frequencies}
-\item{\code{cumfreq}}{cumulative absolute frequencies}
-\item{\code{cumperc}}{cumulative relative frequencies}
+\item{\code{level}}{levels or intervals of the tabulated variable.}
+\item{\code{freq}}{absolute frequencies.}
+\item{\code{perc}}{relative frequencies.}
+\item{\code{cumfreq}}{cumulative absolute frequencies.}
+\item{\code{cumperc}}{cumulative relative frequencies.}
 }
 }
 \description{

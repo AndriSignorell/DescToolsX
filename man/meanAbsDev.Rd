@@ -7,10 +7,10 @@
 meanAbsDev(x, weights = NULL, center = meanX, na.rm = FALSE)
 }
 \arguments{
-\item{x}{a vector containing the observations}
+\item{x}{a vector containing the observations.}
 
 \item{weights}{a numerical vector of weights the same length as \code{x}
-giving the weights to use for elements of \code{x}}
+giving the weights to use for elements of \code{x}.}
 
 \item{center}{a numeric center or a function applied to \code{x}.
 User-defined functions must accept \code{weights} when weights are supplied.

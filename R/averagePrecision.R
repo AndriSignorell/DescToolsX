@@ -18,8 +18,8 @@
 #' @param x a numeric vector of predicted probabilities or scores.
 #'   Methods for fitted models are provided by the package \pkg{alloy}.
 #' @param ref numeric vector of observed binary outcomes (0/1), the
-#'   reference the predictions are scored against
-#' @param ... further arguments passed to methods
+#'   reference the predictions are scored against.
+#' @param ... further arguments passed to methods.
 #'
 #' @return A numeric scalar containing the average precision score.
 #'

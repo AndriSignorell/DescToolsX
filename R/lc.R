@@ -31,7 +31,7 @@
 #' of replications is controlled by `R` passed via `...` and
 #' extracted by `.extractBootArgs()` (default `R = 999`).
 #'
-#' @param x numeric vector of non-negative values
+#' @param x numeric vector of non-negative values.
 #' @param weights numeric vector of non-negative weights of the same length as
 #'   `x`. Defaults to equal weights. Bootstrap intervals draw
 #'   `floor(sum(weights))` observations with probabilities proportional to
@@ -43,13 +43,13 @@
 #'   `x` or `weights` are removed before computation.  Default is
 #'   `FALSE`.
 #' @param formula a formula of the form `y ~ group` specifying the
-#'   response and grouping variable
-#' @param data optional data frame in which to evaluate `formula`
+#'   response and grouping variable.
+#' @param data optional data frame in which to evaluate `formula`.
 #' @param subset optional expression indicating which rows of `data`
-#'   to use, evaluated in `data` (`subset = x > 0.5`)
+#'   to use, evaluated in `data` (`subset = x > 0.5`).
 #' @param na.action function for handling missing values in the model frame.
 #'   Default is [stats::na.pass()].
-#' @param object object of class `"Lc"` as returned by `lc()`
+#' @param object object of class `"Lc"` as returned by `lc()`.
 #' @param newdata optional numeric vector of values in \eqn{[0, 1]} at
 #'   which to evaluate the Lorenz curve via linear interpolation.  If
 #'   omitted, the original grid points are returned.
@@ -75,17 +75,17 @@
 #'     with components:
 #'     \describe{
 #'       \item{`p`}{numeric vector of cumulative population shares
-#'         starting at 0}
-#'       \item{`L`}{numeric vector of Lorenz curve values at `p`}
-#'       \item{`L.general`}{generalized Lorenz curve values}
-#'       \item{`Gini`}{estimated Gini coefficient}
-#'       \item{`x`}{unsorted data used after missing-value removal}
-#'       \item{`n`}{corresponding weights after missing-value removal}
+#'         starting at 0.}
+#'       \item{`L`}{numeric vector of Lorenz curve values at `p`.}
+#'       \item{`L.general`}{generalized Lorenz curve values.}
+#'       \item{`Gini`}{estimated Gini coefficient.}
+#'       \item{`x`}{unsorted data used after missing-value removal.}
+#'       \item{`n`}{corresponding weights after missing-value removal.}
 #'     }
 #'   }
 #'   \item{`lc.formula()`}{a single `"Lc"` object if the formula
 #'     specifies one group, otherwise an object of class `"LcList"`
-#'     (a named list of `"Lc"` objects, one per group level)}
+#'     (a named list of `"Lc"` objects, one per group level).}
 #'   \item{`predict.Lc()`}{a data frame with columns `p` and
 #'     `L` (interpolated curve values at `newdata`).  If
 #'     `conf.level` is supplied, columns `lci` and `uci`

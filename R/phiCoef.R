@@ -12,10 +12,10 @@
 #' the chi-squared statistic.
 #'
 #' @param x a vector of categorical data or a contingency table
-#'   (matrix or `table`)
+#'   (matrix or `table`).
 #' @param y optional second categorical vector. If provided, a contingency
 #'   table is constructed from `x` and `y`.
-#' @param ... additional arguments passed to [base::table()]
+#' @param ... additional arguments passed to [base::table()].
 #'
 #' @return a numeric scalar containing the Phi coefficient
 #'
@@ -33,6 +33,10 @@
 #' correlation of the two 0/1 indicators and lies in \eqn{[-1, 1]}; the value
 #' returned here is its absolute value, so the direction of the association
 #' is not reported. See [pearsonCor()] if the sign is needed.
+#'
+#' Empty rows and columns, such as unused factor levels, are ignored. If
+#' fewer than two rows or columns remain, the association is not defined and
+#' the result is `NA`.
 #'
 #' For contingency tables larger than 2x2, Phi is not bounded by 1 and
 #' may exceed 1. In such cases, [cramerV()] is usually preferred.
@@ -71,6 +75,14 @@ phiCoef  <- function (x, y = NULL, ...) {
 
   if (sum(x) == 0)
     stop("'x' must contain at least one observation.")
+
+  # empty rows and columns have expected counts of 0, see cramerV()
+  x <- .dropEmpty(x)$tab
+
+  # a single row or column: no association defined. chisq.test() would
+  # perform a goodness-of-fit test.
+  if (.noAssoc(x))
+    return(NA_real_)
 
   # when computing phi, note that Yates' correction to chi-square must not be used.
   as.numeric( sqrt( suppressWarnings(chisq.test(x, correct=FALSE)$statistic) / sum(x) ) )

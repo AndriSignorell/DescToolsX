@@ -4,9 +4,9 @@
 #' Computes the normalized mean absolute error (NMAE) between predictions
 #' and reference values.
 #'
-#' @param x numeric vector of predicted values
-#' @param ref numeric vector of reference (true) values
-#' @param trainY numeric vector used as the normalization baseline
+#' @param x numeric vector of predicted values.
+#' @param ref numeric vector of reference (true) values.
+#' @param trainY numeric vector used as the normalization baseline.
 #' @param na.rm logical; whether to remove incomplete cases before the
 #'   computation. Defaults to `FALSE`, in which case a missing value
 #'   anywhere makes the result `NA`.

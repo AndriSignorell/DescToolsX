@@ -7,7 +7,7 @@
 setDescToolsXOption(...)
 }
 \arguments{
-\item{\dots}{named option values}
+\item{\dots}{named option values.}
 }
 \value{
 a named list containing the previous values, invisibly

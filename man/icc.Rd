@@ -18,7 +18,7 @@ icc(
 }
 \arguments{
 \item{x}{numeric matrix or data frame with subjects in rows and raters in
-columns}
+columns.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -32,14 +32,14 @@ F-based bounds of the ANOVA method are not restricted to
 One-sided intervals require \code{conf.level > 0.5}.}
 
 \item{method}{character string specifying the estimation and confidence
-interval method; defaults to \code{"anova"}}
+interval method; defaults to \code{"anova"}.}
 
-\item{model}{character string, either \code{"one-way"} or \code{"two-way"}}
+\item{model}{character string, either \code{"one-way"} or \code{"two-way"}.}
 
 \item{definition}{character string, either \code{"agreement"} or
-\code{"consistency"}}
+\code{"consistency"}.}
 
-\item{unit}{character string, either \code{"single"} or \code{"average"}}
+\item{unit}{character string, either \code{"single"} or \code{"average"}.}
 
 \item{na.rm}{logical; if \code{TRUE}, complete cases are used. With
 \code{FALSE} (default) and missing ratings the result is \code{NA}, since the
@@ -52,9 +52,9 @@ the number of bootstrap resamples can be specified via \code{R}.}
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of the intraclass correlation}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of the intraclass correlation.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

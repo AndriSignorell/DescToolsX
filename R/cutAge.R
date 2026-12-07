@@ -8,7 +8,7 @@
 #' suitable defaults.
 #'
 #'
-#' @param x continuous variable
+#' @param x continuous variable.
 #' @param breaks either a numeric vector of two or more unique cut points or a
 #' single number (greater than or equal to 2) giving the number of intervals
 #' into which x is to be cut. Default is 10-year intervals from 0 to 90.
@@ -18,11 +18,11 @@
 #' @param ordered_result logical: should the result be an ordered factor?
 #' Default is `TRUE` - unlike in [cut()]!
 #' @param full logical; whether to retain empty levels at the
-#' edges of the distribution
+#' edges of the distribution.
 #' @param labels labels for the levels. When set to `TRUE` the age ranges
 #' will be 00-09, 10-19, 20-29, etc.
 #' @param \dots further arguments passed to [cut()], for example
-#' to change the labels
+#' to change the labels.
 #' @return a factor, or an integer vector of level codes when
 #' `labels = FALSE`
 #'

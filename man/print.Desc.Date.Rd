@@ -7,7 +7,7 @@
 \method{print}{Desc.Date}(x, output = NULL, ...)
 }
 \arguments{
-\item{x}{an object of class \code{"Desc.Date"}}
+\item{x}{an object of class \code{"Desc.Date"}.}
 
 \item{output}{character string controlling the amount of printed
 output. If \code{NULL} (default), the level given to \code{\link[=desc]{desc()}} is used.
@@ -21,7 +21,7 @@ chi-square p-value}
 \item{\code{"extended"}}{additionally prints month distribution}
 }}
 
-\item{...}{further arguments passed to underlying print methods}
+\item{...}{further arguments passed to underlying print methods.}
 }
 \value{
 \code{x}, invisibly. Called for its side effect of printing the

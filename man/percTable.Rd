@@ -42,15 +42,15 @@ percTable(...)
 )
 }
 \arguments{
-\item{\dots}{further arguments passed to \code{print.PercTable()}}
+\item{\dots}{further arguments passed to \code{print.PercTable()}.}
 
-\item{x}{a table, a matrix, or a vector to be tabulated}
+\item{x}{a table, a matrix, or a vector to be tabulated.}
 
-\item{y}{an optional second vector to be tabulated against \code{x}}
+\item{y}{an optional second vector to be tabulated against \code{x}.}
 
 \item{formula}{a formula of the form \code{lhs ~ rhs} where \code{lhs} will
 be tabled versus rhs (\code{table(lhs, rhs)}); \code{lhs ~ a:b} tables \code{lhs}
-against the cells of \code{a} and \code{b}}
+against the cells of \code{a} and \code{b}.}
 
 \item{data}{an optional matrix or data frame (or similar: see
 \code{\link[=model.frame]{model.frame()}}) containing the variables in the formula
@@ -58,7 +58,7 @@ against the cells of \code{a} and \code{b}}
 \code{environment(formula)}.}
 
 \item{subset}{an optional expression specifying a subset of observations,
-evaluated in \code{data} (\code{subset = wine_delivered == 0}), as in \code{\link[=xtabs]{xtabs()}}}
+evaluated in \code{data} (\code{subset = wine_delivered == 0}), as in \code{\link[=xtabs]{xtabs()}}.}
 
 \item{na.action}{a function which indicates what should happen when the data
 contain NAs. Defaults to \code{\link[=na.omit]{na.omit()}}.}
@@ -67,9 +67,9 @@ contain NAs. Defaults to \code{\link[=na.omit]{na.omit()}}.}
 \code{TRUE}.}
 
 \item{prop}{character vector specifying the proportions to display, using
-\code{"rows"}, \code{"cols"}, \code{"total"}, or \code{"none"}}
+\code{"rows"}, \code{"cols"}, \code{"total"}, or \code{"none"}.}
 
-\item{expected}{logical; whether to include expected counts under independence}
+\item{expected}{logical; whether to include expected counts under independence.}
 
 \item{margins}{vector specifying the margins to include. Use \code{1} or
 \code{"rows"} for row margins, \code{2} or \code{"cols"} for column
@@ -78,10 +78,10 @@ margins, or both; \code{NULL} includes none.}
 \item{col.vars}{a vector of column variables (see Details). If this is left
 to \code{NULL} the table structure will be preserved.}
 
-\item{row.vars}{a vector of row variables (see Details)}
+\item{row.vars}{a vector of row variables (see Details).}
 
 \item{justify}{either \code{"left"} or \code{"right"} for defining the
-alignment of the table cells}
+alignment of the table cells.}
 
 \item{blockSep}{logical, defining if an empty row should be introduced between
 the table rows. Default is FALSE, if only a table with one single

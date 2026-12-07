@@ -12,12 +12,12 @@
 #' Alternatively, `FUN` can be a single scalar value, which will
 #' directly replace all missing values.
 #'
-#' @param x atomic vector
+#' @param x atomic vector.
 #' @param FUN function used to compute the imputation value, or a scalar value;
-#' default is `median`
+#' default is `median`.
 #' @param na.rm logical; whether to remove missing values before computing the
-#' summary statistic
-#' @param ... additional arguments passed to `FUN`
+#' summary statistic.
+#' @param ... additional arguments passed to `FUN`.
 #'
 #' @return vector of the same length as `x`, with missing values
 #' replaced. The type follows R's usual coercion rules: imputing a double

@@ -8,11 +8,11 @@
 }
 \arguments{
 \item{x}{an object of class \code{"BlandAltman"} as returned by
-\code{\link[=blandAltmanData]{blandAltmanData()}}}
+\code{\link[=blandAltmanData]{blandAltmanData()}}.}
 
-\item{digits}{number of decimal places to display}
+\item{digits}{number of decimal places to display.}
 
-\item{...}{further arguments passed to or from other methods}
+\item{...}{further arguments passed to or from other methods.}
 }
 \value{
 invisibly, \code{x}

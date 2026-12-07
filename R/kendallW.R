@@ -31,21 +31,21 @@
 #' correction explicitly specified for W.
 #' 
 #' @param x \eqn{n \times m}{k x m} matrix or dataframe, k subjects (in rows) m
-#' raters (in columns)
+#' raters (in columns).
 #' @param correct a logical indicating whether the coefficient should be
-#' corrected for ties within raters (default `FALSE`)
+#' corrected for ties within raters (default `FALSE`).
 #' @param output character string, either `"estimate"` (default) for the
-#' coefficient only, or `"test"` for the test statistic and p-value
+#' coefficient only, or `"test"` for the test statistic and p-value.
 #'
 #' @return if `output = "estimate"`, a numeric scalar containing Kendall's W.
 #' Otherwise an object of class `"htest"` with components:
 #' \describe{
-#'   \item{`statistic`}{chi-squared test statistic}
-#'   \item{`p.value`}{p-value for the test}
-#'   \item{`method`}{description of the test and coefficient variant}
-#'   \item{`data.name`}{name of the data}
-#'   \item{`estimate`}{coefficient of concordance W}
-#'   \item{`parameter`}{degrees of freedom and numbers of subjects and raters}
+#'   \item{`statistic`}{chi-squared test statistic.}
+#'   \item{`p.value`}{p-value for the test.}
+#'   \item{`method`}{description of the test and coefficient variant.}
+#'   \item{`data.name`}{name of the data.}
+#'   \item{`estimate`}{coefficient of concordance W.}
+#'   \item{`parameter`}{degrees of freedom and numbers of subjects and raters.}
 #' }
 #' 
 #' @note Based on code by Matthias Gamer and Markus Brueckl, 

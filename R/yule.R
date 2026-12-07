@@ -5,7 +5,7 @@
 #'
 #' @param x a 2x2 contingency table (matrix or table). If `y` is supplied,
 #'   `x` and `y` are cross-tabulated via `table()`.
-#' @param y optional second variable for cross-tabulation
+#' @param y optional second variable for cross-tabulation.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -14,8 +14,8 @@
 #'   `"right"`). See details in [ConfidenceIntervals()].
 #'
 #' @param correct logical; if `TRUE`, applies the Haldane--Anscombe
-#'   correction by adding 0.5 to all cells
-#' @param ... further arguments passed to `table()`
+#'   correction by adding 0.5 to all cells.
+#' @param ... further arguments passed to `table()`.
 #'
 #' @details
 #' For a 2x2 table with cell counts \eqn{a, b, c, d}:
@@ -49,9 +49,9 @@
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of Yule's Q or Y}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of Yule's Q or Y.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @references

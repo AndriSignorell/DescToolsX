@@ -8,7 +8,7 @@ zodiac(x, lang = .getOption("lang"), stringsAsFactors = TRUE)
 }
 \arguments{
 \item{x}{the date to transform, a \code{Date} or anything that
-\code{month()} and \code{day()} accept}
+\code{month()} and \code{day()} accept.}
 
 \item{lang}{language of the zodiac names: \code{"en"} (English), \code{"de"}
 (German) or \code{"local"}, which gives the German names in a German locale

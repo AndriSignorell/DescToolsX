@@ -7,12 +7,12 @@
 countWorkDays(from, to, holidays = NULL, nonWorkDays = c("Sat", "Sun"))
 }
 \arguments{
-\item{from}{initial dates}
+\item{from}{initial dates.}
 
-\item{to}{final dates}
+\item{to}{final dates.}
 
 \item{holidays}{a vector of dates (or strings coercible with
-\code{\link[=as.Date]{as.Date()}}) to exclude}
+\code{\link[=as.Date]{as.Date()}}) to exclude.}
 
 \item{nonWorkDays}{a character vector containing the English three-letter
 weekday abbreviations to be treated as non-work days, i.e. a subset of

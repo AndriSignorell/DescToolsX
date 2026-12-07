@@ -30,7 +30,7 @@ varX(x, ...)
 \method{varX}{Freq}(x, breaks, estimator = c("unbiased", "ml"), ...)
 }
 \arguments{
-\item{x}{a numeric vector, matrix, or data frame}
+\item{x}{a numeric vector, matrix, or data frame.}
 
 \item{estimator}{determines the estimator type; if \code{"unbiased"} (the
 default) then the usual unbiased estimate (using \eqn{n - 1} as denominator)
@@ -49,16 +49,16 @@ each end of \code{x} before the variance is computed. Default is \code{0}
 \item{na.rm}{logical. Should missing values be removed? With weights,
 observations are dropped if \code{x} or the weight is missing.}
 
-\item{\dots}{further arguments passed to or from other methods}
+\item{\dots}{further arguments passed to or from other methods.}
 
 \item{breaks}{breaks for calculating the variance for classified data as
-composed by \code{\link[=freq]{freq()}}}
+composed by \code{\link[=freq]{freq()}}.}
 }
 \value{
 \describe{
 \item{\code{varX()}}{a numeric scalar for vector input or a covariance
-matrix for a matrix or data frame}
-\item{\code{sdX()}}{a numeric scalar containing the standard deviation}
+matrix for a matrix or data frame.}
+\item{\code{sdX()}}{a numeric scalar containing the standard deviation.}
 }
 }
 \description{

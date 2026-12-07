@@ -14,7 +14,7 @@ small(x, k = 5L, unique = FALSE, na.last = NA)
 highLow(x, nLow = 5L, nHigh = nLow, na.last = NA)
 }
 \arguments{
-\item{x}{a numeric vector}
+\item{x}{a numeric vector.}
 
 \item{k}{a positive integer defining how many extreme values are returned.
 Default is \code{k = 5}. If \code{k > length(x)}, all values will be
@@ -30,17 +30,17 @@ missing values in the data are put last; if \code{FALSE}, they are put
 first; if \code{NA}, they are removed.}
 
 \item{nLow}{number of smallest values included in the formatted output;
-defaults to 5}
+defaults to 5.}
 
 \item{nHigh}{number of largest values included in the formatted output;
-defaults to \code{nLow}}
+defaults to \code{nLow}.}
 }
 \value{
 for \code{large()} and \code{small()}, a vector of extreme values
 when \code{unique = FALSE}, otherwise a list with components:
 \describe{
-\item{\code{value}}{extreme values}
-\item{\code{frequency}}{corresponding frequencies}
+\item{\code{value}}{extreme values.}
+\item{\code{frequency}}{corresponding frequencies.}
 }
 \code{highLow()} returns a character scalar containing formatted lowest and
 highest values with frequencies.

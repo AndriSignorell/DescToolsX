@@ -22,32 +22,32 @@
 #' @param x numeric vector, or a formula `y ~ x` with two numeric
 #'   variables: the right-hand side is the reference method (`x`), the
 #'   left-hand side the method under comparison (`y`), so that the
-#'   differences are `lhs - rhs`
-#' @param y numeric vector
-#' @param formula a formula `y ~ x` with two numeric variables, see `x`
-#' @param data optional data frame used with the formula interface
+#'   differences are `lhs - rhs`.
+#' @param y numeric vector.
+#' @param formula a formula `y ~ x` with two numeric variables, see `x`.
+#' @param data optional data frame used with the formula interface.
 #' @param subset an optional expression specifying a subset of observations,
-#'   evaluated in `data` (`subset = y > 0`), as in [plot.formula()]
+#'   evaluated in `data` (`subset = y > 0`), as in [plot.formula()].
 #' @param conf.level confidence level for the intervals reported for the
-#'   bias and the limits of agreement
+#'   bias and the limits of agreement.
 #' @param na.rm logical; if `TRUE`, incomplete observation pairs are
-#' removed before computation
-#' @param ... further arguments passed to or from other methods
+#' removed before computation.
+#' @param ... further arguments passed to or from other methods.
 #'
 #' @return
 #' an object of class `"BlandAltman"` with components:
 #'
 #' \describe{
-#'   \item{`mean`}{pairwise means}
-#'   \item{`diff`}{pairwise differences (`y - x`)}
-#'   \item{`bias`}{mean difference}
-#'   \item{`loaLower`}{lower limit of agreement}
-#'   \item{`loaUpper`}{upper limit of agreement}
-#'   \item{`biasCI`}{confidence interval for the bias}
-#'   \item{`loaLowerCI`}{confidence interval for the lower LoA}
-#'   \item{`loaUpperCI`}{confidence interval for the upper LoA}
-#'   \item{`nObs`}{number of observations used}
-#'   \item{`conf.level`}{the confidence level used}
+#'   \item{`mean`}{pairwise means.}
+#'   \item{`diff`}{pairwise differences (`y - x`).}
+#'   \item{`bias`}{mean difference.}
+#'   \item{`loaLower`}{lower limit of agreement.}
+#'   \item{`loaUpper`}{upper limit of agreement.}
+#'   \item{`biasCI`}{confidence interval for the bias.}
+#'   \item{`loaLowerCI`}{confidence interval for the lower LoA.}
+#'   \item{`loaUpperCI`}{confidence interval for the upper LoA.}
+#'   \item{`nObs`}{number of observations used.}
+#'   \item{`conf.level`}{the confidence level used.}
 #' }
 #'
 #' @references
@@ -236,9 +236,9 @@ blandAltmanData.formula <- function(
 #' intervals, and the number of observations.
 #'
 #' @param x an object of class `"BlandAltman"` as returned by
-#' [blandAltmanData()]
-#' @param digits number of decimal places to display
-#' @param ... further arguments passed to or from other methods
+#' [blandAltmanData()].
+#' @param digits number of decimal places to display.
+#' @param ... further arguments passed to or from other methods.
 #'
 #' @return
 #' invisibly, `x`

@@ -15,12 +15,12 @@
 }
 \arguments{
 \item{formula}{a formula of the form \code{y ~ group} specifying the
-response and grouping variable}
+response and grouping variable.}
 
-\item{data}{optional data frame in which to evaluate \code{formula}}
+\item{data}{optional data frame in which to evaluate \code{formula}.}
 
 \item{subset}{optional expression indicating which rows of \code{data}
-to use, evaluated in \code{data} (\code{subset = x > 0.5})}
+to use, evaluated in \code{data} (\code{subset = x > 0.5}).}
 
 \item{na.action}{function for handling missing values in the model frame.
 Default is \code{\link[stats:na.pass]{stats::na.pass()}}.}
@@ -33,7 +33,7 @@ replications when \code{conf.level} is supplied; it is extracted via
 are implemented: \code{type = "perc"} may be supplied explicitly; other
 interval types are rejected.}
 
-\item{x}{numeric vector of non-negative values}
+\item{x}{numeric vector of non-negative values.}
 
 \item{weights}{numeric vector of non-negative weights of the same length as
 \code{x}. Defaults to equal weights. Bootstrap intervals draw
@@ -47,7 +47,7 @@ when the weights represent replicated observations.}
 \code{x} or \code{weights} are removed before computation.  Default is
 \code{FALSE}.}
 
-\item{object}{object of class \code{"Lc"} as returned by \code{lc()}}
+\item{object}{object of class \code{"Lc"} as returned by \code{lc()}.}
 
 \item{newdata}{optional numeric vector of values in \eqn{[0, 1]} at
 which to evaluate the Lorenz curve via linear interpolation.  If
@@ -69,17 +69,17 @@ is used.  Default is \code{FALSE}.}
 with components:
 \describe{
 \item{\code{p}}{numeric vector of cumulative population shares
-starting at 0}
-\item{\code{L}}{numeric vector of Lorenz curve values at \code{p}}
-\item{\code{L.general}}{generalized Lorenz curve values}
-\item{\code{Gini}}{estimated Gini coefficient}
-\item{\code{x}}{unsorted data used after missing-value removal}
-\item{\code{n}}{corresponding weights after missing-value removal}
+starting at 0.}
+\item{\code{L}}{numeric vector of Lorenz curve values at \code{p}.}
+\item{\code{L.general}}{generalized Lorenz curve values.}
+\item{\code{Gini}}{estimated Gini coefficient.}
+\item{\code{x}}{unsorted data used after missing-value removal.}
+\item{\code{n}}{corresponding weights after missing-value removal.}
 }
 }
 \item{\code{lc.formula()}}{a single \code{"Lc"} object if the formula
 specifies one group, otherwise an object of class \code{"LcList"}
-(a named list of \code{"Lc"} objects, one per group level)}
+(a named list of \code{"Lc"} objects, one per group level).}
 \item{\code{predict.Lc()}}{a data frame with columns \code{p} and
 \code{L} (interpolated curve values at \code{newdata}).  If
 \code{conf.level} is supplied, columns \code{lci} and \code{uci}

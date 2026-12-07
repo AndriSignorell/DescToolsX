@@ -7,15 +7,15 @@
 impute(x, FUN = median, na.rm = TRUE, ...)
 }
 \arguments{
-\item{x}{atomic vector}
+\item{x}{atomic vector.}
 
 \item{FUN}{function used to compute the imputation value, or a scalar value;
-default is \code{median}}
+default is \code{median}.}
 
 \item{na.rm}{logical; whether to remove missing values before computing the
-summary statistic}
+summary statistic.}
 
-\item{...}{additional arguments passed to \code{FUN}}
+\item{...}{additional arguments passed to \code{FUN}.}
 }
 \value{
 vector of the same length as \code{x}, with missing values

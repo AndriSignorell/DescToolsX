@@ -35,9 +35,9 @@
 #'
 #' @name date-time-predicates
 #'
-#' @param x an object to examine
+#' @param x an object to examine.
 #' @param na.rm logical; if `TRUE`, missing values are removed before
-#' the time components are compared (`hasVaryingTime` only)
+#' the time components are compared (`hasVaryingTime` only).
 #'
 #' @return
 #' for `isDate`, `isTime`, and `isDateTime`, a single logical

@@ -166,3 +166,36 @@ test_that("NA bounds survive the sides machinery", {
   expect_true(is.na(ci[["lci"]]))
   expect_equal(ci[["uci"]], 1)
 })
+
+
+test_that("cramerV ignores empty rows and columns", {
+  m  <- rbind(c(3, 4, 5), c(2, 2, 1))
+  m0 <- as.table(cbind(rbind(m, 0), 0))
+  expect_equal(cramerV(m0), cramerV(as.table(m)))
+  # unused levels of two factors
+  a <- factor(c("x", "y", "x", "y", "x"), levels = c("x", "y", "z"))
+  b <- factor(c("u", "v", "v", "u", "u"))
+  expect_equal(cramerV(a, b), cramerV(droplevels(a), b))
+})
+
+test_that("cramerV is NA when fewer than two rows or columns are left", {
+  for (z in list(rbind(c(3, 4, 5)), cbind(c(3, 4)),
+                 rbind(c(0, 0), c(3, 4)), cbind(c(3, 4), c(0, 0))))
+    expect_identical(cramerV(as.table(z)), NA_real_)
+})
+
+test_that("cramerV ignores empty rows and columns in the interval", {
+  m  <- rbind(c(3, 4, 5), c(2, 2, 1))
+  m0 <- as.table(rbind(m, 0))
+  for (mt in c("ncchisq", "ncchisq-adj", "fisher", "fisher-adj"))
+    for (cr in c(TRUE, FALSE))
+      expect_equal(cramerV(m0, conf.level = 0.95, method = mt, correct = cr),
+                   cramerV(as.table(m), conf.level = 0.95, method = mt,
+                           correct = cr), info = mt)
+
+  z <- as.table(rbind(c(0, 0), c(3, 4)))
+  expect_identical(cramerV(z, conf.level = 0.95),
+                   c(est = NA_real_, lci = NA_real_, uci = NA_real_))
+  # an invalid call stays an error
+  expect_error(cramerV(z, conf.level = 0.4, sides = "left"), "above 0.5")
+})

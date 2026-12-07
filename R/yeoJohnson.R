@@ -23,10 +23,10 @@
 #' @name yeoJohnson
 #' @aliases yeoJohnson yeoJohnsonInv
 #'
-#' @param x a numeric vector
-#' @param lambda a single numeric transformation parameter
+#' @param x a numeric vector.
+#' @param lambda a single numeric transformation parameter.
 #' @param tol numeric tolerance for detecting the special cases
-#'   \eqn{\lambda \approx 0} and \eqn{\lambda \approx 2}
+#'   \eqn{\lambda \approx 0} and \eqn{\lambda \approx 2}.
 #'
 #' @return a numeric vector of the same length as `x`. Names and
 #'   dimensions of `x` are preserved.

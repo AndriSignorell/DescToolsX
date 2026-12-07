@@ -7,18 +7,18 @@
 atkinson(x, weights = NULL, epsilon = 0.5, tol = 0.00000001, na.rm = FALSE)
 }
 \arguments{
-\item{x}{numeric vector of non-negative values, such as incomes}
+\item{x}{numeric vector of non-negative values, such as incomes.}
 
 \item{weights}{optional frequency weights; either a single non-negative whole
-number or a vector having the same length as \code{x}}
+number or a vector having the same length as \code{x}.}
 
 \item{epsilon}{single non-negative numeric value specifying the inequality
-aversion parameter}
+aversion parameter.}
 
 \item{tol}{single non-negative numeric value specifying the tolerance for
-treating \code{epsilon} as equal to one}
+treating \code{epsilon} as equal to one.}
 
-\item{na.rm}{logical; whether missing values in \code{x} are removed}
+\item{na.rm}{logical; whether missing values in \code{x} are removed.}
 }
 \value{
 a numeric value in the interval \verb{[0, 1]}, or

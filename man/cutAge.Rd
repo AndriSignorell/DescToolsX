@@ -15,7 +15,7 @@ cutAge(
 )
 }
 \arguments{
-\item{x}{continuous variable}
+\item{x}{continuous variable.}
 
 \item{breaks}{either a numeric vector of two or more unique cut points or a
 single number (greater than or equal to 2) giving the number of intervals
@@ -29,13 +29,13 @@ unlike in \code{\link[=cut]{cut()}}!}
 Default is \code{TRUE} - unlike in \code{\link[=cut]{cut()}}!}
 
 \item{full}{logical; whether to retain empty levels at the
-edges of the distribution}
+edges of the distribution.}
 
 \item{labels}{labels for the levels. When set to \code{TRUE} the age ranges
 will be 00-09, 10-19, 20-29, etc.}
 
 \item{\dots}{further arguments passed to \code{\link[=cut]{cut()}}, for example
-to change the labels}
+to change the labels.}
 }
 \value{
 a factor, or an integer vector of level codes when

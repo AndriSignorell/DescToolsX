@@ -40,9 +40,9 @@ vector interface; supplying them without \code{y} is an error.}
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of Goodman-Kruskal's tau}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of Goodman-Kruskal's tau.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{
@@ -66,9 +66,8 @@ Goodman Kruskal tau reduces to \eqn{\phi^2} (see: \code{\link[=phiCoef]{phiCoef(
 
 The measure lies in \eqn{[0, 1]} by construction. Both ends are reached by
 cancellation, so an estimate within a few machine epsilons of a bound is
-reported as that bound. Tau is undefined when the dependent variable has
-fewer than two non-empty categories (the denominator is then zero), which is
-signalled with an error.
+reported as that bound. If one of the variables has fewer than two non-empty
+categories, no association is defined and the result is \code{NA}.
 
 The confidence interval uses the asymptotic standard error of Liebetrau
 (1983). That variance vanishes at both ends of the range: under exact

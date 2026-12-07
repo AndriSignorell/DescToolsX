@@ -19,13 +19,13 @@
 #' Infinite outer breaks are rendered as `".."`, so
 #' `breaks = c(0, 10, Inf)` yields `"1-10"` and `"11-.."`.
 #'
-#' @param x an integer vector
+#' @param x an integer vector.
 #' @param breaks either a vector of cut points or a single number giving
-#'   the number of intervals
+#'   the number of intervals.
 #' @param labels labels for the levels. The integer-style labels described
 #'   above are used when this is `NULL`.
 #' @param include.lowest,right,ordered_result,... passed to
-#'   [cut.default()]
+#'   [cut.default()].
 #'
 #' @return a factor of the same length as `x`
 #'

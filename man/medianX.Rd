@@ -17,10 +17,10 @@ medianX(x, ...)
 }
 \arguments{
 \item{x}{an object for which a method has been defined, or a numeric vector
-containing the values whose median is to be computed}
+containing the values whose median is to be computed.}
 
 \item{\dots}{further arguments passed to \code{\link[stats:median]{stats::median()}} in the
-unweighted default method, otherwise unused}
+unweighted default method, otherwise unused.}
 
 \item{weights}{a numerical vector of weights the same length as \code{x}
 giving the weights to use for elements of \code{x}. Only the ratios of the
@@ -28,7 +28,7 @@ weights matter (see Details); frequency weights reproduce the median of
 the replicated sample. Supported for numeric \code{x} only.}
 
 \item{na.rm}{a logical value indicating whether \code{NA} values should be
-stripped before the computation proceeds}
+stripped before the computation proceeds.}
 
 \item{breaks}{breaks for calculating the median for classified data as
 composed by \code{\link[=freq]{freq()}}; strictly increasing, one more than there are

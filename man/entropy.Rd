@@ -8,13 +8,13 @@ entropy(x, y = NULL, base = 2, normalize = FALSE, na.rm = FALSE, ...)
 }
 \arguments{
 \item{x}{a table, matrix or array of counts, or a categorical vector
-(factor, character or logical), which is tabulated first}
+(factor, character or logical), which is tabulated first.}
 
 \item{y}{an optional second variable used together with
 \code{x} to create a contingency table via
-\code{table(x, y, ...)}}
+\code{table(x, y, ...)}.}
 
-\item{base}{logarithm base; defaults to \code{2} (bits)}
+\item{base}{logarithm base; defaults to \code{2} (bits).}
 
 \item{normalize}{logical.
 If \code{TRUE}, entropy is normalized to the interval
@@ -24,7 +24,7 @@ If \code{TRUE}, entropy is normalized to the interval
 categorical \code{x} is tabulated with \code{\link[=table]{table()}}, which
 excludes \code{NA} by default in any case.}
 
-\item{...}{additional arguments passed to \code{table()}}
+\item{...}{additional arguments passed to \code{table()}.}
 }
 \value{
 a numeric scalar containing the entropy

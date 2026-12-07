@@ -2,7 +2,7 @@
 # Package Suite — Design Rules & Architecture
 
 Scope: DescToolsX · lumen · pharos · bedrock · alloy · pons · swissValet · helvetia  
-Version: 0.7.3  
+Version: 0.7.5  
 Maintainer: Andri Signorell
 
 ---
@@ -79,6 +79,18 @@ Allowed:
 - `Depends` only for the R version
 - Packages via `Imports`
 - No unnecessary namespace pollution
+
+**Exception: DescToolsX** has bedrock, pharos and lumen in `Depends`.
+`library(DescToolsX)` is the entry point of the suite and makes their
+functions available as well. The exception is closed: no other suite
+package attaches another one.
+
+`Depends` attaches for the user; it does not replace the imports. Code in
+DescToolsX still declares what it uses (`@importFrom`, or `pkg::fun()`),
+because DescToolsX may be loaded without being attached
+(`DescToolsX::desc()`, or through the `Imports` of alloy).
+
+*Decided 2026-12-07.*
 
 ---
 
@@ -385,8 +397,8 @@ See also the core vocabulary.
 
 **(E) Boolean arguments**
 
-Boolean arguments follow established R conventions (paired, ordered, verbose, 
-exact, ...). 
+Boolean arguments follow established R conventions (paired, ordered, exact,
+...). `verbose` is reserved for progress messages (§10.5).
 Prefixes such as is*, has*, show* are permitted but not required.
 
 
@@ -440,9 +452,14 @@ returnList   = TRUE
 asMatrix     = TRUE
 ```
 
+`output` also selects the **amount** of output, with a fixed vocabulary:
+`"default"`, `"reduced"`, `"extended"`. See §10.
+
 Boolean `return*`, `keep*`, or `drop*` arguments remain appropriate
 when they control independent optional output components rather than
-exclusive output modes.
+exclusive output modes. They add or keep an accessory (names, the call,
+attributes); they do not ask for more results. `returnSE = TRUE` is an
+amount and therefore `output = "extended"`.
 
 Examples:
 
@@ -459,7 +476,8 @@ Conceptual distinction:
 | Type | Purpose | Example |
 |---|---|---|
 | `output` | select one output representation | `output = "index"` |
-| `return*` | optionally add information | `returnNames = TRUE` |
+| `output` | select the amount of output (§10) | `output = "extended"` |
+| `return*` | optionally add an accessory | `returnNames = TRUE` |
 | `keep*` / `drop*` | modify retained structure | `dropNA = TRUE` |
 
 **Exception — `log`:** The `log` argument on density functions
@@ -1494,6 +1512,9 @@ follow the general rule.
 - No hardcoded default strings in the body
 - No duplicate source of truth
 
+Exception: an argument whose default is inherited, from an option or from
+the object being printed, has the default `NULL` (§10.3).
+
 ## 5.2 Method Resolver
 
 DescToolsX uses `.resolveMethod()` instead of `match.arg()` where extended resolution is needed, such as alias mapping, multiple selections, or hidden options.
@@ -2343,18 +2364,28 @@ ignores `par()`.
 
 ## 9.7 Dispatching `plot.Desc.*` Methods
 
-`plot.Desc.*` S3 methods (one per `Desc` subclass) live in `pharos`,
-not in `DescToolsX` where the `Desc` classes themselves are constructed.
-The original reason was technical — the framework helpers of 9.2 were
-internal to `pharos` and unusable from outside. They are exported as of
-2026-08 (see `?graphics-framework`), so the constraint is gone and the
-placement is now a deliberate choice: `pharos` owns the graphics layer,
-and a plot method belongs to the layer that draws it rather than to the
-one that computes the object. See 3.1.1.1 for the resulting export
-requirements — this is the most common case where the
-`@rawNamespace export()` pattern is needed.
+A `plot.Desc.*` method lives in `DescToolsX`, in the file of its class,
+next to `desc.*` and `print.Desc.*`. It is a thin method: it picks the data
+from the object and hands over to a plot function of `pharos`.
 
-The same reasoning places the model diagnostics of `alloy` in `alloy`:
+```r
+plot.Desc.ts <- function(x, ...)
+  pharos::plotTimeSeries(x$x, ...)
+```
+
+Two methods live in `pharos`: `plot.Desc.qn` and `plot.Desc.table`. They are
+not thin. They draw several panel types themselves, partly with base
+graphics, and belong to the layer that draws. See 3.1.1.1 for the export
+this requires (`@rawNamespace export()`).
+
+A new method goes to `DescToolsX` unless it has to draw itself. If it does,
+the better answer is usually a plot function in `pharos` that the method
+can call.
+
+*Revised 2026-12-07. The earlier version placed all `plot.Desc.*` methods in
+`pharos`; only these two ever were.*
+
+For the same reason the model diagnostics of `alloy` live in `alloy`:
 they need a fitted model far more specifically than they need a canvas.
 A plot function outside `pharos` uses the exported helpers and is bound
 by 9.1-9.5 exactly as an internal one is.
@@ -2364,10 +2395,96 @@ by 9.1-9.5 exactly as an internal one is.
 
 ---
 
-# 10. Verbose Concept
+# 10. Amount of Output
 
+A function that can return or print more or less of the same result takes
+`output`. The argument replaces `verbose = 1/2/3`, `details = TRUE`,
+`test = TRUE`, `anova = TRUE`, `returnSE = TRUE` and the like: one concept,
+one name (§3.3 D).
 
-> [TODO: Insert verbose concept]
+## 10.1 Vocabulary
+
+| Value | Meaning |
+|---|---|
+| `"default"` | the usual result |
+| `"reduced"` | less than usual |
+| `"extended"` | more than usual |
+
+- These three words are the only ones for an amount. No `"full"`, `"short"`,
+  `"restricted"`, `"detailed"`, no numbers.
+- `"default"` comes first, so that `match.arg()` picks it.
+- A function offers only the levels it has, usually
+  `output = c("default", "extended")`. A level that would change nothing is
+  not listed (the reasoning of §4.1 for single-option `method`).
+- A level contains everything the one below it contains.
+
+**Amount or form?** Where the values differ in *kind*, they are named by
+what they return (§3.3 G): `"value"` / `"index"`, `"list"` / `"matrix"`,
+and `"estimate"` / `"test"` for an estimator that can return an `htest`
+instead (`hoeffdingD`, `kendallW`). One `output` argument never mixes
+amounts and forms.
+
+## 10.2 Estimators and other functions returning a value
+
+`output` determines **what is returned**. It is an enum formal matched at
+the top (§3.5) and stands in the data handling block, last before `...`
+(§4.1).
+
+```r
+cronbachAlpha(x, conf.level = NA, sides = c("two.sided", "left", "right"),
+              na.rm = FALSE, output = c("default", "extended"))
+```
+
+Where `"extended"` returns a list, the estimate is the element `est`, not
+the name of the measure (`krippAlpha`, `percAgreement`).
+
+## 10.3 Objects with a print method
+
+`output` determines **what is printed**, never what is computed. The object
+is the same at every level, so the level can be chosen when printing:
+
+```r
+d <- desc(driver ~ area, Pizza)
+print(d, output = "extended")
+```
+
+The constructor and the print method both take `output`, and the print
+method's value wins:
+
+```text
+print(x, output = )  >  value given to the constructor  >  option  >  "default"
+```
+
+- The print method has `output = NULL`: the full vector as a default would
+  hide the value stored in the object.
+- The constructor stores the level in the object (`x$meta$output` for
+  `Desc`, `x$output` for `TMod`).
+- A constructor that reads an option has `output = NULL` as well. For
+  `desc()` this is `DescToolsX.output`, set with
+  `setDescToolsXOption(output = )` and resolved by `.resolveOutput()`.
+  Others have the enum.
+- A print method without a constructor argument has the enum
+  (`print.HosmerLemeshowTest`).
+- Containers (`print.Desc`, `print.Desc.list`) and wrappers (`toWrd.TMod`)
+  pass `output` on.
+
+## 10.4 `desc()` methods
+
+Every `desc.*` method accepts `output`, also where it has a single level
+so far (numeric, factor, logical, ts, numeric by group). Otherwise
+`desc(data, output = "extended")` would fail on the first such column.
+This is the one exception to "only the levels it has" (§10.1).
+
+`plot.Desc.*` methods do not take `output`; they select with `which`.
+
+## 10.5 `verbose`
+
+`verbose` is a Boolean for progress messages of a long-running computation,
+issued with `message()`. It never changes the result or what is printed.
+Where the log of a computation is of interest, it is part of the result
+(`findCor(output = "report")`).
+
+*Status: adopted 2026-12-07.*
 
 ---
 
@@ -2888,10 +3005,12 @@ This is the documentation counterpart of §3.6. Unlike "how well known is the fu
 |---|---|---|
 | the documenting package itself | `[fun()]` | `[strX()]`, `[resolveFormula()]` |
 | a default-attached package (`base`, `stats`, `utils`, `graphics`, `grDevices`, `methods`, `datasets`) | `[fun()]` | `[mean()]`, `[str()]`, `[head()]` |
-| any other declared dependency — suite siblings included, and base-distributed non-attached packages (§3.6a) | `[pkg::fun()]` | `[bedrock::Pizza]`, `[lumen::corCI()]`, `[MASS::ginv()]`, `[tools::Rd_db()]` |
+| any other declared dependency — suite siblings included (in DescToolsX, too, see below), and base-distributed non-attached packages (§3.6a) | `[pkg::fun()]` | `[bedrock::Pizza]`, `[lumen::corCI()]`, `[MASS::ginv()]`, `[tools::Rd_db()]` |
 | a package that is not declared at all | no link, plain code text | `\code{evd::rgev()}` — see §12.5 |
 
-Since `Depends` is reserved for the R version (§2.4), no suite package is ever attached by loading another one: cross-package references inside the suite are **always** qualified.
+**Suite siblings.** Links to another suite package are **always** qualified, in every package. For most packages this follows from the criterion, since loading one suite package does not attach another. DescToolsX attaches bedrock, pharos and lumen (§2.4), so there it is an exception to the criterion: `R CMD check` wants a package anchor on links that leave the package.
+
+What the criterion does decide in DescToolsX is the code in `@examples` and vignettes: functions and datasets of the three packages are called unqualified there (`desc(Pizza$price)`). In every other package they are qualified.
 
 ```r
 # correct
@@ -2902,7 +3021,8 @@ Since `Depends` is reserved for the R version (§2.4), no suite package is ever 
 # rendered literally into the help text and buys no resolvability
 #' @param ... additional arguments passed to [utils::str()].
 
-# incorrect — bedrock is an Imports, not attached; the reader cannot type this
+# incorrect outside bedrock and DescToolsX — bedrock is not attached;
+# the reader cannot type this
 #' @examples
 #' head(Pizza)
 ```
@@ -3500,6 +3620,7 @@ them have arguments of exactly these names (`lm(model = )`,
 | Upper CI | `uci` |
 | Confidence interval (htest) | `conf.int` |
 | Output representation (argument) | `output` |
+| Amount of output (argument) | `output`: `"default"`, `"reduced"`, `"extended"` (§10) |
 
 ## 13.13 Forbidden Names
 
@@ -3515,4 +3636,5 @@ color, cols                  -> col
 obs, resp                    -> ref
 num*     as a count prefix   -> n*
 pValue, testStatistic        -> p.value, statistic
+verbose, details             -> output (amount of output, §10)
 ```

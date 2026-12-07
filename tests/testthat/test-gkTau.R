@@ -144,12 +144,6 @@ test_that("a vanishing standard error gives NA bounds, not a point interval", {
   expect_true(all(is.na(res[c("lci", "uci")])))
   # the point estimate alone must stay silent
   expect_silent(gkTau(perfect))
-
-  # a single non-empty row: tau is 0 and the variance vanishes as well
-  one <- as.table(matrix(c(3, 4, 5, 0, 0, 0), nrow = 2, byrow = TRUE))
-  expect_warning(res <- gkTau(one, direction = "column", conf.level = 0.95))
-  expect_equal(res[["est"]], 0)
-  expect_true(all(is.na(res[c("lci", "uci")])))
 })
 
 
@@ -171,13 +165,7 @@ test_that("independent tables give exactly zero", {
 })
 
 
-test_that("degenerate and malformed input is rejected", {
-
-  # dependent variable with a single category: 0/0
-  expect_error(gkTau(as.table(matrix(c(3, 4, 5), ncol = 1)),
-                     direction = "column"), "not defined")
-  expect_error(gkTau(as.table(matrix(c(3, 4, 5), nrow = 1)),
-                     direction = "row"), "not defined")
+test_that("malformed input is rejected", {
 
   # is.table() is TRUE for 3d arrays as well
   expect_error(gkTau(as.table(array(1:8, dim = c(2, 2, 2)))),

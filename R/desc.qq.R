@@ -11,9 +11,9 @@
 #' are categorical.
 #'
 #' @param x a categorical variable for `.descQQ()`, or an object of class
-#'   `"Desc.qq"` for the print and plot methods
-#' @param y a categorical variable
-#' @param digits currently unused
+#'   `"Desc.qq"` for the print and plot methods.
+#' @param y a categorical variable.
+#' @param digits currently unused.
 #' @param output character string controlling the amount of printed output,
 #'   one of `"default"`, `"reduced"` or `"extended"`, see [desc.table()].
 #'   `NULL` (default) uses the level given to [desc()].
@@ -119,7 +119,7 @@ print.Desc.qq <- function(x, digits = NULL, output = NULL, ...) {
 
 
 #' @param main main title for the plot; defaults to the title stored in
-#' `x$meta$main`
+#' `x$meta$main`.
 #' @exportS3Method
 #' @rdname desc.qq
 plot.Desc.qq <- function(x, main = x$meta$main, which = 1, ...) {

@@ -8,7 +8,7 @@ rosenbluth(x, weights = NULL, na.rm = FALSE)
 }
 \arguments{
 \item{x}{numeric vector of non-negative values, such as market shares or
-frequencies}
+frequencies.}
 
 \item{weights}{optional frequency weights. Each element of \code{x}
 is replicated \code{weights} times.}

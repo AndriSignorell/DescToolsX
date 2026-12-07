@@ -7,18 +7,18 @@
 #' finite, and (optionally) with matching row/column names.
 #'
 #' @param x object to check, typically a `table`, `matrix`, or
-#' numeric `data.frame`
+#' numeric `data.frame`.
 #' @param requireDimnames logical; if `TRUE`, both row and column names
 #'   must be present. Defaults to `TRUE`.
 #' @param requireSameLevels logical; if `TRUE` and dimnames are present,
 #'   row and column names must be the same set (order ignored). Defaults to `TRUE`.
 #' @param integerTol numeric tolerance for integer-like counts; defaults to
-#'   `sqrt(.Machine$double.eps)`
+#'   `sqrt(.Machine$double.eps)`.
 #' @param acceptProportions logical; if `TRUE`, proportion tables are
 #' accepted when all entries are in \eqn{[0, 1]} and their sum is approximately
 #' 1. Defaults to `TRUE`.
 #' @param requireSquare logical; whether to require a square table; defaults to
-#' `TRUE`
+#' `TRUE`.
 #'
 #' @return `TRUE` if `x` looks like a confusion or coincidence
 #' matrix, otherwise `FALSE`

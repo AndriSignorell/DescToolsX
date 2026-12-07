@@ -35,7 +35,7 @@
 #'   points(peak$maximum, peak$objective) 
 #' }
 #' 
-#' @param x a non-empty numeric vector of data values
+#' @param x a non-empty numeric vector of data values.
 #' @param na.rm logical. Should missing values be removed? Defaults to
 #' `FALSE`.
 #' @return the most frequent value as a number or character, depending on

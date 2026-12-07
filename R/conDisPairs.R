@@ -151,7 +151,7 @@
 #' approximation, no sampling.
 #' }
 #'
-#' @param x a numeric vector, an ordered factor, or a contingency table
+#' @param x a numeric vector, an ordered factor, or a contingency table.
 #' @param y optional second numeric vector or ordered factor. If provided,
 #'   vector mode is used.
 #'
@@ -163,11 +163,11 @@
 #'
 #' @return a named numeric vector with elements:
 #' \describe{
-#'   \item{`C`}{number of concordant pairs}
-#'   \item{`D`}{number of discordant pairs}
-#'   \item{`Ties_X`}{pairs tied in `x` only}
-#'   \item{`Ties_Y`}{pairs tied in `y` only}
-#'   \item{`Ties_XY`}{pairs tied in both}
+#'   \item{`C`}{number of concordant pairs.}
+#'   \item{`D`}{number of discordant pairs.}
+#'   \item{`Ties_X`}{pairs tied in `x` only.}
+#'   \item{`Ties_Y`}{pairs tied in `y` only.}
+#'   \item{`Ties_XY`}{pairs tied in both.}
 #' }
 #' If fewer than two observations remain, all five elements are `NA`.
 #'

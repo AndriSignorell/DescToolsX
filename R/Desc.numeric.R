@@ -10,9 +10,9 @@
 #' @inheritParams desc 
 #' 
 #' @param x numeric vector to describe, or an object of class
-#' `"Desc.numeric"` for the print and plot methods
+#' `"Desc.numeric"` for the print and plot methods.
 #' 
-#' @param ... further arguments passed to methods
+#' @param ... further arguments passed to methods.
 #'   
 #' @param maxrows numeric; defines the maximum number of rows in a frequency
 #' table to be reported. For factors with many levels it is often not
@@ -20,11 +20,11 @@
 #' (resp. the first ones if `order` is set to `"levels"` or
 #' `"names"`).
 #' 
-#' @param digits number of digits used to format numeric values
+#' @param digits number of digits used to format numeric values.
 #' 
 #' @param includeX logical; if `TRUE`, the original vector is retained
-#' in the result
-#' @param conf.level confidence level for interval estimates (default 0.95)
+#' in the result.
+#' @param conf.level confidence level for interval estimates (default 0.95).
 #' 
 #' @details
 #' This function is an S3 method for [graphics::plot()].

@@ -17,9 +17,9 @@
 #'
 #' @name abstract
 #'
-#' @param x a `data.frame` to be described
-#' @param sep the separator for concatenating the levels of a factor
-#' @param zeroForm a symbol to be used when a variable has zero NAs
+#' @param x a `data.frame` to be described.
+#' @param sep the separator for concatenating the levels of a factor.
+#' @param zeroForm a symbol to be used when a variable has zero NAs.
 #' @param maxLevels integer; maximum number of factor levels to display.
 #'        Default is 5. Set this to `Inf` if all levels are needed.
 #' @param maxVars integer; maximum number of variables (rows) to display.
@@ -30,12 +30,12 @@
 #' @return a data frame of class `Abstract` with columns:
 #'
 #' \describe{
-#'   \item{`Nr`}{column number}
-#'   \item{`Class`}{column class}
-#'   \item{`ColName`}{column name}
-#'   \item{`NAs`}{number of missing values}
-#'   \item{`Levels`}{factor levels, if applicable}
-#'   \item{`Label`}{descriptive column label}
+#'   \item{`Nr`}{column number.}
+#'   \item{`Class`}{column class.}
+#'   \item{`ColName`}{column name.}
+#'   \item{`NAs`}{number of missing values.}
+#'   \item{`Levels`}{factor levels, if applicable.}
+#'   \item{`Label`}{descriptive column label.}
 #' }
 #'
 #' When printing, the `Label` column is hidden if no labels are set.
@@ -181,8 +181,8 @@ abstract <- function(x, sep = ", ", zeroForm = ".", maxLevels = 5,
 
 #' @param width console width. If `NULL`, defaults to
 #'        [options("width")][base::options()].
-#' @param print.gap integer; number of spaces between columns
-#' @param ... further arguments passed to the `print` method
+#' @param print.gap integer; number of spaces between columns.
+#' @param ... further arguments passed to the `print` method.
 #' @rdname abstract
 #' @method print Abstract
 #' @export

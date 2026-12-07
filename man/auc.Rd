@@ -17,23 +17,23 @@ auc(
 )
 }
 \arguments{
-\item{x, y}{numeric vectors of equal length defining the curve coordinates}
+\item{x, y}{numeric vectors of equal length defining the curve coordinates.}
 
 \item{from, to}{single numeric values specifying the integration interval;
-by default, the range of \code{x}}
+by default, the range of \code{x}.}
 
 \item{method}{character string specifying the integration method:
-\code{"trapezoid"}, \code{"step"}, or \code{"spline"}}
+\code{"trapezoid"}, \code{"step"}, or \code{"spline"}.}
 
-\item{absoluteArea}{logical; whether areas below zero are counted as positive}
+\item{absoluteArea}{logical; whether areas below zero are counted as positive.}
 
 \item{subdivisions}{positive whole number specifying the maximum number of
-subdivisions used for spline integration}
+subdivisions used for spline integration.}
 
-\item{na.rm}{logical; whether incomplete \verb{(x, y)} pairs are removed}
+\item{na.rm}{logical; whether incomplete \verb{(x, y)} pairs are removed.}
 
 \item{...}{additional arguments passed to \code{\link[stats:approx]{stats::approx()}} for
-trapezoidal interpolation}
+trapezoidal interpolation.}
 }
 \value{
 a numeric value representing the computed area

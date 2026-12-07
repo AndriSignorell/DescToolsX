@@ -8,11 +8,11 @@ mutInf(x, y = NULL, base = 2, normalize = FALSE, ...)
 }
 \arguments{
 \item{x}{a contingency table, matrix, or vector that can be coerced into a
-contingency table}
+contingency table.}
 
 \item{y}{an optional second variable used together with
 \code{x} to create a contingency table via
-\code{table(x, y, ...)}}
+\code{table(x, y, ...)}.}
 
 \item{base}{logarithm base.
 Defaults to \code{2} (bits).}
@@ -21,7 +21,7 @@ Defaults to \code{2} (bits).}
 If \code{TRUE}, returns normalized mutual information
 (NMI).}
 
-\item{...}{additional arguments passed to \code{table()}}
+\item{...}{additional arguments passed to \code{table()}.}
 }
 \value{
 a numeric scalar containing the mutual information

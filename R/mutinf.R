@@ -18,16 +18,16 @@
 #' and \eqn{H(X,Y)} is the joint entropy.
 #'
 #' @param x a contingency table, matrix, or vector that can be coerced into a
-#'   contingency table
+#'   contingency table.
 #' @param y an optional second variable used together with
 #'   `x` to create a contingency table via
-#'   `table(x, y, ...)`
+#'   `table(x, y, ...)`.
 #' @param base logarithm base.
 #'   Defaults to `2` (bits).
 #' @param normalize logical.
 #'   If `TRUE`, returns normalized mutual information
 #'   (NMI).
-#' @param ... additional arguments passed to `table()`
+#' @param ... additional arguments passed to `table()`.
 #'
 #' @return a numeric scalar containing the mutual information
 #'

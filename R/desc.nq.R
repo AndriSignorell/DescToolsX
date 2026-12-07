@@ -11,13 +11,13 @@
 #' categorical.
 #'
 #' @param x a numeric variable for `.descNQ()`, or an object of class
-#'   `"Desc.nq"` for the print and plot methods
-#' @param g a categorical grouping variable (factor or coercible to factor)
+#'   `"Desc.nq"` for the print and plot methods.
+#' @param g a categorical grouping variable (factor or coercible to factor).
 #' @param which integer vector selecting the plots to draw, one plot per
 #'   element, see section **Plots**. Default `1`.
-#' @param digits currently unused
+#' @param digits currently unused.
 #' @param output accepted for consistency with the other descriptions, see
-#'   [desc()]; this one has a single level
+#'   [desc()]; this one has a single level.
 #' @param \dots further arguments. In `.descNQ()` unused, in `print()`
 #'   passed to [bedrock::printCharMatrix()]. In `plot()` they are passed on
 #'   to the plot function selected by `which` (see section **Plots**, where
@@ -60,10 +60,10 @@
 #' @return `.descNQ()` returns an object of class `c("Desc.nq", "Desc")`
 #' with components:
 #' \describe{
-#'   \item{`tab`}{group-wise summary table}
-#'   \item{`test`}{result of the Kruskal-Wallis test}
-#'   \item{`vtest`}{result of Levene's test}
-#'   \item{`eta`}{effect size}
+#'   \item{`tab`}{group-wise summary table.}
+#'   \item{`test`}{result of the Kruskal-Wallis test.}
+#'   \item{`vtest`}{result of Levene's test.}
+#'   \item{`eta`}{effect size.}
 #' }
 #' The plot method returns `x` invisibly.
 #'
@@ -155,7 +155,7 @@ print.Desc.nq <- function(x, digits = NULL, output = NULL, ...) {
 
 
 #' @param main main title for the plot; defaults to the title stored in
-#' `x$meta$main`
+#' `x$meta$main`.
 #' @rdname desc.nq
 #' @export
 plot.Desc.nq <- function(x, main = x$meta$main, which = 1, ...) {

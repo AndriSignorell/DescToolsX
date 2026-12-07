@@ -28,7 +28,7 @@ yuleY(
 \item{x}{a 2x2 contingency table (matrix or table). If \code{y} is supplied,
 \code{x} and \code{y} are cross-tabulated via \code{table()}.}
 
-\item{y}{optional second variable for cross-tabulation}
+\item{y}{optional second variable for cross-tabulation.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -38,17 +38,17 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 \code{"right"}). See details in \code{\link[=ConfidenceIntervals]{ConfidenceIntervals()}}.}
 
 \item{correct}{logical; if \code{TRUE}, applies the Haldane--Anscombe
-correction by adding 0.5 to all cells}
+correction by adding 0.5 to all cells.}
 
-\item{...}{further arguments passed to \code{table()}}
+\item{...}{further arguments passed to \code{table()}.}
 }
 \value{
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of Yule's Q or Y}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of Yule's Q or Y.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

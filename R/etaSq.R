@@ -28,7 +28,7 @@
 #' @param type type of sums of squares to calculate.
 #' `etaSq.aovlist()` requires `type = 1`, which is its default.
 #' @param output character string, either `"default"` for the effect sizes
-#' only, or `"extended"` to include the full ANOVA table
+#' only, or `"extended"` to include the full ANOVA table.
 #' 
 #' @return for `etaSq.lm()`, a numeric matrix with one row per model term
 #' and columns `eta.sq` and `eta.sq.part`; for
@@ -38,9 +38,9 @@
 #' terms and their ANOVA statistics, while `aovlErrorTerms()` returns a
 #' list with components:
 #' \describe{
-#'   \item{`SS`}{error sums of squares}
-#'   \item{`MS`}{error mean squares}
-#'   \item{`DF`}{error degrees of freedom}
+#'   \item{`SS`}{error sums of squares.}
+#'   \item{`MS`}{error mean squares.}
+#'   \item{`DF`}{error degrees of freedom.}
 #' }
 #' 
 #' @note

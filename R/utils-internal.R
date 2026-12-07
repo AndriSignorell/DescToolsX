@@ -84,6 +84,44 @@
 
 
 
+# The table without the rows, columns, ... that contain no observations, and
+# their number per dimension. One-dimensional tables are tested against the
+# uniform distribution, where an empty category is an observation like any
+# other, so they are left alone.
+.dropEmpty <- function(x) {
+  
+  d <- dim(x)
+  
+  if (length(d) < 2L || any(d == 0L))
+    return(list(tab = x, nEmpty = rep(0L, length(d))))
+  
+  # all zero, not a sum of 0: invalid entries (NA, negative counts) must
+  # survive for the caller's checks
+  keep   <- lapply(seq_along(d), function(j)
+    unname(apply(x, j, function(z) !all(z %in% 0))))
+  nEmpty <- vapply(keep, function(k) sum(!k), 1L)
+  
+  # an all-zero table would lose every cell
+  if (any(nEmpty > 0L) && any(x != 0))
+    x <- do.call(`[`, c(list(x), keep, list(drop = FALSE)))
+  
+  list(tab = x, nEmpty = nEmpty)
+}
+
+
+
+# No association is defined for a contingency table without observations or
+# with a single row or column. All association measures return NA then.
+# To be called with the result of .dropEmpty().
+.noAssoc <- function(tab)
+  any(dim(tab) < 2L) || all(tab %in% 0)
+
+.naEstimate <- function(conf.level)
+  if (is.na(conf.level)) NA_real_ else
+    c(est = NA_real_, lci = NA_real_, uci = NA_real_)
+
+
+
 # Confidence interval for the noncentrality parameter (lambda)
 # of a chi-square statistic
 # Author: cleaned-up version of Smithson (2001)

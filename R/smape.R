@@ -6,7 +6,7 @@
 #'
 #' @param x a numeric vector of predicted values.
 #'   Methods for fitted models are provided by the package \pkg{alloy}.
-#' @param ... additional arguments passed to methods
+#' @param ... additional arguments passed to methods.
 #'
 #' @return a numeric scalar containing the SMAPE
 #'
@@ -44,8 +44,8 @@ smape <- function(x, ...) {
 
 
 #' @rdname smape
-#' @param ref numeric vector of reference (true) values
-#' @param na.rm logical; whether to remove missing and undefined terms
+#' @param ref numeric vector of reference (true) values.
+#' @param na.rm logical; whether to remove missing and undefined terms.
 #' @export
 smape.default <- function(x, ref, na.rm = FALSE, ...) {
   

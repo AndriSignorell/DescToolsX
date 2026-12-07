@@ -14,7 +14,7 @@
 #' `sdX(x, trim = trim)` and \eqn{\gamma} = `trim`. This is the standard
 #' error used by [lumen::meanCI()] with `trim` and by Wilcox (2022).
 #' 
-#' @param x a non-empty numeric vector of data values
+#' @param x a non-empty numeric vector of data values.
 #' @param sd the standard deviation of `x`. If supplied, it is interpreted
 #' as the population standard deviation. If `NULL` (default), the sample
 #' standard deviation `sd(x)` is used. Cannot be combined with `trim`.

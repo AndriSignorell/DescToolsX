@@ -8,24 +8,24 @@ kendallW(x, correct = FALSE, output = c("estimate", "test"))
 }
 \arguments{
 \item{x}{\eqn{n \times m}{k x m} matrix or dataframe, k subjects (in rows) m
-raters (in columns)}
+raters (in columns).}
 
 \item{correct}{a logical indicating whether the coefficient should be
-corrected for ties within raters (default \code{FALSE})}
+corrected for ties within raters (default \code{FALSE}).}
 
 \item{output}{character string, either \code{"estimate"} (default) for the
-coefficient only, or \code{"test"} for the test statistic and p-value}
+coefficient only, or \code{"test"} for the test statistic and p-value.}
 }
 \value{
 if \code{output = "estimate"}, a numeric scalar containing Kendall's W.
 Otherwise an object of class \code{"htest"} with components:
 \describe{
-\item{\code{statistic}}{chi-squared test statistic}
-\item{\code{p.value}}{p-value for the test}
-\item{\code{method}}{description of the test and coefficient variant}
-\item{\code{data.name}}{name of the data}
-\item{\code{estimate}}{coefficient of concordance W}
-\item{\code{parameter}}{degrees of freedom and numbers of subjects and raters}
+\item{\code{statistic}}{chi-squared test statistic.}
+\item{\code{p.value}}{p-value for the test.}
+\item{\code{method}}{description of the test and coefficient variant.}
+\item{\code{data.name}}{name of the data.}
+\item{\code{estimate}}{coefficient of concordance W.}
+\item{\code{parameter}}{degrees of freedom and numbers of subjects and raters.}
 }
 }
 \description{

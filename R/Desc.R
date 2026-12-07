@@ -16,7 +16,7 @@
 #' @name desc
 #' @aliases desc desc.data.frame desc.list
 #' 
-#' @param x object to be described
+#' @param x object to be described.
 #' 
 #' @param main character string, `NULL`, or `NA`, defining the main
 #' title. By default (`main = NULL`) the title will

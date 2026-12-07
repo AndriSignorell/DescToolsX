@@ -19,7 +19,7 @@
 #' 
 #' @inheritParams desc 
 #' 
-#' @param x factor, ordered factor, or character vector to describe
+#' @param x factor, ordered factor, or character vector to describe.
 #' 
 #' @param maxrows numeric; defines the maximum number of rows in a frequency
 #' table to be reported. For factors with many levels it is often not
@@ -43,7 +43,7 @@
 #' and also produce a plot with type "h" instead of a histogram.
 #' 
 #' @param digits number of digits used to format relative frequencies; the
-#' default can be set with `setDescToolsXOption(digits = x)`
+#' default can be set with `setDescToolsXOption(digits = x)`.
 #' 
 #' @param order character out of `"name"` (alphabetical order),
 #' `"level"`, `"asc"` (by frequencies ascending), `"desc"` (by

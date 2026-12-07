@@ -22,17 +22,17 @@
 #' 
 #' Confidence intervals are provided by [lumen::madCI()].
 #' 
-#' @param x a numeric vector
+#' @param x a numeric vector.
 #' @param weights a numerical vector of weights the same length as `x`
-#' giving the weights to use for elements of `x`
+#' giving the weights to use for elements of `x`.
 #' @param center a numeric center or a function applied to `x`. When
 #' weights are supplied, the function must support a `weights` argument.
 #' Defaults to `medianX`.
-#' @param constant scale factor (default is `1.4826`)
+#' @param constant scale factor (default is `1.4826`).
 #' @param medianType character string selecting the `"standard"`,
-#' `"low"`, or `"high"` median for even sample sizes
+#' `"low"`, or `"high"` median for even sample sizes.
 #' @param na.rm if `TRUE` then `NA` values are stripped from `x`
-#' before computation takes place
+#' before computation takes place.
 #' @return a numeric scalar containing the scaled median absolute deviation
 #' @seealso [IQR()] which is simpler but less robust,
 #' [iqrX()] for the same using weights,\cr [mad()],

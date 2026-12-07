@@ -33,9 +33,9 @@ period. Must be non-negative, and strictly positive for estimators built
 on price relatives.}
 
 \item{q0, q1}{numeric vectors of non-negative quantities in the base and in
-the comparison period, or \code{NULL} where the estimator does not need them}
+the comparison period, or \code{NULL} where the estimator does not need them.}
 
-\item{estimator}{the index formula, see Details}
+\item{estimator}{the index formula, see Details.}
 
 \item{na.rm}{logical, should items with a missing price or quantity be
 removed? Defaults to \code{FALSE}, in which case the result is \code{NA} as soon as

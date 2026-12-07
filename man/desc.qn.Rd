@@ -11,45 +11,45 @@
 \method{print}{Desc.qn}(x, output = NULL, ...)
 }
 \arguments{
-\item{x}{a numeric variable}
+\item{x}{a numeric variable.}
 
 \item{output}{character string controlling the amount of printed output,
 one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default)
 uses the level given to \code{\link[=desc]{desc()}}.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 
-\item{y}{a categorical variable (factor or coercible to factor)}
+\item{y}{a categorical variable (factor or coercible to factor).}
 
-\item{conf.level}{confidence level for interval estimates (default 0.95)}
+\item{conf.level}{confidence level for interval estimates (default 0.95).}
 
 \item{breaks}{numeric vector defining cut points for \code{x}.
 If not supplied, quartiles of \code{x} are used.}
 
-\item{right}{logical; passed to \code{cut()}, defining interval closure}
+\item{right}{logical; passed to \code{cut()}, defining interval closure.}
 }
 \value{
 an object of class \code{c("Desc.qn", "Desc")} with components:
 \describe{
-\item{\code{grpTable}}{group-wise summary table}
-\item{\code{kw}}{result of the Kruskal-Wallis test}
-\item{\code{eta2}}{effect size}
-\item{\code{levene}}{result of Levene's test}
+\item{\code{grpTable}}{group-wise summary table.}
+\item{\code{kw}}{result of the Kruskal-Wallis test.}
+\item{\code{eta2}}{effect size.}
+\item{\code{levene}}{result of Levene's test.}
 \item{\code{tauB}}{estimate, confidence interval, and p-value for
-Kendall's tau-b}
+Kendall's tau-b.}
 \item{\code{spearman}}{estimate, confidence interval, and p-value for
-Spearman's correlation}
-\item{\code{auc}}{area under the curve for a binary outcome}
+Spearman's correlation.}
+\item{\code{auc}}{area under the curve for a binary outcome.}
 \item{\code{prevTable}}{prevalence table for a binary outcome with columns:
 \describe{
-\item{\code{quantile}}{quantile group}
-\item{\code{n}}{number of complete cases in the group}
-\item{\code{est}}{point estimate of the prevalence}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{quantile}}{quantile group.}
+\item{\code{n}}{number of complete cases in the group.}
+\item{\code{est}}{point estimate of the prevalence.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }}
 \item{\code{caTest}}{result of the Cochran-Armitage test for a binary
-outcome}
+outcome.}
 }
 }
 \description{

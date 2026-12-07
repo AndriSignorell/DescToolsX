@@ -40,3 +40,20 @@ test_that("phiCoef() validates its input", {
   expect_error(phiCoef(matrix(c(1, NA, 2, 3), nrow = 2)), "non-negative")
   expect_error(phiCoef(matrix(0, nrow = 2, ncol = 2)), "at least one observation")
 })
+
+
+test_that("phiCoef ignores empty rows and columns", {
+  m  <- rbind(c(3, 4, 5), c(2, 2, 1))
+  m0 <- as.table(cbind(rbind(m, 0), 0))
+  expect_equal(phiCoef(m0), phiCoef(as.table(m)))
+  # unused levels of two factors
+  a <- factor(c("x", "y", "x", "y", "x"), levels = c("x", "y", "z"))
+  b <- factor(c("u", "v", "v", "u", "u"))
+  expect_equal(phiCoef(a, b), phiCoef(droplevels(a), b))
+})
+
+test_that("phiCoef is NA when fewer than two rows or columns are left", {
+  for (z in list(rbind(c(3, 4, 5)), cbind(c(3, 4)),
+                 rbind(c(0, 0), c(3, 4)), cbind(c(3, 4), c(0, 0))))
+    expect_identical(phiCoef(as.table(z)), NA_real_)
+})

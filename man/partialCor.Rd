@@ -17,10 +17,10 @@ matrix with as many rows as columns would otherwise be mistaken for
 a correlation matrix.}
 
 \item{x}{column indices (whole numbers, no duplicates) of the variables
-of interest for which partial correlations are computed}
+of interest for which partial correlations are computed.}
 
 \item{y}{column indices (whole numbers, no duplicates) of the control
-variables (conditioning set); must not overlap with \code{x}}
+variables (conditioning set); must not overlap with \code{x}.}
 }
 \value{
 a symmetric numeric matrix containing the partial correlations

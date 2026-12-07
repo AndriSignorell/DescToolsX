@@ -73,7 +73,7 @@
 #'
 #' @param x a 2x2 contingency table of finite, non-negative integer counts
 #'   with positive row and column totals, an exposure vector to be
-#'   cross-tabulated with `y`, or a binomial [stats::glm()] object
+#'   cross-tabulated with `y`, or a binomial [stats::glm()] object.
 #' @param ... further arguments passed to methods. For the default method
 #'   with two vectors, these reach [table()], so `useNA` can
 #'   be set here.
@@ -88,13 +88,13 @@
 #'   \item{`coefficients`}{a data frame with one row per coefficient and
 #'     the columns `term`, `est` (the exponentiated coefficient),
 #'     `logEst` (the coefficient itself), `stdError` (on the log
-#'     scale), `pValue`, `lci` and `uci`}
-#'   \item{`source`}{`"glm"`}
+#'     scale), `pValue`, `lci` and `uci`.}
+#'   \item{`source`}{`"glm"`.}
 #'   \item{`method`, `conf.level`, `sides`}{as supplied - with
 #'     `sides` recording what was computed, which for
-#'     `method = "profile"` is always `"two.sided"`}
-#'   \item{`nObs`}{number of observations used in the fit}
-#'   \item{`call`}{the model call}
+#'     `method = "profile"` is always `"two.sided"`.}
+#'   \item{`nObs`}{number of observations used in the fit.}
+#'   \item{`call`}{the model call.}
 #' }
 #' There is a `print` method; the interval bounds are on the odds scale,
 #' the standard error on the log scale.
@@ -365,7 +365,7 @@ oddsRatio.glm <- function(
 
 
 #' @rdname oddsRatio
-#' @param digits number of digits used for printing
+#' @param digits number of digits used for printing.
 #' @export
 print.OddsRatio <- function(x, digits = 3, ...) {
 

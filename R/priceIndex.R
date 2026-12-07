@@ -57,8 +57,8 @@
 #'   period. Must be non-negative, and strictly positive for estimators built
 #'   on price relatives.
 #' @param q0,q1 numeric vectors of non-negative quantities in the base and in
-#'   the comparison period, or `NULL` where the estimator does not need them
-#' @param estimator the index formula, see Details
+#'   the comparison period, or `NULL` where the estimator does not need them.
+#' @param estimator the index formula, see Details.
 #' @param na.rm logical, should items with a missing price or quantity be
 #'   removed? Defaults to `FALSE`, in which case the result is `NA` as soon as
 #'   one value used by the estimator is missing.
@@ -159,13 +159,13 @@ quantityIndex <- function(q0, q1, p0 = NULL, p1 = NULL,
 #' basket, at the level of the substance (with unit values as prices) it is a
 #' price decrease.
 #'
-#' @param p numeric vector of prices, one value per item and period
-#' @param id vector identifying the item of each price
+#' @param p numeric vector of prices, one value per item and period.
+#' @param id vector identifying the item of each price.
 #' @param period vector identifying the period of each price, of any sortable
 #'   type (numeric, Date, factor, ...)
 #' @param q numeric vector of quantities belonging to `p`, or `NULL` for the
-#'   unweighted estimators
-#' @param estimator the index formula used for the links, see [priceIndex()]
+#'   unweighted estimators.
+#' @param estimator the index formula used for the links, see [priceIndex()].
 #' @param base the period in which the index is set to 1. Defaults to the
 #'   first period.
 #' @param na.rm logical, should records with a missing price or quantity be
@@ -174,11 +174,11 @@ quantityIndex <- function(q0, q1, p0 = NULL, p1 = NULL,
 #'
 #' @return A data frame with one row per period and the columns
 #'   \describe{
-#'     \item{`period`}{the period}
-#'     \item{`index`}{the chained index, 1 in the base period}
+#'     \item{`period`}{the period.}
+#'     \item{`index`}{the chained index, 1 in the base period.}
 #'     \item{`link`}{the bilateral index against the previous period, `NA` in
-#'       the first period}
-#'     \item{`n`}{the number of matched items the link is based on}
+#'       the first period.}
+#'     \item{`n`}{the number of matched items the link is based on.}
 #'   }
 #'
 #' @inherit priceIndex references

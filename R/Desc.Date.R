@@ -50,15 +50,15 @@
 #'
 #' @return an object of class `c("Desc.Date", "Desc")` with components:
 #' \describe{
-#'   \item{`core`}{time-axis statistics}
+#'   \item{`core`}{time-axis statistics.}
 #'   \item{`weekday`}{observed and expected weekday counts, standardized
-#'     residuals, and p-value}
+#'     residuals, and p-value.}
 #'   \item{`month`}{observed and expected month counts, standardized
-#'     residuals, and p-value}
+#'     residuals, and p-value.}
 #'   \item{`sentinel`}{heuristic data-quality diagnostics: `flag`,
 #'     `reason` (character vector of all triggered checks, empty if
-#'     none), `lowest`, `highest`}
-#'   \item{`meta`}{metadata}
+#'     none), `lowest`, `highest`.}
+#'   \item{`meta`}{metadata.}
 #' }
 #'
 #' @seealso [desc()], [print.Desc.Date()], [plot.Desc.Date()]
@@ -230,7 +230,7 @@ desc.Date <- function(x,
 #' the magnitude and direction of deviation from expectation but do not
 #' represent separate hypothesis tests.
 #'
-#' @param x an object of class `"Desc.Date"`
+#' @param x an object of class `"Desc.Date"`.
 #'
 #' @param output character string controlling the amount of printed
 #' output. If `NULL` (default), the level given to [desc()] is used.
@@ -244,7 +244,7 @@ desc.Date <- function(x,
 #'   \item{`"extended"`}{additionally prints month distribution}
 #' }
 #'
-#' @param ... further arguments passed to underlying print methods
+#' @param ... further arguments passed to underlying print methods.
 #'
 #' @return `x`, invisibly. Called for its side effect of printing the
 #'   summary to the console.
@@ -349,12 +349,12 @@ print.Desc.Date <- function(x, output = NULL, ...) {
 #'
 #' Bar plots of the weekday or month distribution of a date variable.
 #'
-#' @param x an object of class `"Desc.Date"`
+#' @param x an object of class `"Desc.Date"`.
 #' @param main main title for the plot; defaults to the title stored in
-#'   `x$meta$main`
+#'   `x$meta$main`.
 #' @param which integer vector selecting the plots to draw: `1` (default)
-#'   for the weekdays, `2` for the months
-#' @param ... further arguments passed to [pharos::plotBar()]
+#'   for the weekdays, `2` for the months.
+#' @param ... further arguments passed to [pharos::plotBar()].
 #'
 #' @return `x`, invisibly
 #'

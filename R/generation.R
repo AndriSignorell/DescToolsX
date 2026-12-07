@@ -18,7 +18,7 @@
 #' documented as `NA` and returned as `"Gen Alpha"`. Naming the
 #' successor generation is not settled enough to hard-code an upper bound.
 #' 
-#' @param x year of birth
+#' @param x year of birth.
 #' 
 #' @return ordered factor with levels 
 #' `c("Babyboomer", "Gen X",

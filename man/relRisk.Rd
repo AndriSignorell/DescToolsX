@@ -46,7 +46,7 @@ when only the point estimate is requested. For \code{method = "use-or"} it is
 passed to the Wald odds-ratio interval only; the estimate and \code{p2} stay
 uncorrected. \code{"score"} ignores \code{delta} after validating it.}
 
-\item{\dots}{further arguments passed to \code{\link[=table]{table()}} when \code{y} is supplied}
+\item{\dots}{further arguments passed to \code{\link[=table]{table()}} when \code{y} is supplied.}
 }
 \value{
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named numeric

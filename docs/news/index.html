@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,6 +48,37 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="desctoolsx-development-version">DescToolsX (development version)<a class="anchor" aria-label="anchor" href="#desctoolsx-development-version"></a></h2>
+<div class="section level3">
+<h3 id="amount-of-output-development-version">Amount of output<a class="anchor" aria-label="anchor" href="#amount-of-output-development-version"></a></h3>
+<ul><li>The amount of output is now requested with <code>output</code> throughout, replacing a mixture of arguments. The former ones are gone:
+<ul><li>
+<code><a href="../reference/desc.html">desc()</a></code> and its print methods: <code>verbose = 1/2/3</code> is now <code>output = "reduced"/"default"/"extended"</code>. The default can be set with <code>setDescToolsXOption(output = )</code>, the options <code>Desc.verbose</code>, <code>DescTools.verbose</code> and <code>DescToolsX.verbose</code> are no longer read.</li>
+<li>
+<code>etaSq(anova = TRUE)</code>, <code>cronbachAlpha(returnConditional = TRUE)</code> and <code>polychorCor(returnSE = TRUE)</code> are now <code>output = "extended"</code>.</li>
+<li>
+<code>kendallW(test = TRUE)</code> is now <code>output = "test"</code>, as in <code><a href="../reference/hoeffdingD.html">hoeffdingD()</a></code>.</li>
+<li>
+<code><a href="../reference/findCor.html">findCor()</a></code> loses <code>verbose</code>; <code>output = "report"</code> contains the log.</li>
+</ul></li>
+<li>
+<code>krippAlpha(output = "extended")</code> names the estimate <code>est</code> instead of <code>alpha</code>, as <code><a href="../reference/percAgreement.html">percAgreement()</a></code> does.</li>
+<li>
+<code><a href="../reference/desc.html">desc()</a></code> of a table computes everything regardless of <code>output</code>, so the level can be changed when printing.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/desc.html">desc()</a></code> of a 2 x 2 table printed the contingency coefficient in the row labelled Cramer’s V.</li>
+<li>The level of detail had no effect on categorical ~ categorical pairs, nor in <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> for data frames and lists.</li>
+<li>
+<code><a href="../reference/desc.html">desc()</a></code> of a table stopped when a row or column was empty, e.g. because of unused factor levels, and for tables with a single row or column. Empty rows and columns are now ignored in tests and measures.</li>
+<li>All association measures now treat empty rows and columns alike: they are ignored. <code><a href="../reference/cramerV.html">cramerV()</a></code>, <code><a href="../reference/tschuprowT.html">tschuprowT()</a></code> and <code><a href="../reference/phiCoef.html">phiCoef()</a></code> returned <code>NaN</code> or stopped; <code><a href="../reference/ordAssocs.html">stuartTauC()</a></code> and <code><a href="../reference/uncertCoef.html">uncertCoef()</a></code> were slightly off.</li>
+<li>With fewer than two rows or columns left, all of them return <code>NA</code> (mutual information 0), where they gave 0, <code>NaN</code>, <code>Inf</code> or an error before.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> of a <code><a href="../reference/percTable.html">percTable()</a></code> stopped for tables with an empty row or column.</li>
+<li>
+<code>plotit = TRUE</code> had no effect for dates; they get a <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> method.</li>
+</ul></div>
 <div class="section level3">
 <h3 id="robust-estimators-from-wilcoxs-wrs-functions-development-version">Robust estimators (from Wilcox’s WRS functions)<a class="anchor" aria-label="anchor" href="#robust-estimators-from-wilcoxs-wrs-functions-development-version"></a></h3>
 <ul><li>

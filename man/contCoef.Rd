@@ -16,7 +16,7 @@ contCoef(
 \arguments{
 \item{x}{either a contingency table, a two-column object
 (matrix, data.frame or list), or a vector of observations
-(together with \code{y})}
+(together with \code{y}).}
 
 \item{y}{optional second vector. If \code{x} is not a vector,
 \code{y} must be \code{NULL}.}
@@ -29,7 +29,7 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 \code{"right"}). See \code{\link[=ConfidenceIntervals]{ConfidenceIntervals()}}.}
 
 \item{correct}{logical; whether Sakoda's adjusted Pearson's C should be
-returned; defaults to \code{FALSE}}
+returned; defaults to \code{FALSE}.}
 
 \item{...}{further arguments. Named arguments known to
 \code{\link[=normalizeToConfusion]{normalizeToConfusion()}} or \code{\link[=table]{table()}} are used to
@@ -41,9 +41,9 @@ silent no-op.}
 if \code{conf.level = NA}, a numeric scalar containing Pearson's
 contingency coefficient; otherwise a named numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of the contingency coefficient}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of the contingency coefficient.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

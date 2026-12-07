@@ -7,7 +7,7 @@
 expFreq(x, scale = c("count", "proportion"))
 }
 \arguments{
-\item{x}{a table}
+\item{x}{a table.}
 
 \item{scale}{whether expected counts or expected proportions are computed. Must be
 \code{"count"} (default) or \code{"proportion"}; partial matching is supported.}

@@ -22,13 +22,13 @@
 #' attribute with the identifiers of the omitted subjects; it is absent if
 #' nothing was omitted.
 #'
-#' @param formula something like `rating ~ subjects | raters`
-#' @param data the data
-#' @param subset potential subset, evaluated in the long-format data
+#' @param formula something like `rating ~ subjects | raters`.
+#' @param data the data.
+#' @param subset potential subset, evaluated in the long-format data.
 #' @param na.action what should happen with missings, applied per subject
-#'   (i.e. to the rows of the wide result)
+#'   (i.e. to the rows of the wide result).
 #' @param dropSubj logical; whether to drop the subject column (default
-#'   `FALSE`)
+#'   `FALSE`).
 #' @return a `data.frame` of class `"raterFrame"` with subjects in rows and
 #'   raters in columns. The name of the subject column is kept in the
 #'   `"subject"` attribute (`NA` if it was dropped).

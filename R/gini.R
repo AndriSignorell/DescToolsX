@@ -16,7 +16,7 @@
 #' \pkg{boot} package. The default interval type is bias-corrected and
 #' accelerated ("bca").
 #'
-#' @param x numeric vector of non-negative values
+#' @param x numeric vector of non-negative values.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -29,8 +29,8 @@
 #' (the sum of the weights). For unweighted data this is the usual
 #' \eqn{1/(1 - \sum w_i^2)}.
 #' @param weights optional non-negative numeric vector with the same length as
-#' `x`
-#' @param na.rm logical; whether to remove missing values before computation
+#' `x`.
+#' @param na.rm logical; whether to remove missing values before computation.
 #' @param \dots additional arguments passed to the bootstrap procedure:
 #'   \describe{
 #'     \item{`type`}{confidence interval type (default `"bca"`)}
@@ -43,9 +43,9 @@
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of the Gini coefficient}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of the Gini coefficient.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @details

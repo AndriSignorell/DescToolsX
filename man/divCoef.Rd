@@ -15,14 +15,14 @@ Euclidean distance is used, in which case the coefficient reduces to the
 Gini-Simpson index \eqn{1 - \sum p_i^2}.}
 
 \item{normalize}{logical; if \code{TRUE}, the diversity is scaled by its
-maximum over all relative abundances (see Details)}
+maximum over all relative abundances (see Details).}
 
 \item{tol}{relative accuracy of the maximum used by
 \code{normalize = TRUE}: the iteration stops once the maximum is certified
-to within this fraction}
+to within this fraction.}
 
 \item{na.rm}{logical; if \code{TRUE}, columns containing missing values
-yield \code{NA} instead of aborting}
+yield \code{NA} instead of aborting.}
 }
 \value{
 a numeric vector of diversity coefficients, one per column

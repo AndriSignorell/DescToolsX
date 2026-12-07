@@ -14,18 +14,18 @@
 #' \eqn{b} is the logarithm base.
 #'
 #' @param x a table, matrix or array of counts, or a categorical vector
-#'   (factor, character or logical), which is tabulated first
+#'   (factor, character or logical), which is tabulated first.
 #' @param y an optional second variable used together with
 #'   `x` to create a contingency table via
-#'   `table(x, y, ...)`
-#' @param base logarithm base; defaults to `2` (bits)
+#'   `table(x, y, ...)`.
+#' @param base logarithm base; defaults to `2` (bits).
 #' @param normalize logical.
 #'   If `TRUE`, entropy is normalized to the interval
 #'   \eqn{[0,1]}.
 #' @param na.rm logical; if `TRUE`, missing counts are dropped. A
 #'   categorical `x` is tabulated with [table()], which
 #'   excludes `NA` by default in any case.
-#' @param ... additional arguments passed to `table()`
+#' @param ... additional arguments passed to `table()`.
 #'
 #' @return a numeric scalar containing the entropy
 #'

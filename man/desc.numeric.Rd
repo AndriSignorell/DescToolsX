@@ -18,7 +18,7 @@
 }
 \arguments{
 \item{x}{numeric vector to describe, or an object of class
-\code{"Desc.numeric"} for the print and plot methods}
+\code{"Desc.numeric"} for the print and plot methods.}
 
 \item{maxrows}{numeric; defines the maximum number of rows in a frequency
 table to be reported. For factors with many levels it is often not
@@ -26,10 +26,10 @@ interesting to see all of them. Default is set to 12 most frequent ones
 (resp. the first ones if \code{order} is set to \code{"levels"} or
 \code{"names"}).}
 
-\item{conf.level}{confidence level for interval estimates (default 0.95)}
+\item{conf.level}{confidence level for interval estimates (default 0.95).}
 
 \item{includeX}{logical; if \code{TRUE}, the original vector is retained
-in the result}
+in the result.}
 
 \item{main}{character string, \code{NULL}, or \code{NA}, defining the main
 title. By default (\code{main = NULL}) the title will
@@ -50,9 +50,9 @@ but have a single level.}
 on the classes of the variables. Default can be defined by
 the option \code{plotit}, if it does not exist then it's set to \code{FALSE}.}
 
-\item{digits}{number of digits used to format numeric values}
+\item{digits}{number of digits used to format numeric values.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 }
 \value{
 an object of class \code{c("Desc.numeric", "Desc")} containing

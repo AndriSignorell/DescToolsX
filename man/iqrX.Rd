@@ -7,10 +7,10 @@
 iqrX(x, weights = NULL, na.rm = FALSE, type = NULL)
 }
 \arguments{
-\item{x}{numeric vector}
+\item{x}{numeric vector.}
 
 \item{weights}{optional numeric vector of non-negative sample weights, of
-the same length as \code{x}}
+the same length as \code{x}.}
 
 \item{na.rm}{logical; whether to remove missing values. If \code{FALSE} and
 \code{x} contains missing values, the result is \code{NA}.}

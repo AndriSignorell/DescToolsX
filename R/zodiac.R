@@ -17,7 +17,7 @@
 #' entry into a sign shift by up to a day from year to year.
 #'
 #' @param x the date to transform, a `Date` or anything that
-#' `month()` and `day()` accept
+#' `month()` and `day()` accept.
 #' @param lang language of the zodiac names: `"en"` (English), `"de"`
 #' (German) or `"local"`, which gives the German names in a German locale
 #' and the English ones everywhere else. Falls back to the `"lang"` option

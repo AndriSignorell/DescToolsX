@@ -13,12 +13,12 @@ cStat(x, ...)
 \item{x}{a numeric vector of predicted values.
 Methods for fitted models are provided by the package \pkg{alloy}.}
 
-\item{...}{additional arguments passed to methods}
+\item{...}{additional arguments passed to methods.}
 
-\item{ref}{binary response vector (numeric, logical, or factor)}
+\item{ref}{binary response vector (numeric, logical, or factor).}
 
 \item{conf.level}{confidence level for the interval; \code{NA} (default)
-suppresses interval calculation}
+suppresses interval calculation.}
 
 \item{sides}{character string specifying the sidedness of the confidence
 interval (one of \code{"two.sided"} (default), \code{"left"} or

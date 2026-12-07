@@ -7,7 +7,7 @@
 generation(x)
 }
 \arguments{
-\item{x}{year of birth}
+\item{x}{year of birth.}
 }
 \value{
 ordered factor with levels

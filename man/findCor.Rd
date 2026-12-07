@@ -12,7 +12,7 @@ findCor(
 )
 }
 \arguments{
-\item{x}{a symmetric correlation matrix}
+\item{x}{a symmetric correlation matrix.}
 
 \item{cutoff}{numeric threshold in (0, 1). Pairs with absolute correlation
 above this value are considered too highly correlated.}
@@ -32,11 +32,11 @@ variables and the decision log
 \value{
 depending on \code{output}:
 \describe{
-\item{\code{"index"}}{integer vector of column indices to remove}
-\item{\code{"names"}}{character vector of column names}
-\item{\code{"logical"}}{logical vector with one element per column}
+\item{\code{"index"}}{integer vector of column indices to remove.}
+\item{\code{"names"}}{character vector of column names.}
+\item{\code{"logical"}}{logical vector with one element per column.}
 \item{\code{"report"}}{list with elements \code{removed}, \code{kept},
-and \code{log}}
+and \code{log}.}
 }
 }
 \description{

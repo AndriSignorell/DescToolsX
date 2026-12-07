@@ -37,7 +37,7 @@
 #' than failing, since the result may still be usable when those columns are
 #' subsequently dropped.
 #'
-#' @param x a numeric matrix-like object
+#' @param x a numeric matrix-like object.
 #' @param center logical scalar or numeric vector. If `TRUE`, the column
 #' means (or medians, for `robust = TRUE`) are subtracted; if
 #' `FALSE`, no centering is performed. Alternatively, a numeric vector
@@ -48,7 +48,7 @@
 #' Alternatively, a numeric vector of length `ncol(x)` supplies the
 #' divisors directly.
 #' @param robust logical; whether to standardize by median and MAD rather
-#' than by mean and standard deviation
+#' than by mean and standard deviation.
 #' @param na.rm logical; if `TRUE`, missing values are omitted when the
 #' column centers and scales are computed. With the default `FALSE` a column
 #' holding missing values gets `NA` as its center and scale. Ignored for whichever of

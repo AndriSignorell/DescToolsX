@@ -20,9 +20,8 @@
 #' 
 #' The measure lies in \eqn{[0, 1]} by construction. Both ends are reached by
 #' cancellation, so an estimate within a few machine epsilons of a bound is
-#' reported as that bound. Tau is undefined when the dependent variable has
-#' fewer than two non-empty categories (the denominator is then zero), which is
-#' signalled with an error.
+#' reported as that bound. If one of the variables has fewer than two non-empty
+#' categories, no association is defined and the result is `NA`.
 #' 
 #' The confidence interval uses the asymptotic standard error of Liebetrau
 #' (1983). That variance vanishes at both ends of the range: under exact
@@ -56,9 +55,9 @@
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of Goodman-Kruskal's tau}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of Goodman-Kruskal's tau.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #' 
 #' @note Based on code by Antti Arppe, adapted to conform to package standards.
@@ -188,14 +187,14 @@ gkTau <- function(x, y = NULL,
 
   # Unused factor levels can produce empty margins and hence divisions by
   # zero. They contain no information and can safely be removed.
-  x <- x[rowSums(x) > 0, colSums(x) > 0, drop = FALSE]
+  x <- .dropEmpty(x)$tab
 
-  # the denominator below is 1 - sum(p_.j^2), which is zero as soon as the
-  # dependent variable has a single category left - tau is then 0/0
-  if(ncol(x) < 2L)
-    stop(gettextf(
-      "tau is not defined: the %s variable has fewer than two non-empty categories",
-      direction), domain = NA)
+  # tau is 0/0 if the dependent variable has a single category left. With a
+  # single category of the other one it would be 0, but nothing can be said
+  # about an association either: NA in both cases, as for all association
+  # measures.
+  if(.noAssoc(x))
+    return(.naEstimate(conf.level))
 
   n <- sum(x)
   sum.col <- colSums(x)

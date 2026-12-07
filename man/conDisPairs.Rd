@@ -7,7 +7,7 @@
 conDisPairs(x, y = NULL)
 }
 \arguments{
-\item{x}{a numeric vector, an ordered factor, or a contingency table}
+\item{x}{a numeric vector, an ordered factor, or a contingency table.}
 
 \item{y}{optional second numeric vector or ordered factor. If provided,
 vector mode is used.
@@ -21,11 +21,11 @@ are an artefact of the level names.}
 \value{
 a named numeric vector with elements:
 \describe{
-\item{\code{C}}{number of concordant pairs}
-\item{\code{D}}{number of discordant pairs}
-\item{\code{Ties_X}}{pairs tied in \code{x} only}
-\item{\code{Ties_Y}}{pairs tied in \code{y} only}
-\item{\code{Ties_XY}}{pairs tied in both}
+\item{\code{C}}{number of concordant pairs.}
+\item{\code{D}}{number of discordant pairs.}
+\item{\code{Ties_X}}{pairs tied in \code{x} only.}
+\item{\code{Ties_Y}}{pairs tied in \code{y} only.}
+\item{\code{Ties_XY}}{pairs tied in both.}
 }
 If fewer than two observations remain, all five elements are \code{NA}.
 }

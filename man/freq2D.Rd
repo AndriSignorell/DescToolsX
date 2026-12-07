@@ -23,30 +23,30 @@ freq2D(x, ...)
 }
 \arguments{
 \item{x}{a vector of x values, or a data frame whose first two columns
-contain the x and y values}
+contain the x and y values.}
 
-\item{\dots}{named arguments passed to the default method}
+\item{\dots}{named arguments passed to the default method.}
 
-\item{formula}{a \code{\link[=formula]{formula()}}, such as \code{y ~ x}}
+\item{formula}{a \code{\link[=formula]{formula()}}, such as \code{y ~ x}.}
 
 \item{data}{a \code{data.frame}, \code{matrix}, or \code{list} from which
-the variables in \code{formula} should be taken}
+the variables in \code{formula} should be taken.}
 
 \item{subset}{an optional expression specifying a subset of observations,
-evaluated in \code{data} (\code{subset = depth > 100}), as in \code{\link[=plot.formula]{plot.formula()}}}
+evaluated in \code{data} (\code{subset = depth > 100}), as in \code{\link[=plot.formula]{plot.formula()}}.}
 
 \item{na.action}{a function which indicates what should happen when the data
 contain missing values. Defaults to \code{\link[=na.omit]{na.omit()}}.}
 
 \item{nBins}{the desired number of bins for the output, a scalar or a vector of
-length 2}
+length 2.}
 
 \item{pad}{number of rows and columns to add to each margin, containing only
-zeros}
+zeros.}
 
-\item{dnn}{names for the dimensions in the result}
+\item{dnn}{names for the dimensions in the result.}
 
-\item{y}{a vector of y values}
+\item{y}{a vector of y values.}
 }
 \value{
 a frequency matrix whose rows represent the y bins in descending

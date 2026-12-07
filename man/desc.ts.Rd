@@ -21,9 +21,9 @@
 \method{plot}{Desc.ts}(x, ...)
 }
 \arguments{
-\item{x}{a univariate object of class \code{"ts"}}
+\item{x}{a univariate object of class \code{"ts"}.}
 
-\item{maxLag}{number of lags used in the Ljung-Box test; defaults to 12}
+\item{maxLag}{number of lags used in the Ljung-Box test; defaults to 12.}
 
 \item{main}{character string, \code{NULL}, or \code{NA}, defining the main
 title. By default (\code{main = NULL}) the title will
@@ -44,9 +44,9 @@ numeric ~ numeric, categorical ~ numeric and
 categorical ~ categorical; the other descriptions accept the argument
 but have a single level.}
 
-\item{digits}{number of digits used to format numeric values}
+\item{digits}{number of digits used to format numeric values.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 }
 \value{
 an object of class \code{c("Desc.ts", "Desc")} with, among others,

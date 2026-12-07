@@ -50,12 +50,12 @@ somersDelta(
 )
 }
 \arguments{
-\item{x}{numeric or ordinal vector, or a two-dimensional contingency table}
+\item{x}{numeric or ordinal vector, or a two-dimensional contingency table.}
 
-\item{y}{optional second vector of the same length as \code{x}}
+\item{y}{optional second vector of the same length as \code{x}.}
 
 \item{conf.level}{confidence level of the interval; \code{NA} returns only
-the estimate}
+the estimate.}
 
 \item{sides}{character string specifying the sidedness of the confidence
 interval (one of \code{"two.sided"} (default), \code{"left"} or
@@ -67,19 +67,19 @@ them can reach.}
 
 \item{which}{measure returned by \code{ordAssocs()}: \code{"all"},
 \code{"gamma"}, \code{"tauA"}, \code{"tauB"}, \code{"tauC"},
-\code{"somers"}, or \code{"cstat"}}
+\code{"somers"}, or \code{"cstat"}.}
 
 \item{direction}{direction of Somers' \eqn{D}; \code{"row"} or
-\code{"column"}}
+\code{"column"}.}
 }
 \value{
 The extractor functions return
 am unnamed numeric scalar if \code{conf.level = NA}, and otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 
 \code{ordAssocs()} returns the same structure in a named

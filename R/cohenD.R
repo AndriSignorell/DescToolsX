@@ -39,8 +39,8 @@
 #' `"left"` yields \eqn{[lci, \infty)}, `"right"` yields
 #' \eqn{(-\infty, uci]}. 
 #'
-#' @param x a non-empty numeric vector of data values
-#' @param y an optional non-empty numeric vector of data values
+#' @param x a non-empty numeric vector of data values.
+#' @param y an optional non-empty numeric vector of data values.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.

@@ -10,7 +10,7 @@
 #' @aliases krippAlpha 
 #' 
 #' @param x a data frame, matrix, or similar wide-format object containing
-#'   ratings (columns = raters, rows = subjects/items)
+#'   ratings (columns = raters, rows = subjects/items).
 #' @param metric character string specifying the measurement level, i.e.
 #'   the difference function \eqn{\delta^2} used to compare two categories.
 #'   One of `"nominal"`, `"ordinal"`, `"interval"`,
@@ -33,7 +33,7 @@
 #'   Alpha lies in \eqn{[-1, 1]}, so the open side is reported at that
 #'   boundary rather than at an infinity it cannot reach.
 #' @param output character string, either `"default"` for the estimate
-#'   only, or `"extended"` for the full list of results, see Value
+#'   only, or `"extended"` for the full list of results, see Value.
 #' 
 #' @param ... bootstrap options, passed to [lumen::bootCI()]: the interval
 #' type `type` (`"bca"`, `"perc"`, `"basic"`, `"norm"`), the number of
@@ -55,21 +55,21 @@
 #' scalar. If `output = "default"` and a confidence interval is requested, a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of Krippendorff's alpha}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of Krippendorff's alpha.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' If `output = "extended"`, a list with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of Krippendorff's alpha}
-#'   \item{`Do`}{observed disagreement}
-#'   \item{`De`}{expected disagreement under chance}
-#'   \item{`O`}{coincidence matrix}
-#'   \item{`nV`}{category totals in coincidence space}
-#'   \item{`delta2`}{pairwise distance matrix for the selected metric}
+#'   \item{`est`}{point estimate of Krippendorff's alpha.}
+#'   \item{`Do`}{observed disagreement.}
+#'   \item{`De`}{expected disagreement under chance.}
+#'   \item{`O`}{coincidence matrix.}
+#'   \item{`nV`}{category totals in coincidence space.}
+#'   \item{`delta2`}{pairwise distance matrix for the selected metric.}
 #'   \item{`ci`}{named numeric vector with `est`, `lci`, and
-#'     `uci`, or `NA` if no interval is requested}
+#'     `uci`, or `NA` if no interval is requested.}
 #' }
 #'
 #' @references

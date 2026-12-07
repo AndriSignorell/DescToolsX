@@ -35,9 +35,9 @@
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of Goodman--Kruskal lambda}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of Goodman--Kruskal lambda.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #' 
 #' @note Based on code by Antti Arppe and Nanina Anderegg (confidence 
@@ -97,12 +97,28 @@ gkLambda <- function(x, y = NULL,
   # into the point estimate.
   conf.level <- checkConfLevel(conf.level)
   
+  # A one-sided bound at level gamma is the corresponding end of the
+  # two-sided interval at level 2*gamma - 1. At or below 0.5 that level
+  # is not positive: pr2 drops below 0.5, qnorm() turns negative and the
+  # two bounds come out in reverse order - pmin/pmax clamps them
+  # elementwise and does not notice. Same refusal as cramerV and
+  # tukeyBiweight.
+  if (sides != "two.sided" && !is.na(conf.level) && conf.level <= 0.5)
+    stop(gettextf(
+      "a one-sided interval needs 'conf.level' above 0.5, not %g",
+      conf.level), domain = NA)
+
   # normalizeToConfusion() rather than table(): the family convention, and
   # it fixes two things at once - `...` used to reach table() only when y
   # was given, so useNA was silently dropped for a table input, and a
   # data.frame or a non-table x was never validated at all.
   x <- normalizeToConfusion(x, y, mode = "association", ...)
   
+  x <- .dropEmpty(x)$tab
+
+  if (.noAssoc(x))
+    return(.naEstimate(conf.level))
+
   # Guttman'a lambda (1941), resp. Goodman Kruskal's lambda (1954)
   
   n <- sum(x)
@@ -124,17 +140,6 @@ gkLambda <- function(x, y = NULL,
   
   if(!is.na(conf.level)) {
     
-    # A one-sided bound at level gamma is the corresponding end of the
-    # two-sided interval at level 2*gamma - 1. At or below 0.5 that level
-    # is not positive: pr2 drops below 0.5, qnorm() turns negative and the
-    # two bounds come out in reverse order - pmin/pmax clamps them
-    # elementwise and does not notice. Same refusal as cramerV and
-    # tukeyBiweight.
-    if (sides != "two.sided" && conf.level <= 0.5)
-      stop(gettextf(
-        "a one-sided interval needs 'conf.level' above 0.5, not %g",
-        conf.level), domain = NA)
-
     if(sides!="two.sided")
       conf.level <- 1 - 2*(1-conf.level)
     

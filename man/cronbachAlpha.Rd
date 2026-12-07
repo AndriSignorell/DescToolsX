@@ -14,7 +14,7 @@ cronbachAlpha(
 }
 \arguments{
 \item{x}{a \eqn{n \times m} matrix or data frame with item responses,
-\eqn{n} subjects (in rows) and \eqn{m} items (in columns)}
+\eqn{n} subjects (in rows) and \eqn{m} items (in columns).}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -24,11 +24,11 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 \code{"right"}). See \code{\link[=ConfidenceIntervals]{ConfidenceIntervals()}}.}
 
 \item{na.rm}{logical; if \code{TRUE}, incomplete cases are removed before
-the computation proceeds}
+the computation proceeds.}
 
 \item{output}{character string, either \code{"default"} for alpha of all
 items, or \code{"extended"} to additionally calculate alpha with each item
-left out}
+left out.}
 }
 \value{
 a named numeric vector, or a list when
@@ -48,7 +48,7 @@ otherwise it has elements:
 If \code{output = "extended"}, a list with the components:
 
 \describe{
-\item{\code{unconditional}}{alpha for the full set of items, as above}
+\item{\code{unconditional}}{alpha for the full set of items, as above.}
 \item{\code{conditional}}{a data frame with one row per item, giving the
 alpha that would be realized if that item were excluded. \code{NULL}
 when \code{x} has fewer than 3 items, since dropping one would leave

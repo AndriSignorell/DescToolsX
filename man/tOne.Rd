@@ -22,18 +22,18 @@ tOne(
 \arguments{
 \item{x}{a \code{TOne} object to subset.}
 
-\item{groups}{the grouping variable}
+\item{groups}{the grouping variable.}
 
 \item{addLength}{logical. If set to \code{TRUE} (default), a row with the
 group sizes will be inserted as first row of the table.}
 
-\item{colNames}{a vector of column names for the result table}
+\item{colNames}{a vector of column names for the result table.}
 
 \item{varNames}{a vector of variable names to be placed in the first column
-instead of the real names}
+instead of the real names.}
 
 \item{total}{logical (default \code{TRUE}), defines whether the results
-should also be displayed for the whole, ungrouped variable}
+should also be displayed for the whole, ungrouped variable.}
 
 \item{align}{the character on whose position the strings will be aligned.
 Left alignment can be requested by setting \code{sep = "\\\\l"}, right
@@ -61,7 +61,7 @@ levels. Dichotomous factors are treated the same way, \code{"high"}
 reporting the last and \code{"low"} the first level.}
 
 \item{fmt}{fm codes for absolute, numeric and percentage values, and for
-the p-values of the tests}
+the p-values of the tests.}
 
 \item{...}{further parameters (not used here).}
 

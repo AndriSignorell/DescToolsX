@@ -24,14 +24,14 @@ to which a number of months has to be added. YYYY must lie in the range of
 \item Combinations that do not exist (e.g. 30 February) yield \code{NA}.
 }}
 
-\item{\dots}{further arguments; currently unused}
+\item{\dots}{further arguments; currently unused.}
 }
 \value{
 \describe{
-\item{\code{asYm()}}{an integer vector of class \code{"ym"}}
-\item{\code{as.Date.ym()}}{a vector of class \code{"Date"}}
-\item{\code{addMonths.ym()}}{an integer vector of class \code{"ym"}}
-\item{\code{print.ym()}}{invisibly, \code{x}}
+\item{\code{asYm()}}{an integer vector of class \code{"ym"}.}
+\item{\code{as.Date.ym()}}{a vector of class \code{"Date"}.}
+\item{\code{addMonths.ym()}}{an integer vector of class \code{"ym"}.}
+\item{\code{print.ym()}}{invisibly, \code{x}.}
 }
 }
 \description{

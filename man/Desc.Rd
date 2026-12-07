@@ -70,9 +70,9 @@ desc(x, ...)
 }
 \arguments{
 \item{x}{a dichotomous numeric, integer, factor, character, or logical
-vector}
+vector.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 
 \item{formula}{formula describing the design, see section
 \strong{Supported forms}. Which forms a function accepts is documented on
@@ -113,16 +113,16 @@ but have a single level.}
 on the classes of the variables. Default can be defined by
 the option \code{plotit}, if it does not exist then it's set to \code{FALSE}.}
 
-\item{order}{order of the levels}
+\item{order}{order of the levels.}
 
 \item{conf.level}{confidence level of the interval (default 0.95).
 If set to \code{NA}, no confidence interval is calculated.}
 
 \item{includeX}{logical; if \code{TRUE}, the original vector is retained
-in the result}
+in the result.}
 
 \item{digits}{number of digits used to format relative frequencies; the
-default can be set with \code{setDescToolsXOption(digits = x)}}
+default can be set with \code{setDescToolsXOption(digits = x)}.}
 }
 \value{
 an object of class \code{"Desc"} with a subclass determined by the
@@ -130,12 +130,12 @@ input, such as \code{"Desc.numeric"} or \code{"Desc.qn"}
 
 an object of class \code{c("Desc.logical", "Desc")} with components:
 \describe{
-\item{\code{afrq}}{absolute frequencies}
+\item{\code{afrq}}{absolute frequencies.}
 \item{\code{rfrq}}{matrix of binomial estimates with columns:
 \describe{
-\item{\code{est}}{point estimate of the binomial proportion}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of the binomial proportion.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }}
 }
 }

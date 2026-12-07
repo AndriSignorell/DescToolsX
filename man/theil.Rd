@@ -7,7 +7,7 @@
 theil(x, weights = NULL, na.rm = FALSE)
 }
 \arguments{
-\item{x}{numeric vector of non-negative values, such as incomes}
+\item{x}{numeric vector of non-negative values, such as incomes.}
 
 \item{weights}{optional frequency weights. Each element of \code{x}
 is replicated \code{weights} times. Must be a vector of non-negative

@@ -14,9 +14,9 @@
 #'   matrix with as many rows as columns would otherwise be mistaken for
 #'   a correlation matrix.
 #' @param x column indices (whole numbers, no duplicates) of the variables
-#'   of interest for which partial correlations are computed
+#'   of interest for which partial correlations are computed.
 #' @param y column indices (whole numbers, no duplicates) of the control
-#'   variables (conditioning set); must not overlap with `x`
+#'   variables (conditioning set); must not overlap with `x`.
 #'
 #' @return a symmetric numeric matrix containing the partial correlations
 #'   among variables in `x`, adjusted for variables in `y`.

@@ -10,7 +10,7 @@
 #' @inheritParams Association
 #'
 #' @param correct logical; whether to apply the bias correction of Bergsma
-#' (2013); defaults to `FALSE`
+#' (2013); defaults to `FALSE`.
 #'
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -21,7 +21,7 @@
 #' @param method character string specifying the confidence interval method:
 #' `"ncchisq"` (default, using the noncentral chi-squared distribution),
 #' `"ncchisq-adj"`, `"fisher"` (using fisher z transformation),
-#' or `"fisher-adj"` (using the Fisher z transformation and bias correction)
+#' or `"fisher-adj"` (using the Fisher z transformation and bias correction).
 #'
 #' @param ... further arguments, passed on to
 #'   [normalizeToConfusion()] and [table()] for building
@@ -41,6 +41,10 @@
 #' transformation of the chi-squared statistic, so estimate and bounds
 #' always live on the same scale. Formerly the two noncentral chi-squared
 #' methods returned an uncorrected interval around a corrected estimate.
+#'
+#' Empty rows and columns, such as unused factor levels, are ignored. If
+#' fewer than two rows or columns remain, the association is not defined and
+#' the result is `NA`.
 #'
 #' All four methods are analytical; there is no bootstrap here, and none is
 #' needed - unlike [contCoef], where no generally accepted analytical
@@ -144,9 +148,29 @@ cramerV <- function(x, y = NULL,
   # about the argument, and NaN slipped through into the point estimate.
   conf.level <- checkConfLevel(conf.level)
   
+  # A one-sided bound at level gamma is the corresponding end of the
+  # two-sided interval at level 2*gamma - 1. Below 0.5 that level is not
+  # positive and none of the four methods has anything to compute - the
+  # noncentral search would be asked for a negative coverage, and the
+  # Fisher half-width would come out negative and silently reverse the
+  # bounds. tukeyBiweight refuses the same case; contCoef currently does
+  # not, which is one of the open items for ConfidenceIntervals.
+  if (sides != "two.sided" && !is.na(conf.level) && conf.level <= 0.5)
+    stop(gettextf(
+      "a one-sided interval needs 'conf.level' above 0.5, not %g",
+      conf.level), domain = NA)
+
   # ... carries table() arguments such as useNA, which the documented
   # examples rely on; it was accepted and then dropped on the floor
   tab <- normalizeToConfusion(x, y, mode = "association", ...)
+
+  # Empty rows and columns have expected counts of 0, which made chi-squared
+  # NaN - and they would count as dimensions in the denominator of V.
+  tab <- .dropEmpty(tab)$tab
+
+  # a single row or column: no association defined
+  if (.noAssoc(tab))
+    return(.naEstimate(conf.level))
 
   # CIs and power for the noncentral chi-sq noncentrality parameter (ncp):
   # The function lochi computes the lower CI limit and hichi computes the upper limit.
@@ -167,18 +191,6 @@ cramerV <- function(x, y = NULL,
 
   if (is.na(conf.level))
     return(v)
-
-  # A one-sided bound at level gamma is the corresponding end of the
-  # two-sided interval at level 2*gamma - 1. Below 0.5 that level is not
-  # positive and none of the four methods has anything to compute - the
-  # noncentral search would be asked for a negative coverage, and the
-  # Fisher half-width would come out negative and silently reverse the
-  # bounds. tukeyBiweight refuses the same case; contCoef currently does
-  # not, which is one of the open items for ConfidenceIntervals.
-  if (sides != "two.sided" && conf.level <= 0.5)
-    stop(gettextf(
-      "a one-sided interval needs 'conf.level' above 0.5, not %g",
-      conf.level), domain = NA)
 
   confAdj <- if (sides == "two.sided") conf.level else 2 * conf.level - 1
 

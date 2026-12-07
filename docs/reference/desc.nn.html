@@ -17,7 +17,7 @@ desc(y ~ x, data) when both y and x are numeric."><meta property="og:image" cont
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,10 +62,10 @@ quantitative variables. The function is dispatched automatically by
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.descNN</span><span class="op">(</span><span class="va">y</span>, <span class="va">x</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'Desc.nn'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, verbose <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, output <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'Desc.nn'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">meta</span><span class="op">$</span><span class="va">main</span>, which <span class="op">=</span> <span class="fl">1</span>, verbose <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">meta</span><span class="op">$</span><span class="va">main</span>, which <span class="op">=</span> <span class="fl">1</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -74,14 +74,13 @@ quantitative variables. The function is dispatched automatically by
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>numeric predictor for <code>.descNN()</code>, or an object of class
-<code>"Desc.nn"</code> for the print and plot methods</p></dd>
+<code>"Desc.nn"</code> for the print and plot methods.</p></dd>
 
 
-<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>integer controlling the amount of printed output
-(1, 2, or 3). <code>NULL</code> (default) falls back to
-<code>x$meta$verbose \%||\% getOption("DescTools.verbose", 2)</code>.
-Has no effect on <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>.</p></dd>
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>character string controlling the amount of printed output,
+one of <code>"default"</code>, <code>"reduced"</code> or <code>"extended"</code>. <code>NULL</code> (default)
+uses the level given to <code><a href="desc.html">desc()</a></code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -103,11 +102,11 @@ element, see section <strong>Plots</strong>. Default <code>1</code>.</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
-<dd><p>numeric response variable</p></dd>
+<dd><p>numeric response variable.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
-<dd><p>confidence level for interval estimates (default 0.95)</p></dd>
+<dd><p>confidence level for interval estimates (default 0.95).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -115,33 +114,33 @@ element, see section <strong>Plots</strong>. Default <code>1</code>.</p></dd>
     <p><code>.descNN()</code> returns an object of class
 <code>c("Desc.nn", "Desc")</code>. Its <code>lm$intercept</code> and <code>lm$slope</code>
 components contain:</p><dl><dt><code>est</code></dt>
-<dd><p>point estimate of the coefficient</p></dd>
+<dd><p>point estimate of the coefficient.</p></dd>
 
 <dt><code>lci</code></dt>
-<dd><p>lower confidence interval bound</p></dd>
+<dd><p>lower confidence interval bound.</p></dd>
 
 <dt><code>uci</code></dt>
-<dd><p>upper confidence interval bound</p></dd>
+<dd><p>upper confidence interval bound.</p></dd>
 
 <dt><code>p</code></dt>
-<dd><p>p-value</p></dd>
+<dd><p>p-value.</p></dd>
 
 
 </dl><p>The print and plot methods return <code>x</code> invisibly.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><strong>Print output by verbose level:</strong></p>
-<dl><dt><code>verbose = 1</code></dt>
+    <p><strong>Print output by level:</strong></p>
+<dl><dt><code>output = "reduced"</code></dt>
 <dd><p>Summary (n, missings), Pearson r and Spearman r each with confidence
 interval and effect size label, linear regression coefficients
 (estimate, CI, significance) and R².</p></dd>
 
-<dt><code>verbose = 2</code> (default)</dt>
+<dt><code>output = "default"</code></dt>
 <dd><p>All of the above, plus residual standard error and Shapiro-Wilk test
 on residuals.</p></dd>
 
-<dt><code>verbose = 3</code></dt>
+<dt><code>output = "extended"</code></dt>
 <dd><p>All of the above, plus Breusch-Pagan test for heteroscedasticity
 and Cook's distance summary.</p></dd>
 
@@ -235,7 +234,7 @@ heteroscedasticity and random coefficient variation.
 <span class="r-plt img"><img src="desc.nn-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># more detail</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="desc.html">desc</a></span><span class="op">(</span><span class="va">temperature</span> <span class="op">~</span> <span class="va">delivery_min</span>, <span class="va">Pizza</span>, verbose <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="desc.html">desc</a></span><span class="op">(</span><span class="va">temperature</span> <span class="op">~</span> <span class="va">delivery_min</span>, <span class="va">Pizza</span>, output <span class="op">=</span> <span class="st">"extended"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">──────────────────────────────────────────────────────────────────────────────</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">temperature ~ delivery_min (Pizza) (Desc.nn)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -255,11 +254,10 @@ heteroscedasticity and random coefficient variation.
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Breusch-Pagan test: BP = 2.2987,  df = 1,  p = 0.129</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Cook's distance: max = 0.0248,  n &gt; 4/n threshold: 71</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-plt img"><img src="desc.nn-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># store result, print and plot separately</span></span></span>
 <span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="desc.html">desc</a></span><span class="op">(</span><span class="va">temperature</span> <span class="op">~</span> <span class="va">delivery_min</span>, <span class="va">Pizza</span>, plotit <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">d</span>, verbose <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">d</span>, output <span class="op">=</span> <span class="st">"reduced"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">──────────────────────────────────────────────────────────────────────────────</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">temperature ~ delivery_min (Pizza) (Desc.nn)</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -278,20 +276,20 @@ heteroscedasticity and random coefficient variation.
 <span class="r-in"><span><span class="co"># the four plots</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>                     <span class="co"># scatterplot       -&gt; plotXY()</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>                     <span class="co"># 2D density        -&gt; plotDens2D()</span></span></span>
-<span class="r-plt img"><img src="desc.nn-3.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nn-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">2</span>, type <span class="op">=</span> <span class="st">"contour"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">2</span>, type <span class="op">=</span> <span class="st">"image"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="desc.nn-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nn-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">2</span>, type <span class="op">=</span> <span class="st">"persp"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="desc.nn-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nn-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>                     <span class="co"># bagplot           -&gt; plotBag()</span></span></span>
-<span class="r-plt img"><img src="desc.nn-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nn-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>                     <span class="co"># hexagonal binning -&gt; plotHexbin()</span></span></span>
-<span class="r-plt img"><img src="desc.nn-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nn-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># pipe</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="desc.html">desc</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span>, <span class="va">mtcars</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span>which <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="desc.nn-8.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nn-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

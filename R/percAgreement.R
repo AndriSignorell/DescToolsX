@@ -16,8 +16,8 @@
 #' variance, following Gwet).
 #'
 #' @param x a confusion matrix or a matrix or data frame of ratings with
-#'   subjects in rows and raters in columns
-#' @param y optional second rating vector used to construct a confusion matrix
+#'   subjects in rows and raters in columns.
+#' @param y optional second rating vector used to construct a confusion matrix.
 #'
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -28,20 +28,20 @@
 #'   boundary rather than at \eqn{\pm\infty}.
 #'
 #' @param input character string specifying the input format:
-#'   `"auto"`, `"confusion"`, or `"ratings"`
+#'   `"auto"`, `"confusion"`, or `"ratings"`.
 #' @param fpc finite population correction, the sampling fraction \eqn{n/N}
-#'   in \eqn{[0, 1)} (default `0`)
+#'   in \eqn{[0, 1)} (default `0`).
 #' @param output character string, either `"default"` for the estimate
-#'   only, or `"extended"` for the full list of results, see Value
+#'   only, or `"extended"` for the full list of results, see Value.
 #' @param ... must be empty. Named arguments are rejected rather than
 #'   silently ignored.
 #'
 #' @return if `output = "default"` and `conf.level = NA`, a numeric
 #' scalar; otherwise a named numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{proportion of agreement}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{proportion of agreement.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' if `output = "extended"`, a list with the elements `est`,

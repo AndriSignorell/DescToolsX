@@ -38,14 +38,14 @@
 #' }
 #'
 #' @param x numeric matrix or data frame with subjects in rows and raters in
-#' columns
-#' @param model character string, either `"one-way"` or `"two-way"`
+#' columns.
+#' @param model character string, either `"one-way"` or `"two-way"`.
 #' @param definition character string, either `"agreement"` or
-#' `"consistency"`
-#' @param unit character string, either `"single"` or `"average"`
+#' `"consistency"`.
+#' @param unit character string, either `"single"` or `"average"`.
 #' 
 #' @param method character string specifying the estimation and confidence
-#' interval method; defaults to `"anova"`
+#' interval method; defaults to `"anova"`.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -66,9 +66,9 @@
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of the intraclass correlation}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of the intraclass correlation.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @section Random number generation:

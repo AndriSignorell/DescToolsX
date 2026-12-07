@@ -37,6 +37,11 @@
 #' a bootstrap approach (`"classic"`, `"boot"`). 
 #' However most measures have their own specific confidence intervals methods.
 #' 
+#' Rows and columns without observations, such as unused factor levels, do
+#' not contribute to the measures. If fewer than two rows or columns with
+#' observations remain, no association is defined and the result is `NA`
+#' (mutual information is 0 then).
+#'
 #' Some association measures define additional parameters such as `direction`,
 #' `base`, or `correct`. Those are documented with the respective
 #' functions.
@@ -62,7 +67,7 @@
 #'
 #' @param x either a contingency table, a two-column object
 #'   (matrix, data.frame or list), or a vector of observations 
-#'   (together with `y`)
+#'   (together with `y`).
 #' @param y optional second vector. If `x` is not a vector,
 #'   `y` must be `NULL`.
 #'   

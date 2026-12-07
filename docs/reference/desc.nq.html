@@ -19,7 +19,7 @@ categorical."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,7 @@ categorical.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.descNQ</span><span class="op">(</span><span class="va">x</span>, <span class="va">g</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'Desc.nq'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, digits <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, digits <span class="op">=</span> <span class="cn">NULL</span>, output <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'Desc.nq'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span>, main <span class="op">=</span> <span class="va">x</span><span class="op">$</span><span class="va">meta</span><span class="op">$</span><span class="va">main</span>, which <span class="op">=</span> <span class="fl">1</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
@@ -77,11 +77,16 @@ categorical.</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a numeric variable for <code>.descNQ()</code>, or an object of class
-<code>"Desc.nq"</code> for the print and plot methods</p></dd>
+<code>"Desc.nq"</code> for the print and plot methods.</p></dd>
 
 
 <dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
-<dd><p>currently unused</p></dd>
+<dd><p>currently unused.</p></dd>
+
+
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>accepted for consistency with the other descriptions, see
+<code><a href="desc.html">desc()</a></code>; this one has a single level.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -93,7 +98,7 @@ each function is linked) and go unchanged to <em>every</em> selected plot.</p></
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
 <dd><p>main title for the plot; defaults to the title stored in
-<code>x$meta$main</code></p></dd>
+<code>x$meta$main</code>.</p></dd>
 
 
 <dt id="arg-which">which<a class="anchor" aria-label="anchor" href="#arg-which"></a></dt>
@@ -102,23 +107,23 @@ element, see section <strong>Plots</strong>. Default <code>1</code>.</p></dd>
 
 
 <dt id="arg-g">g<a class="anchor" aria-label="anchor" href="#arg-g"></a></dt>
-<dd><p>a categorical grouping variable (factor or coercible to factor)</p></dd>
+<dd><p>a categorical grouping variable (factor or coercible to factor).</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>.descNQ()</code> returns an object of class <code>c("Desc.nq", "Desc")</code>
 with components:</p><dl><dt><code>tab</code></dt>
-<dd><p>group-wise summary table</p></dd>
+<dd><p>group-wise summary table.</p></dd>
 
 <dt><code>test</code></dt>
-<dd><p>result of the Kruskal-Wallis test</p></dd>
+<dd><p>result of the Kruskal-Wallis test.</p></dd>
 
 <dt><code>vtest</code></dt>
-<dd><p>result of Levene's test</p></dd>
+<dd><p>result of Levene's test.</p></dd>
 
 <dt><code>eta</code></dt>
-<dd><p>effect size</p></dd>
+<dd><p>effect size.</p></dd>
 
 
 </dl><p>The plot method returns <code>x</code> invisibly.</p>
@@ -241,15 +246,14 @@ every plot.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># the three plots</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>                     <span class="co"># boxplots          -&gt; plotBox()</span></span></span>
-<span class="r-plt img"><img src="desc.nq-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>                     <span class="co"># densities         -&gt; plotDens()</span></span></span>
-<span class="r-plt img"><img src="desc.nq-3.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nq-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">d</span>, which <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>                     <span class="co"># density + boxplot -&gt; plotDensBox()</span></span></span>
-<span class="r-plt img"><img src="desc.nq-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nq-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># pipe</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="desc.html">desc</a></span><span class="op">(</span><span class="va">temperature</span> <span class="op">~</span> <span class="va">area</span>, <span class="va">Pizza</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span>which <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="desc.nq-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="desc.nq-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

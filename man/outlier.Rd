@@ -12,7 +12,7 @@ outlier(
 )
 }
 \arguments{
-\item{x}{a non-empty numeric vector of data values}
+\item{x}{a non-empty numeric vector of data values.}
 
 \item{method}{the method to be used. So far Tukey's boxplot and Hampel's
 rule are implemented.}

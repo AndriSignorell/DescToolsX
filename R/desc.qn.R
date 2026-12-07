@@ -8,14 +8,14 @@
 #' Computes descriptive statistics for the relationship between a categorical
 #' variable `y` and a numeric variable `x`.
 #'
-#' @param y a categorical variable (factor or coercible to factor)
-#' @param x a numeric variable
-#' @param conf.level confidence level for interval estimates (default 0.95)
+#' @param y a categorical variable (factor or coercible to factor).
+#' @param x a numeric variable.
+#' @param conf.level confidence level for interval estimates (default 0.95).
 #' @param breaks numeric vector defining cut points for `x`.
 #'   If not supplied, quartiles of `x` are used.
-#' @param right logical; passed to `cut()`, defining interval closure
+#' @param right logical; passed to `cut()`, defining interval closure.
 #' 
-#' @param ... further arguments passed to methods
+#' @param ... further arguments passed to methods.
 #' @param output character string controlling the amount of printed output,
 #'   one of `"default"`, `"reduced"` or `"extended"`. `NULL` (default)
 #'   uses the level given to [desc()].
@@ -63,25 +63,25 @@
 #'
 #' @return an object of class `c("Desc.qn", "Desc")` with components:
 #' \describe{
-#'   \item{`grpTable`}{group-wise summary table}
-#'   \item{`kw`}{result of the Kruskal-Wallis test}
-#'   \item{`eta2`}{effect size}
-#'   \item{`levene`}{result of Levene's test}
+#'   \item{`grpTable`}{group-wise summary table.}
+#'   \item{`kw`}{result of the Kruskal-Wallis test.}
+#'   \item{`eta2`}{effect size.}
+#'   \item{`levene`}{result of Levene's test.}
 #'   \item{`tauB`}{estimate, confidence interval, and p-value for
-#'     Kendall's tau-b}
+#'     Kendall's tau-b.}
 #'   \item{`spearman`}{estimate, confidence interval, and p-value for
-#'     Spearman's correlation}
-#'   \item{`auc`}{area under the curve for a binary outcome}
+#'     Spearman's correlation.}
+#'   \item{`auc`}{area under the curve for a binary outcome.}
 #'   \item{`prevTable`}{prevalence table for a binary outcome with columns:
 #'     \describe{
-#'       \item{`quantile`}{quantile group}
-#'       \item{`n`}{number of complete cases in the group}
-#'       \item{`est`}{point estimate of the prevalence}
-#'       \item{`lci`}{lower confidence interval bound}
-#'       \item{`uci`}{upper confidence interval bound}
+#'       \item{`quantile`}{quantile group.}
+#'       \item{`n`}{number of complete cases in the group.}
+#'       \item{`est`}{point estimate of the prevalence.}
+#'       \item{`lci`}{lower confidence interval bound.}
+#'       \item{`uci`}{upper confidence interval bound.}
 #'     }}
 #'   \item{`caTest`}{result of the Cochran-Armitage test for a binary
-#'     outcome}
+#'     outcome.}
 #' }
 #'
 #' @seealso

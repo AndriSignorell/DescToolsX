@@ -8,7 +8,7 @@
 #' transformation now called "Fisher's z-transformation" used for the
 #' calculation of normal distributed confidence intervals.
 #' 
-#' @param x a numeric vector, matrix, or table
+#' @param x a numeric vector, matrix, or table.
 #' @param y `NULL` (default) or a vector with compatible dimensions to
 #' `x`. If `y` is supplied, `table(x, y, ...)` is calculated.
 
@@ -20,15 +20,15 @@
 #'   
 #' @param scoresType score calculation method for table input, one of
 #' `"table"` (default), `"ranks"`, `"ridit"` or `"mod-ridit"`, see
-#' `lumen::scores()`
+#' `lumen::scores()`.
 #' @param na.rm logical, default `FALSE` determining if complete cases
-#' should be respected
+#' should be respected.
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of Pearson's correlation coefficient}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of Pearson's correlation coefficient.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #' 
 #' @note Based on code by William Revelle, adapted to conform to package standards.
@@ -86,7 +86,9 @@ pearsonCor <- function(x, y = NULL,
     
     ssrc <- sum(x * tmpij)
     
+    # 0/0 for a single occupied row or column
     r <- ssrc / sqrt(ssr * ssc)
+    if (is.nan(r)) r <- NA_real_
     
   } else {
     

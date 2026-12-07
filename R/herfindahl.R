@@ -9,13 +9,13 @@
 #' Herfindahl-Hirschman Index (HHI) is obtained.
 #'
 #' @param x numeric vector of non-negative values, such as market shares,
-#' incomes, or frequencies
+#' incomes, or frequencies.
 #' @param weights optional frequency weights. Each element of `x`
 #'   is replicated `weights` times.
 #' @param parameter parameter \eqn{m} controlling sensitivity to concentration;
 #' must be strictly positive, default is `1`. `m = 0` is rejected:
 #' it degenerates to a constant 1 for every input.
-#' @param na.rm logical; whether to remove missing values
+#' @param na.rm logical; whether to remove missing values.
 #'
 #' @return numeric scalar containing the Herfindahl index
 #'

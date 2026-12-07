@@ -14,7 +14,7 @@ pearsonCor(
 )
 }
 \arguments{
-\item{x}{a numeric vector, matrix, or table}
+\item{x}{a numeric vector, matrix, or table.}
 
 \item{y}{\code{NULL} (default) or a vector with compatible dimensions to
 \code{x}. If \code{y} is supplied, \code{table(x, y, ...)} is calculated.}
@@ -28,18 +28,18 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 
 \item{scoresType}{score calculation method for table input, one of
 \code{"table"} (default), \code{"ranks"}, \code{"ridit"} or \code{"mod-ridit"}, see
-\code{lumen::scores()}}
+\code{lumen::scores()}.}
 
 \item{na.rm}{logical, default \code{FALSE} determining if complete cases
-should be respected}
+should be respected.}
 }
 \value{
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of Pearson's correlation coefficient}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of Pearson's correlation coefficient.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

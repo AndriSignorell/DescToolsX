@@ -16,9 +16,9 @@ cohenD(
 )
 }
 \arguments{
-\item{x}{a non-empty numeric vector of data values}
+\item{x}{a non-empty numeric vector of data values.}
 
-\item{y}{an optional non-empty numeric vector of data values}
+\item{y}{an optional non-empty numeric vector of data values.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}

@@ -4,17 +4,17 @@
 #' Calculates the area under a curve defined by points `(x, y)` using
 #' different numerical integration methods.
 #'
-#' @param x,y numeric vectors of equal length defining the curve coordinates
+#' @param x,y numeric vectors of equal length defining the curve coordinates.
 #' @param from,to single numeric values specifying the integration interval;
-#'   by default, the range of `x`
+#'   by default, the range of `x`.
 #' @param method character string specifying the integration method:
-#'   `"trapezoid"`, `"step"`, or `"spline"`
-#' @param absoluteArea logical; whether areas below zero are counted as positive
+#'   `"trapezoid"`, `"step"`, or `"spline"`.
+#' @param absoluteArea logical; whether areas below zero are counted as positive.
 #' @param subdivisions positive whole number specifying the maximum number of
-#'   subdivisions used for spline integration
-#' @param na.rm logical; whether incomplete `(x, y)` pairs are removed
+#'   subdivisions used for spline integration.
+#' @param na.rm logical; whether incomplete `(x, y)` pairs are removed.
 #' @param ... additional arguments passed to [stats::approx()] for
-#'   trapezoidal interpolation
+#'   trapezoidal interpolation.
 #'
 #' @return a numeric value representing the computed area
 #'

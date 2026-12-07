@@ -13,7 +13,7 @@ cutQ(
 )
 }
 \arguments{
-\item{x}{continuous variable}
+\item{x}{continuous variable.}
 
 \item{breaks}{cut points used to create groups. By default, quartiles are
 used. See \code{\link[=quantile]{quantile()}} for details. A single integer specifies
@@ -33,7 +33,7 @@ quantiles themselves are always taken with \code{na.rm = TRUE}; this
 argument decides whether the missing values are dropped from the
 returned factor as well.}
 
-\item{\dots}{optional arguments passed to \code{\link[=cut]{cut()}}}
+\item{\dots}{optional arguments passed to \code{\link[=cut]{cut()}}.}
 }
 \value{
 a factor with one level for each quantile interval, or an integer

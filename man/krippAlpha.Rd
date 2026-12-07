@@ -17,7 +17,7 @@ krippAlpha(
 }
 \arguments{
 \item{x}{a data frame, matrix, or similar wide-format object containing
-ratings (columns = raters, rows = subjects/items)}
+ratings (columns = raters, rows = subjects/items).}
 
 \item{conf.level}{confidence level for bootstrap confidence intervals
 of Krippendorff's alpha. If \code{NA} (default), no bootstrap is computed.}
@@ -46,7 +46,7 @@ If \code{NULL}, levels are inferred from the data.}
 are the raters. If \code{NULL}, all columns are assumed to be raters.}
 
 \item{output}{character string, either \code{"default"} for the estimate
-only, or \code{"extended"} for the full list of results, see Value}
+only, or \code{"extended"} for the full list of results, see Value.}
 
 \item{...}{bootstrap options, passed to \code{\link[lumen:bootCI]{lumen::bootCI()}}: the interval
 type \code{type} (\code{"bca"}, \code{"perc"}, \code{"basic"}, \code{"norm"}), the number of
@@ -58,21 +58,21 @@ if \code{output = "default"} and \code{conf.level = NA}, a numeric
 scalar. If \code{output = "default"} and a confidence interval is requested, a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of Krippendorff's alpha}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of Krippendorff's alpha.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 
 If \code{output = "extended"}, a list with elements:
 \describe{
-\item{\code{est}}{point estimate of Krippendorff's alpha}
-\item{\code{Do}}{observed disagreement}
-\item{\code{De}}{expected disagreement under chance}
-\item{\code{O}}{coincidence matrix}
-\item{\code{nV}}{category totals in coincidence space}
-\item{\code{delta2}}{pairwise distance matrix for the selected metric}
+\item{\code{est}}{point estimate of Krippendorff's alpha.}
+\item{\code{Do}}{observed disagreement.}
+\item{\code{De}}{expected disagreement under chance.}
+\item{\code{O}}{coincidence matrix.}
+\item{\code{nV}}{category totals in coincidence space.}
+\item{\code{delta2}}{pairwise distance matrix for the selected metric.}
 \item{\code{ci}}{named numeric vector with \code{est}, \code{lci}, and
-\code{uci}, or \code{NA} if no interval is requested}
+\code{uci}, or \code{NA} if no interval is requested.}
 }
 }
 \description{

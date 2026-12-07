@@ -19,8 +19,8 @@
 #' the median of the difference between a sample from x and
 #' a sample from y.
 #'
-#' @param x numeric vector
-#' @param y optional numeric vector
+#' @param x numeric vector.
+#' @param y optional numeric vector.
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned. One-sided
 #'   intervals require `conf.level > 0.5`.
@@ -32,7 +32,7 @@
 #'   rank-sum (two-sample) test; or `"boot"`, a bootstrap interval
 #'   (one-sample only). Ignored without `conf.level`.
 #' @param na.rm logical; if `TRUE`, missing values are removed from `x` and
-#'   `y` separately before the computation
+#'   `y` separately before the computation.
 #' @param ... additional arguments for `method = "boot"` (`R`, `type`,
 #'   `parallel`, `ncpus`); an error with `method = "exact"`.
 #'   `type = "stud"` is not available: the bootstrap statistic carries no
@@ -41,9 +41,9 @@
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of the Hodges-Lehmann location}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of the Hodges-Lehmann location.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @details

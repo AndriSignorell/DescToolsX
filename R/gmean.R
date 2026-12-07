@@ -66,9 +66,9 @@
 #' scalar if `conf.level = NA`; otherwise a named numeric vector with
 #' elements:
 #' \describe{
-#'   \item{`est`}{point estimate of the geometric mean}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of the geometric mean.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #' 
 #' @references Snedecor, G. W., Cochran, W. G. Cochran (1989) Statistical

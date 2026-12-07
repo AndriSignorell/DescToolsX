@@ -28,7 +28,7 @@
 #' @name medianX
 #' @aliases medianX medianX.Freq medianX.factor medianX.default
 #' @param x an object for which a method has been defined, or a numeric vector
-#' containing the values whose median is to be computed
+#' containing the values whose median is to be computed.
 #' @param weights a numerical vector of weights the same length as `x`
 #' giving the weights to use for elements of `x`. Only the ratios of the
 #' weights matter (see Details); frequency weights reproduce the median of
@@ -38,9 +38,9 @@
 #' classes. If the median falls into an open-ended class (`-Inf` or `Inf`
 #' as a bound), `NA` is returned with a warning.
 #' @param na.rm a logical value indicating whether `NA` values should be
-#' stripped before the computation proceeds
+#' stripped before the computation proceeds.
 #' @param \dots further arguments passed to [stats::median()] in the
-#' unweighted default method, otherwise unused
+#' unweighted default method, otherwise unused.
 #' @return the unweighted default method returns a length-one object of the
 #' same type as `x`, except when `x` is integer of even length, when the
 #' result will be double. With weights the result is double.

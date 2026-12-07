@@ -14,13 +14,13 @@ addMonths(x, n, ...)
 }
 \arguments{
 \item{x}{a \code{Date} object or an object coercible to one with
-\code{\link[=as.Date]{as.Date()}}}
+\code{\link[=as.Date]{as.Date()}}.}
 
 \item{n}{numeric vector containing finite whole numbers of months or
-missing values}
+missing values.}
 
 \item{\dots}{further arguments passed to \code{\link[=as.Date]{as.Date()}}, such as
-\code{origin}, \code{format}, or \code{tz}}
+\code{origin}, \code{format}, or \code{tz}.}
 }
 \value{
 a vector of class \code{Date} having the length of the longer of

@@ -15,9 +15,9 @@ ccc(
 )
 }
 \arguments{
-\item{x}{a numeric vector}
+\item{x}{a numeric vector.}
 
-\item{y}{a numeric vector of equal length to \code{x}}
+\item{y}{a numeric vector of equal length to \code{x}.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned. With perfect
@@ -34,7 +34,7 @@ method. One of \code{"z-transform"}, \code{"boot"}, or
 \code{"asymptotic"}.}
 
 \item{na.rm}{logical; if \code{TRUE}, incomplete observation pairs are
-removed before computation}
+removed before computation.}
 
 \item{...}{additional arguments controlling the bootstrap procedure.
 Currently \code{R}, \code{parallel} and \code{ncpus} are supported.}
@@ -51,13 +51,13 @@ a named numeric vector containing only \code{est} when
 Additional diagnostics are stored as attributes:
 
 \describe{
-\item{\code{nObs}}{number of observations used}
-\item{\code{scaleShift}}{scale shift parameter}
-\item{\code{locationShift}}{location shift parameter}
-\item{\code{biasCorrection}}{bias correction factor}
-\item{\code{method}}{confidence interval method, if applicable}
-\item{\code{confLevel}}{confidence level, if applicable}
-\item{\code{sides}}{confidence interval type, if applicable}
+\item{\code{nObs}}{number of observations used.}
+\item{\code{scaleShift}}{scale shift parameter.}
+\item{\code{locationShift}}{location shift parameter.}
+\item{\code{biasCorrection}}{bias correction factor.}
+\item{\code{method}}{confidence interval method, if applicable.}
+\item{\code{confLevel}}{confidence level, if applicable.}
+\item{\code{sides}}{confidence interval type, if applicable.}
 }
 }
 \description{

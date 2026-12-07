@@ -71,6 +71,7 @@ reference:
   # data.print -- Specialized print methods
   - print.Desc.Date
   - print.Desc.qq
+  - plot.Desc.Date
   # tables.frequency -- Frequency and percentage tables
   - expFreq
   - freq

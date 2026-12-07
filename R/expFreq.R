@@ -4,7 +4,7 @@
 #' Calculate the expected frequencies of an n-way table assuming independence.
 #' 
 #' 
-#' @param x a table
+#' @param x a table.
 #' @param scale whether expected counts or expected proportions are computed. Must be
 #' `"count"` (default) or `"proportion"`; partial matching is supported.
 #' @details

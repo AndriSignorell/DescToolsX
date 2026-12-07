@@ -21,10 +21,10 @@
 #'   See Details for what each level produces.
 #' @param conf.level numeric, confidence level for all confidence intervals.
 #'   Default is `0.95`.
-#' @param \dots further arguments passed to or from other methods
-#' @param main main title for the plot
-#' @param plotit whether a plot is produced automatically
-#' @param printHeader whether the header is printed
+#' @param \dots further arguments passed to or from other methods.
+#' @param main main title for the plot.
+#' @param plotit whether a plot is produced automatically.
+#' @param printHeader whether the header is printed.
 #'
 #' @name desc.table
 #' @details
@@ -72,6 +72,13 @@
 #' of `y` and `x` is known and ordinal-specific measures
 #' (tau-b and above) are activated automatically when both variables are
 #' `ordered` factors.
+#'
+#' **Empty rows and columns:**
+#'
+#' Rows and columns without observations, such as unused factor levels, are
+#' shown in the table, but left out of all tests and association measures.
+#' A note is printed. If fewer than two rows or columns remain, only the
+#' table is shown.
 #'
 #' @section Plots:
 #' The plot method [pharos::plot.Desc.table()] is part of pharos; its help
@@ -131,7 +138,17 @@ desc.table <- function(x, conf.level = 0.95, prop = NULL,
                        main = NULL, output = NULL, plotit = NULL,
                        ...) {
 
-  ttype <- if (identical(dim(x), c(2L, 2L))) {
+  # Empty rows and columns, e.g. unused factor levels left over by a subset,
+  # stay in the table shown, but have no part in the tests and measures:
+  # their expected counts are 0, and the statistics became NaN or stopped.
+  e  <- .dropEmpty(x)
+  xi <- e$tab
+  
+  hasCells <- all(dim(x) > 0L)
+  testable <- sum(x) > 0 && 
+    if (length(dim(x)) == 1L) length(x) >= 2L else sum(dim(xi) >= 2L) >= 2L
+  
+  ttype <- if (identical(dim(xi), c(2L, 2L))) {
     "t2x2"
   } else if (length(dim(x)) > 2) {
     "tndim"
@@ -141,7 +158,12 @@ desc.table <- function(x, conf.level = 0.95, prop = NULL,
     "trxc"
   }
   
-  r.chisq <- .chisqIndependence(x)
+  # single-row or single-column tables keep the r x c layout, but there is
+  # nothing to test
+  t2x2 <- testable && ttype == "t2x2"
+  trxc <- testable && ttype %in% c("t2x2", "trxc")
+  
+  r.chisq <- if (testable) .chisqIndependence(xi)
   
   res <- list(
     
@@ -149,43 +171,45 @@ desc.table <- function(x, conf.level = 0.95, prop = NULL,
     
     n = sum(x),
     dim = dim(x),
+    nEmpty = e$nEmpty,
+    testable = testable,
     # unique = NULL,
     ttype = ttype,
     conf.level = conf.level,
     chisq.test = r.chisq, 
-    chisq.test.cont = if (ttype == "t2x2") {
-                        .chisqIndependence(x, correct = TRUE)
+    chisq.test.cont = if (t2x2) {
+                        .chisqIndependence(xi, correct = TRUE)
                       } else { NULL },
-    loglik.chisq.test = if (ttype != "tndim") {
-                          suppressWarnings(gTest(x))
+    loglik.chisq.test = if (testable && ttype != "tndim") {
+                          suppressWarnings(gTest(xi))
                         } else { NULL },
-    mh.test = if (ttype %in% c("t2x2", "trxc")) mantelTrendTest(x) else NULL,
-    fisher.test = if (ttype == "t2x2") fisher.test(x) else NULL,
-    mcnemar.test = if (ttype == "t2x2") mcnemar.test(x),
-    or = if (ttype == "t2x2") oddsRatio(x, conf.level = conf.level),
-    relRisk1 = if (ttype == "t2x2") {
-      relRisk(x, conf.level = conf.level, method = "wald", delta = 0)
+    mh.test = if (trxc) mantelTrendTest(xi) else NULL,
+    fisher.test = if (t2x2) fisher.test(xi) else NULL,
+    mcnemar.test = if (t2x2) mcnemar.test(xi),
+    or = if (t2x2) oddsRatio(xi, conf.level = conf.level),
+    relRisk1 = if (t2x2) {
+      relRisk(xi, conf.level = conf.level, method = "wald", delta = 0)
     },
-    relRisk2 = if (ttype == "t2x2") {
-      relRisk(revX(x, margin = 2), conf.level = conf.level, method = "wald", delta = 0)
+    relRisk2 = if (t2x2) {
+      relRisk(revX(xi, margin = 2), conf.level = conf.level, method = "wald", delta = 0)
     },
-    propdiff = if (ttype == "t2x2") {
-      binomDiffCI(x[1,1], sum(x[1,]), x[2,1], sum(x[2,]), 
+    propdiff = if (t2x2) {
+      binomDiffCI(xi[1,1], sum(xi[1,]), xi[2,1], sum(xi[2,]), 
                   conf.level = conf.level, 
                   method = "miettinen-nurminen")
     },
-    relRisk1r = if (ttype == "t2x2") {
-      relRisk(t(x), conf.level = conf.level, method = "wald", 
+    relRisk1r = if (t2x2) {
+      relRisk(t(xi), conf.level = conf.level, method = "wald", 
               delta = 0)
     },
-    relRisk2r = if (ttype == "t2x2") {
-      relRisk(t(revX(x, margin = 1)), conf.level = conf.level, method = "wald", delta = 0)
+    relRisk2r = if (t2x2) {
+      relRisk(t(revX(xi, margin = 1)), conf.level = conf.level, method = "wald", delta = 0)
     },
-    cohenH = if (ttype == "t2x2") {
-      cohenH(x, conf.level = conf.level)
+    cohenH = if (t2x2) {
+      cohenH(xi, conf.level = conf.level)
     },
-    assocs = if (ttype %in% c("t2x2", "trxc")) {
-      .assocsTab(x, conf.level = conf.level)
+    assocs = if (trxc) {
+      .assocsTab(xi, conf.level = conf.level)
     } else {
       NULL
     },
@@ -198,14 +222,16 @@ desc.table <- function(x, conf.level = 0.95, prop = NULL,
     } else if (ttype == "tndim") {
       NULL
     } else {
-      percTable(x, margins=c(1,2), prop=prop %||% "rows", ...)
+      if (hasCells) percTable(x, margins=c(1,2), prop=prop %||% "rows", ...)
     },
     # shown at output = "extended", unless the proportions were chosen
     # explicitly; computed here so that print() can switch the level
-    perctabExt = if (is.null(prop) && ttype %in% c("t2x2", "trxc")) {
+    perctabExt = if (hasCells && is.null(prop) && ttype %in% c("t2x2", "trxc")) {
       percTable(x, margins=c(1,2), prop=c("rows","cols","total"), ...)
     },
-    approx.ok = if (ttype == "tndim") {
+    approx.ok = if (!testable) {
+      TRUE
+    } else if (ttype == "tndim") {
       r.chisq$approx.ok
     } else {
       !(any(r.chisq$expected < 5) && is.finite(r.chisq$parameter))
@@ -255,6 +281,22 @@ print.Desc.table <- function(x, output = NULL, printHeader=TRUE, ...) {
     cat(if (.hasColor()) cli::col_silver(out) else out)
   }
   
+  noteCol <- function(txt) cat(cli::col_cyan(paste0("  Note: ", txt, "\n")))
+  
+  printEmptyNote <- function() {
+    if (x$n == 0)
+      return(noteCol("the table is empty, no tests computed"))
+    k    <- x$nEmpty
+    what <- if (length(x$dim) == 2L) c("row(s)", "column(s)")
+            else paste("level(s) in dimension", seq_along(k))
+    if (any(k > 0))
+      noteCol(paste(paste(paste(k, "empty", what)[k > 0], collapse = ", "),
+                    "ignored in tests and measures"))
+    if (!x$testable)
+      noteCol(if (length(x$dim) == 1L) "fewer than two categories, no tests computed"
+              else "fewer than two non-empty rows or columns, no tests computed")
+  }
+  
   if (x$ttype == "tndim") { # multdim table
     
     if(printHeader)
@@ -268,7 +310,8 @@ print.Desc.table <- function(x, output = NULL, printHeader=TRUE, ...) {
     print(ftable(addmargins(x$tab, c(1, length(x$dim)))))
     cat("\n")
 
-    cat(gettextf(
+    printEmptyNote()
+    if (x$testable) cat(gettextf(
       "%s\n  X-squared = %s, df = %s, p-value = %s",
       x[["chisq.test"]][["method"]],
       fm(x[["chisq.test"]][["statistic"]], digits = 3),
@@ -290,7 +333,7 @@ print.Desc.table <- function(x, output = NULL, printHeader=TRUE, ...) {
           "\n\n",
           sep = ""
       )
-      cat("Pearson's Chi-squared test (1-dim uniform):\n  ",
+      if (x$testable) cat("Pearson's Chi-squared test (1-dim uniform):\n  ",
           .captOut(x$chisq.test)[5], "\n\n",
           sep = ""
       )
@@ -299,6 +342,7 @@ print.Desc.table <- function(x, output = NULL, printHeader=TRUE, ...) {
       }
 
       print(x$perctab)
+      printEmptyNote()
       
     } else { # 2-dim tabl *****
       
@@ -320,11 +364,16 @@ print.Desc.table <- function(x, output = NULL, printHeader=TRUE, ...) {
         )
       
       # 2. data --------------------------------------------
-      print(if (extended) x$perctabExt %||% x$perctab else x$perctab)
+      perctab <- (if (extended) x$perctabExt) %||% x$perctab %||% x$tab
+      print(perctab)
       cat("\n\n")
       
       # 3. inference --------------------------------------------
-      if (x$ttype == "t2x2") {
+      printEmptyNote()
+      
+      if (!x$testable) {
+        # nothing to report
+      } else if (x$ttype == "t2x2") {
         if (extended) {
           cat("Pearson's Chi-squared test:\n  ",
               .captOut(x$chisq.test)[5], "\n",
@@ -426,6 +475,10 @@ print.Desc.table <- function(x, output = NULL, printHeader=TRUE, ...) {
     
   }
   }
+  
+  # an empty table has nothing to draw
+  if (x$n == 0)
+    return(invisible(x))
   
   .plotIfRequested(x)
 }

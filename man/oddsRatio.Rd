@@ -32,7 +32,7 @@ oddsRatio(x, ...)
 \arguments{
 \item{x}{a 2x2 contingency table of finite, non-negative integer counts
 with positive row and column totals, an exposure vector to be
-cross-tabulated with \code{y}, or a binomial \code{\link[stats:glm]{stats::glm()}} object}
+cross-tabulated with \code{y}, or a binomial \code{\link[stats:glm]{stats::glm()}} object.}
 
 \item{...}{further arguments passed to methods. For the default method
 with two vectors, these reach \code{\link[=table]{table()}}, so \code{useNA} can
@@ -63,7 +63,7 @@ computing both the point estimate and the interval, also when only the
 point estimate is requested. The other methods ignore \code{delta} after
 validating it.}
 
-\item{digits}{number of digits used for printing}
+\item{digits}{number of digits used for printing.}
 }
 \value{
 For a contingency table with \code{conf.level = NA} a numeric scalar,
@@ -75,13 +75,13 @@ For a binomial model an object of class \code{"OddsRatio"}, a list with:
 \item{\code{coefficients}}{a data frame with one row per coefficient and
 the columns \code{term}, \code{est} (the exponentiated coefficient),
 \code{logEst} (the coefficient itself), \code{stdError} (on the log
-scale), \code{pValue}, \code{lci} and \code{uci}}
-\item{\code{source}}{\code{"glm"}}
+scale), \code{pValue}, \code{lci} and \code{uci}.}
+\item{\code{source}}{\code{"glm"}.}
 \item{\code{method}, \code{conf.level}, \code{sides}}{as supplied - with
 \code{sides} recording what was computed, which for
-\code{method = "profile"} is always \code{"two.sided"}}
-\item{\code{nObs}}{number of observations used in the fit}
-\item{\code{call}}{the model call}
+\code{method = "profile"} is always \code{"two.sided"}.}
+\item{\code{nObs}}{number of observations used in the fit.}
+\item{\code{call}}{the model call.}
 }
 There is a \code{print} method; the interval bounds are on the odds scale,
 the standard error on the log scale.

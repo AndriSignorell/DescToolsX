@@ -6,7 +6,7 @@
 \arguments{
 \item{x}{either a contingency table, a two-column object
 (matrix, data.frame or list), or a vector of observations
-(together with \code{y})}
+(together with \code{y}).}
 
 \item{y}{optional second vector. If \code{x} is not a vector,
 \code{y} must be \code{NULL}.}
@@ -46,6 +46,11 @@ bounded below and corresponds to an alternative of \code{"greater"}.
 See \link{ConfidenceIntervals}. Frequently there is a classic and
 a bootstrap approach (\code{"classic"}, \code{"boot"}).
 However most measures have their own specific confidence intervals methods.
+
+Rows and columns without observations, such as unused factor levels, do
+not contribute to the measures. If fewer than two rows or columns with
+observations remain, no association is defined and the result is \code{NA}
+(mutual information is 0 then).
 
 Some association measures define additional parameters such as \code{direction},
 \code{base}, or \code{correct}. Those are documented with the respective

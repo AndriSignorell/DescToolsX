@@ -50,7 +50,7 @@
 #'   when only the point estimate is requested. For `method = "use-or"` it is
 #'   passed to the Wald odds-ratio interval only; the estimate and `p2` stay
 #'   uncorrected. `"score"` ignores `delta` after validating it.
-#' @param \dots further arguments passed to [table()] when `y` is supplied
+#' @param \dots further arguments passed to [table()] when `y` is supplied.
 #'
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named numeric
 #'   vector with elements `est`, `lci`, and `uci` for the estimate and bounds.

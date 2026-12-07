@@ -14,7 +14,7 @@ tukeyBiweight(
 )
 }
 \arguments{
-\item{x}{a non-empty numeric vector of data values}
+\item{x}{a non-empty numeric vector of data values.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -36,9 +36,9 @@ other name is an error rather than a silent no-op.}
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of Tukey's biweight mean}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of Tukey's biweight mean.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

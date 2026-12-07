@@ -53,7 +53,7 @@ cross-tabulation. One of \code{"rows"}, \code{"cols"}, \code{"total"}, or
 and all three proportions at \code{output = "extended"}; an explicit
 value is always respected.}
 
-\item{main}{main title for the plot}
+\item{main}{main title for the plot.}
 
 \item{output}{character string controlling the amount of printed output,
 one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default)
@@ -61,11 +61,11 @@ falls back to the level stored in the object when printing, and to
 the option \code{output} (see \code{\link[=setDescToolsXOption]{setDescToolsXOption()}}) in \code{desc()}.
 See Details for what each level produces.}
 
-\item{plotit}{whether a plot is produced automatically}
+\item{plotit}{whether a plot is produced automatically.}
 
-\item{\dots}{further arguments passed to or from other methods}
+\item{\dots}{further arguments passed to or from other methods.}
 
-\item{printHeader}{whether the header is printed}
+\item{printHeader}{whether the header is printed.}
 }
 \value{
 an object of class \code{c("Desc.table", "Desc")}.
@@ -123,6 +123,13 @@ When called via the formula interface \code{desc(y ~ x, data)}, the type
 of \code{y} and \code{x} is known and ordinal-specific measures
 (tau-b and above) are activated automatically when both variables are
 \code{ordered} factors.
+
+\strong{Empty rows and columns:}
+
+Rows and columns without observations, such as unused factor levels, are
+shown in the table, but left out of all tests and association measures.
+A note is printed. If fewer than two rows or columns remain, only the
+table is shown.
 }
 \section{Plots}{
 

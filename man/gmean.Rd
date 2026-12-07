@@ -48,9 +48,9 @@ strictly positive values remain). For \code{gmean()}, a numeric
 scalar if \code{conf.level = NA}; otherwise a named numeric vector with
 elements:
 \describe{
-\item{\code{est}}{point estimate of the geometric mean}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of the geometric mean.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

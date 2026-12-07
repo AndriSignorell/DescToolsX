@@ -7,7 +7,7 @@
 #' @name randolphKappa
 #'
 #' @param x a matrix of size \eqn{N \times m} with subjects in rows and raters
-#'   in columns; cells contain the assigned categories
+#'   in columns; cells contain the assigned categories.
 #' @param levels the categories a rater could have chosen from, or a single
 #'   number giving how many there were. Defaults to `NULL`, i.e. the
 #'   categories actually observed in `x`. See Details.

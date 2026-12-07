@@ -9,14 +9,14 @@
 #' The uncertainty coefficient is computed as \deqn{U(C|R) = \frac{H(X) + H(Y)
 #' - H(XY)}{H(Y)} } and ranges from \verb{[0, 1]}.
 #'
-#' @param x a numeric vector, factor, matrix, or data frame
+#' @param x a numeric vector, factor, matrix, or data frame.
 #' @param y `NULL` (default) or a vector, an ordered factor, matrix or
-#' data frame with compatible dimensions to `x`
+#' data frame with compatible dimensions to `x`.
 #' @param direction direction of calculation, one of `"symmetric"`
 #' (default), `"row"`, or `"column"`. The row direction calculates
 #' U(R|C), and the column direction calculates U(C|R).
 #' @param pZeroCorrection small positive value used to replace zero cells
-#' before taking logarithms
+#' before taking logarithms.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -32,9 +32,9 @@
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{uncertainty coefficient estimate}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{uncertainty coefficient estimate.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @note Based on code from Antti Arppe
@@ -106,10 +106,13 @@ uncertCoef <- function(x, y = NULL,
   if(!is.numeric(x) || anyNA(x) || any(x < 0))
     stop("'x' must contain non-negative counts without missing values.")
 
-  if(any(dim(x) < 2L))
-    # with a single row or column the corresponding entropy is 0 and the
-    # directional coefficient would be 0/0
-    stop("'x' must have at least two rows and two columns.")
+  # empty rows and columns would be filled with pZeroCorrection below
+  x <- .dropEmpty(x)$tab
+
+  # with a single row or column the corresponding entropy is 0 and the
+  # directional coefficient would be 0/0
+  if(.noAssoc(x))
+    return(.naEstimate(conf.level))
 
   # force pZeroCorrection before x is modified below
   pZero <- pZeroCorrection

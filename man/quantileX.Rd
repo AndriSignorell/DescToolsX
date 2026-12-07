@@ -15,17 +15,17 @@ quantileX(
 )
 }
 \arguments{
-\item{x}{a numeric vector}
+\item{x}{a numeric vector.}
 
 \item{probs}{numeric vector of probabilities with values in \eqn{[0,1]};
-\code{NA} is allowed}
+\code{NA} is allowed.}
 
 \item{weights}{an optional numeric vector of non-negative, finite sample
 weights, of the same length as \code{x}. Missing weights are handled like
 missing values in \code{x}.}
 
 \item{na.rm}{logical; if \code{TRUE}, observations with a missing value or a
-missing weight are removed before the computation}
+missing weight are removed before the computation.}
 
 \item{names}{logical; if true, the result has a \code{\link[=names]{names()}} attribute. Set
 to \code{FALSE} for speedup with many \code{probs}.}

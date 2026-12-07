@@ -16,39 +16,39 @@ blandAltmanData(x, ...)
 \item{x}{numeric vector, or a formula \code{y ~ x} with two numeric
 variables: the right-hand side is the reference method (\code{x}), the
 left-hand side the method under comparison (\code{y}), so that the
-differences are \code{lhs - rhs}}
+differences are \code{lhs - rhs}.}
 
-\item{...}{further arguments passed to or from other methods}
+\item{...}{further arguments passed to or from other methods.}
 
-\item{y}{numeric vector}
+\item{y}{numeric vector.}
 
 \item{conf.level}{confidence level for the intervals reported for the
-bias and the limits of agreement}
+bias and the limits of agreement.}
 
 \item{na.rm}{logical; if \code{TRUE}, incomplete observation pairs are
-removed before computation}
+removed before computation.}
 
-\item{formula}{a formula \code{y ~ x} with two numeric variables, see \code{x}}
+\item{formula}{a formula \code{y ~ x} with two numeric variables, see \code{x}.}
 
-\item{data}{optional data frame used with the formula interface}
+\item{data}{optional data frame used with the formula interface.}
 
 \item{subset}{an optional expression specifying a subset of observations,
-evaluated in \code{data} (\code{subset = y > 0}), as in \code{\link[=plot.formula]{plot.formula()}}}
+evaluated in \code{data} (\code{subset = y > 0}), as in \code{\link[=plot.formula]{plot.formula()}}.}
 }
 \value{
 an object of class \code{"BlandAltman"} with components:
 
 \describe{
-\item{\code{mean}}{pairwise means}
-\item{\code{diff}}{pairwise differences (\code{y - x})}
-\item{\code{bias}}{mean difference}
-\item{\code{loaLower}}{lower limit of agreement}
-\item{\code{loaUpper}}{upper limit of agreement}
-\item{\code{biasCI}}{confidence interval for the bias}
-\item{\code{loaLowerCI}}{confidence interval for the lower LoA}
-\item{\code{loaUpperCI}}{confidence interval for the upper LoA}
-\item{\code{nObs}}{number of observations used}
-\item{\code{conf.level}}{the confidence level used}
+\item{\code{mean}}{pairwise means.}
+\item{\code{diff}}{pairwise differences (\code{y - x}).}
+\item{\code{bias}}{mean difference.}
+\item{\code{loaLower}}{lower limit of agreement.}
+\item{\code{loaUpper}}{upper limit of agreement.}
+\item{\code{biasCI}}{confidence interval for the bias.}
+\item{\code{loaLowerCI}}{confidence interval for the lower LoA.}
+\item{\code{loaUpperCI}}{confidence interval for the upper LoA.}
+\item{\code{nObs}}{number of observations used.}
+\item{\code{conf.level}}{the confidence level used.}
 }
 }
 \description{

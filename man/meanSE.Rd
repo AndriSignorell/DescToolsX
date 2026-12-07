@@ -7,7 +7,7 @@
 meanSE(x, sd = NULL, trim = 0, na.rm = FALSE)
 }
 \arguments{
-\item{x}{a non-empty numeric vector of data values}
+\item{x}{a non-empty numeric vector of data values.}
 
 \item{sd}{the standard deviation of \code{x}. If supplied, it is interpreted
 as the population standard deviation. If \code{NULL} (default), the sample

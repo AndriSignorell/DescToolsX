@@ -10,12 +10,12 @@ yeoJohnson(x, lambda, tol = 0.000001)
 yeoJohnsonInv(x, lambda, tol = 0.000001)
 }
 \arguments{
-\item{x}{a numeric vector}
+\item{x}{a numeric vector.}
 
-\item{lambda}{a single numeric transformation parameter}
+\item{lambda}{a single numeric transformation parameter.}
 
 \item{tol}{numeric tolerance for detecting the special cases
-\eqn{\lambda \approx 0} and \eqn{\lambda \approx 2}}
+\eqn{\lambda \approx 0} and \eqn{\lambda \approx 2}.}
 }
 \value{
 a numeric vector of the same length as \code{x}. Names and

@@ -66,7 +66,7 @@
 #' @aliases year isoYear quarter month week day day<- weekday dayOfYear yearWeek yearMonth isWeekend isLeapYear hour minute second now today diffDays360 lastDayOfMonth timezone daysInYear daysInMonth month.ym year.ym
 #' 
 #' @param x a `Date`, `POSIXct`, `POSIXlt`, or `ym` object
-#' to evaluate
+#' to evaluate.
 #' @param fmt format code controlling the output of `month()` and
 #'   `weekday()`.\cr
 #'   For `month()`: `"m"` = integer (default), `"mm"` =
@@ -82,9 +82,9 @@
 #'   currently uses them.
 #' @param stringsAsFactors logical; if `TRUE` (default), character results
 #'   from `month()` and `weekday()` are returned as ordered factors
-#'   whose levels follow calendar order
-#' @param value replacement value for the `day<-` assignment function
-#' @param from,to start and end dates for `diffDays360()`
+#'   whose levels follow calendar order.
+#' @param value replacement value for the `day<-` assignment function.
+#' @param from,to start and end dates for `diffDays360()`.
 #' @param method calculation convention. For `diffDays360()` either
 #'   `"eu"` (European, default) or `"us"` (US); for `week()`
 #'   and `yearWeek()` either `"iso"` (ISO 8601, default) or

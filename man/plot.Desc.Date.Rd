@@ -7,15 +7,15 @@
 \method{plot}{Desc.Date}(x, main = x$meta$main, which = 1, ...)
 }
 \arguments{
-\item{x}{an object of class \code{"Desc.Date"}}
+\item{x}{an object of class \code{"Desc.Date"}.}
 
 \item{main}{main title for the plot; defaults to the title stored in
-\code{x$meta$main}}
+\code{x$meta$main}.}
 
 \item{which}{integer vector selecting the plots to draw: \code{1} (default)
-for the weekdays, \code{2} for the months}
+for the weekdays, \code{2} for the months.}
 
-\item{...}{further arguments passed to \code{\link[pharos:plotBar]{pharos::plotBar()}}}
+\item{...}{further arguments passed to \code{\link[pharos:plotBar]{pharos::plotBar()}}.}
 }
 \value{
 \code{x}, invisibly

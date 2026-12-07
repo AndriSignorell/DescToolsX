@@ -15,16 +15,16 @@
 )
 }
 \arguments{
-\item{x}{an integer vector}
+\item{x}{an integer vector.}
 
 \item{breaks}{either a vector of cut points or a single number giving
-the number of intervals}
+the number of intervals.}
 
 \item{labels}{labels for the levels. The integer-style labels described
 above are used when this is \code{NULL}.}
 
 \item{include.lowest, right, ordered_result, ...}{passed to
-\code{\link[=cut.default]{cut.default()}}}
+\code{\link[=cut.default]{cut.default()}}.}
 }
 \value{
 a factor of the same length as \code{x}

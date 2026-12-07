@@ -87,14 +87,14 @@
 #'
 #' @param x a data.frame containing all the variables to be included in the
 #' table. `NA` inserts a title row containing `varNames` only.
-#' @param groups the grouping variable
+#' @param groups the grouping variable.
 #' @param addLength logical. If set to `TRUE` (default), a row with the
 #' group sizes will be inserted as first row of the table.
-#' @param colNames a vector of column names for the result table
+#' @param colNames a vector of column names for the result table.
 #' @param varNames a vector of variable names to be placed in the first column
-#' instead of the real names
+#' instead of the real names.
 #' @param total logical (default `TRUE`), defines whether the results
-#' should also be displayed for the whole, ungrouped variable
+#' should also be displayed for the whole, ungrouped variable.
 #' @param align the character on whose position the strings will be aligned.
 #' Left alignment can be requested by setting `sep = "\\l"`, right
 #' alignment by `"\\r"` and center alignment by `"\\c"`. Mind the
@@ -120,7 +120,7 @@
 #' reporting the last and `"low"` the first level.
 #'
 #' @param fmt fm codes for absolute, numeric and percentage values, and for
-#' the p-values of the tests
+#' the p-values of the tests.
 #'
 #' @return a character matrix of class `TOne`.
 #'

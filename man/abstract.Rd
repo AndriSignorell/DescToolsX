@@ -17,11 +17,11 @@ abstract(
 \method{print}{Abstract}(x, width = NULL, truncate = NULL, print.gap = 2, ...)
 }
 \arguments{
-\item{x}{a \code{data.frame} to be described}
+\item{x}{a \code{data.frame} to be described.}
 
-\item{sep}{the separator for concatenating the levels of a factor}
+\item{sep}{the separator for concatenating the levels of a factor.}
 
-\item{zeroForm}{a symbol to be used when a variable has zero NAs}
+\item{zeroForm}{a symbol to be used when a variable has zero NAs.}
 
 \item{maxLevels}{integer; maximum number of factor levels to display.
 Default is 5. Set this to \code{Inf} if all levels are needed.}
@@ -35,20 +35,20 @@ width should be truncated. Default is \code{TRUE}.}
 \item{width}{console width. If \code{NULL}, defaults to
 \link[base:options]{options("width")}.}
 
-\item{print.gap}{integer; number of spaces between columns}
+\item{print.gap}{integer; number of spaces between columns.}
 
-\item{...}{further arguments passed to the \code{print} method}
+\item{...}{further arguments passed to the \code{print} method.}
 }
 \value{
 a data frame of class \code{Abstract} with columns:
 
 \describe{
-\item{\code{Nr}}{column number}
-\item{\code{Class}}{column class}
-\item{\code{ColName}}{column name}
-\item{\code{NAs}}{number of missing values}
-\item{\code{Levels}}{factor levels, if applicable}
-\item{\code{Label}}{descriptive column label}
+\item{\code{Nr}}{column number.}
+\item{\code{Class}}{column class.}
+\item{\code{ColName}}{column name.}
+\item{\code{NAs}}{number of missing values.}
+\item{\code{Levels}}{factor levels, if applicable.}
+\item{\code{Label}}{descriptive column label.}
 }
 
 When printing, the \code{Label} column is hidden if no labels are set.

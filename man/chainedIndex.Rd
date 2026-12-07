@@ -17,17 +17,17 @@ chainedIndex(
 )
 }
 \arguments{
-\item{p}{numeric vector of prices, one value per item and period}
+\item{p}{numeric vector of prices, one value per item and period.}
 
-\item{id}{vector identifying the item of each price}
+\item{id}{vector identifying the item of each price.}
 
 \item{period}{vector identifying the period of each price, of any sortable
 type (numeric, Date, factor, ...)}
 
 \item{q}{numeric vector of quantities belonging to \code{p}, or \code{NULL} for the
-unweighted estimators}
+unweighted estimators.}
 
-\item{estimator}{the index formula used for the links, see \code{\link[=priceIndex]{priceIndex()}}}
+\item{estimator}{the index formula used for the links, see \code{\link[=priceIndex]{priceIndex()}}.}
 
 \item{base}{the period in which the index is set to 1. Defaults to the
 first period.}
@@ -39,11 +39,11 @@ value is \code{NA}.}
 \value{
 A data frame with one row per period and the columns
 \describe{
-\item{\code{period}}{the period}
-\item{\code{index}}{the chained index, 1 in the base period}
+\item{\code{period}}{the period.}
+\item{\code{index}}{the chained index, 1 in the base period.}
 \item{\code{link}}{the bilateral index against the previous period, \code{NA} in
-the first period}
-\item{\code{n}}{the number of matched items the link is based on}
+the first period.}
+\item{\code{n}}{the number of matched items the link is based on.}
 }
 }
 \description{

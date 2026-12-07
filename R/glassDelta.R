@@ -5,8 +5,8 @@
 #' standard deviation of the control group only, along with a noncentral-t
 #' based confidence interval and an optional small-sample bias correction.
 #'
-#' @param x numeric vector containing the treatment group
-#' @param y numeric vector containing the control group
+#' @param x numeric vector containing the treatment group.
+#' @param y numeric vector containing the control group.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -16,7 +16,7 @@
 #'
 #' @param useControlSd logical, if `TRUE` (default) the standard
 #'   deviation of the control group `y` is used for standardization,
-#'   otherwise the one of `x`
+#'   otherwise the one of `x`.
 #' @param correct logical, if `TRUE` the exact small-sample bias
 #'   correction (Hedges' correction with \eqn{df = n_C - 1}) is applied.
 #'   Requires at least 3 observations in the standardizing group.
@@ -48,9 +48,9 @@
 #' @return a named numeric vector. If `conf.level = NA`, only
 #' `est` is returned; otherwise the vector has elements:
 #' \describe{
-#'   \item{`est`}{point estimate of Glass' delta}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of Glass' delta.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' In both cases the result carries the attribute `"magnitude"` with

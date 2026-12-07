@@ -16,7 +16,7 @@
 }
 \arguments{
 \item{x}{a dichotomous numeric, integer, factor, character, or logical
-vector}
+vector.}
 
 \item{main}{character string, \code{NULL}, or \code{NA}, defining the main
 title. By default (\code{main = NULL}) the title will
@@ -46,20 +46,20 @@ probabilities for months (January to December). If \code{NULL}
 (default), probabilities proportional to the number of days per month
 in a non-leap year are used.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 }
 \value{
 an object of class \code{c("Desc.Date", "Desc")} with components:
 \describe{
-\item{\code{core}}{time-axis statistics}
+\item{\code{core}}{time-axis statistics.}
 \item{\code{weekday}}{observed and expected weekday counts, standardized
-residuals, and p-value}
+residuals, and p-value.}
 \item{\code{month}}{observed and expected month counts, standardized
-residuals, and p-value}
+residuals, and p-value.}
 \item{\code{sentinel}}{heuristic data-quality diagnostics: \code{flag},
 \code{reason} (character vector of all triggered checks, empty if
-none), \code{lowest}, \code{highest}}
-\item{\code{meta}}{metadata}
+none), \code{lowest}, \code{highest}.}
+\item{\code{meta}}{metadata.}
 }
 }
 \description{

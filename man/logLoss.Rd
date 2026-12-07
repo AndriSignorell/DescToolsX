@@ -11,9 +11,9 @@ logLoss(x, ...)
 }
 \arguments{
 \item{x}{a numeric vector containing predicted probabilities in
-\eqn{[0,1]}}
+\eqn{[0,1]}.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 
 \item{ref}{numeric or logical vector containing the observed binary
 outcomes (0/1), the reference the predictions are scored against.

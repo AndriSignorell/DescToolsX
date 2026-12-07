@@ -14,7 +14,7 @@ kappaM(
 }
 \arguments{
 \item{x}{a \eqn{n \times m}{n x m} matrix or data frame, \eqn{n} subjects
-in rows and \eqn{m} raters in columns}
+in rows and \eqn{m} raters in columns.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -40,9 +40,9 @@ require a complete row per subject.}
 a named numeric vector. If \code{conf.level = NA}, only
 \code{est} is returned; otherwise the vector has elements:
 \describe{
-\item{\code{est}}{point estimate of the selected kappa coefficient}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of the selected kappa coefficient.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

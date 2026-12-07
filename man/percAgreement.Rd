@@ -17,9 +17,9 @@ percAgreement(
 }
 \arguments{
 \item{x}{a confusion matrix or a matrix or data frame of ratings with
-subjects in rows and raters in columns}
+subjects in rows and raters in columns.}
 
-\item{y}{optional second rating vector used to construct a confusion matrix}
+\item{y}{optional second rating vector used to construct a confusion matrix.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -31,13 +31,13 @@ agreement lies in \eqn{[0, 1]}, so the open side is reported at that
 boundary rather than at \eqn{\pm\infty}.}
 
 \item{input}{character string specifying the input format:
-\code{"auto"}, \code{"confusion"}, or \code{"ratings"}}
+\code{"auto"}, \code{"confusion"}, or \code{"ratings"}.}
 
 \item{fpc}{finite population correction, the sampling fraction \eqn{n/N}
-in \eqn{[0, 1)} (default \code{0})}
+in \eqn{[0, 1)} (default \code{0}).}
 
 \item{output}{character string, either \code{"default"} for the estimate
-only, or \code{"extended"} for the full list of results, see Value}
+only, or \code{"extended"} for the full list of results, see Value.}
 
 \item{...}{must be empty. Named arguments are rejected rather than
 silently ignored.}
@@ -46,9 +46,9 @@ silently ignored.}
 if \code{output = "default"} and \code{conf.level = NA}, a numeric
 scalar; otherwise a named numeric vector with elements:
 \describe{
-\item{\code{est}}{proportion of agreement}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{proportion of agreement.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 
 if \code{output = "extended"}, a list with the elements \code{est},

@@ -20,9 +20,9 @@
 #' @name desc.ts
 #' 
 #' @inheritParams desc
-#' @param x a univariate object of class `"ts"`
-#' @param maxLag number of lags used in the Ljung-Box test; defaults to 12
-#' @param digits number of digits used to format numeric values
+#' @param x a univariate object of class `"ts"`.
+#' @param maxLag number of lags used in the Ljung-Box test; defaults to 12.
+#' @param digits number of digits used to format numeric values.
 #'
 #' @details
 #' Stationarity is evaluated using both the Augmented Dickey-Fuller (ADF)

@@ -13,10 +13,10 @@ averagePrecision(x, ...)
 \item{x}{a numeric vector of predicted probabilities or scores.
 Methods for fitted models are provided by the package \pkg{alloy}.}
 
-\item{...}{further arguments passed to methods}
+\item{...}{further arguments passed to methods.}
 
 \item{ref}{numeric vector of observed binary outcomes (0/1), the
-reference the predictions are scored against}
+reference the predictions are scored against.}
 }
 \value{
 A numeric scalar containing the average precision score.

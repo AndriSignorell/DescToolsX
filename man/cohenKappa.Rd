@@ -15,7 +15,7 @@ cohenKappa(
 }
 \arguments{
 \item{x}{a square confusion matrix (or data frame), or a
-categorical vector when \code{y} is provided}
+categorical vector when \code{y} is provided.}
 
 \item{y}{\code{NULL} (default) or a categorical vector with
 compatible dimensions to \code{x}. When supplied,
@@ -32,10 +32,10 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 \item{weighting}{either a character string selecting a built-in weight
 scheme -- \code{"unweighted"} (default), \code{"equal-spacing"}, or
 \code{"fleiss-cohen"} -- or a numeric matrix with the same dimensions
-as \code{x} supplying user-defined weights for each cell}
+as \code{x} supplying user-defined weights for each cell.}
 
 \item{...}{further arguments passed to \code{\link[=table]{table()}} for the
-vector interface, for example \code{useNA}}
+vector interface, for example \code{useNA}.}
 }
 \value{
 if \code{conf.level = NA}, a numeric scalar containing kappa;

@@ -17,10 +17,10 @@ isDateTime(x)
 hasVaryingTime(x, na.rm = FALSE)
 }
 \arguments{
-\item{x}{an object to examine}
+\item{x}{an object to examine.}
 
 \item{na.rm}{logical; if \code{TRUE}, missing values are removed before
-the time components are compared (\code{hasVaryingTime} only)}
+the time components are compared (\code{hasVaryingTime} only).}
 }
 \value{
 for \code{isDate}, \code{isTime}, and \code{isDateTime}, a single logical

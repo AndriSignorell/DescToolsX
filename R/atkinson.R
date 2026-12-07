@@ -3,14 +3,14 @@
 #'
 #' Computes the Atkinson inequality index.
 #'
-#' @param x numeric vector of non-negative values, such as incomes
+#' @param x numeric vector of non-negative values, such as incomes.
 #' @param weights optional frequency weights; either a single non-negative whole
-#'   number or a vector having the same length as `x`
+#'   number or a vector having the same length as `x`.
 #' @param epsilon single non-negative numeric value specifying the inequality
-#'   aversion parameter
-#' @param na.rm logical; whether missing values in `x` are removed
+#'   aversion parameter.
+#' @param na.rm logical; whether missing values in `x` are removed.
 #' @param tol single non-negative numeric value specifying the tolerance for
-#'   treating `epsilon` as equal to one
+#'   treating `epsilon` as equal to one.
 #'
 #' @return a numeric value in the interval \verb{[0, 1]}, or
 #'   `NA_real_` if the index is undefined

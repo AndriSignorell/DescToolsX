@@ -47,7 +47,7 @@
 #' The original internal estimator is accessible as
 #' `DescToolsX:::.huberM`.
 #'
-#' @param x numeric vector of data values
+#' @param x numeric vector of data values.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -75,17 +75,17 @@
 #'   replicated data. The bootstrap resamples observations together with
 #'   their weights.
 #' @param na.rm logical; whether to remove missing values before computation;
-#' default is `FALSE`
+#' default is `FALSE`.
 #' @param ... further arguments passed to the bootstrap engine when
 #'   `method = "boot"`: `R`, `type`, `parallel`,
-#'   and `ncpus`; see Details
+#'   and `ncpus`; see Details.
 #'
 #' @return if `conf.level = NA`, a numeric scalar. Otherwise a named
 #' numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{location estimate from Huber's M-estimator}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{location estimate from Huber's M-estimator.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @note Adapted from code by Martin Maechler to conform to package standards

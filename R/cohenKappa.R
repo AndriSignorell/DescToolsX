@@ -35,7 +35,7 @@
 #' 4.1), matching [ccc()]. 
 #'
 #' @param x        a square confusion matrix (or data frame), or a
-#'   categorical vector when `y` is provided
+#'   categorical vector when `y` is provided.
 #' @param y        `NULL` (default) or a categorical vector with
 #'   compatible dimensions to `x`. When supplied,
 #'   `table(x, y, \dots)` is computed. The vector interface is
@@ -43,7 +43,7 @@
 #' @param weighting  either a character string selecting a built-in weight
 #'   scheme -- `"unweighted"` (default), `"equal-spacing"`, or
 #'   `"fleiss-cohen"` -- or a numeric matrix with the same dimensions
-#'   as `x` supplying user-defined weights for each cell
+#'   as `x` supplying user-defined weights for each cell.
 #'   
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -52,7 +52,7 @@
 #'   `"right"`). See [ConfidenceIntervals()].
 #'   
 #' @param ...      further arguments passed to [table()] for the
-#'   vector interface, for example `useNA`
+#'   vector interface, for example `useNA`.
 #'
 #' @return if `conf.level = NA`, a numeric scalar containing kappa;
 #' otherwise a named numeric vector with elements:

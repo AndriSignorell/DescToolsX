@@ -15,7 +15,7 @@
 #' Hampel considers values outside of median +/- 3 * (median absolute
 #' deviation) to be outliers.
 #' 
-#' @param x a non-empty numeric vector of data values
+#' @param x a non-empty numeric vector of data values.
 #' @param method the method to be used. So far Tukey's boxplot and Hampel's
 #' rule are implemented.
 #' @param output character string, one of `"value"` (default) or

@@ -23,7 +23,7 @@
 #' @name extremes
 #' @aliases large small highLow
 #' 
-#' @param x a numeric vector
+#' @param x a numeric vector.
 #' @param k a positive integer defining how many extreme values are returned.
 #' Default is `k = 5`. If `k > length(x)`, all values will be
 #' returned. 
@@ -35,15 +35,15 @@
 #' missing values in the data are put last; if `FALSE`, they are put
 #' first; if `NA`, they are removed.
 #' @param nLow number of smallest values included in the formatted output;
-#' defaults to 5
+#' defaults to 5.
 #' @param nHigh number of largest values included in the formatted output;
-#' defaults to `nLow`
+#' defaults to `nLow`.
 #' 
 #' @return for `large()` and `small()`, a vector of extreme values
 #' when `unique = FALSE`, otherwise a list with components:
 #' \describe{
-#'   \item{`value`}{extreme values}
-#'   \item{`frequency`}{corresponding frequencies}
+#'   \item{`value`}{extreme values.}
+#'   \item{`frequency`}{corresponding frequencies.}
 #' }
 #' `highLow()` returns a character scalar containing formatted lowest and
 #' highest values with frequencies.

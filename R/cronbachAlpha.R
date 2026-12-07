@@ -31,7 +31,7 @@
 #' the variances undefined and are rejected with an error.
 #'
 #' @param x a \eqn{n \times m} matrix or data frame with item responses,
-#' \eqn{n} subjects (in rows) and \eqn{m} items (in columns)
+#' \eqn{n} subjects (in rows) and \eqn{m} items (in columns).
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
 #' @param sides character string specifying the sidedness of the confidence
@@ -39,10 +39,10 @@
 #'   `"right"`). See [ConfidenceIntervals()].
 #'
 #' @param na.rm logical; if `TRUE`, incomplete cases are removed before
-#' the computation proceeds
+#' the computation proceeds.
 #' @param output character string, either `"default"` for alpha of all
 #' items, or `"extended"` to additionally calculate alpha with each item
-#' left out
+#' left out.
 #'
 #' @return a named numeric vector, or a list when
 #' `output = "extended"`.
@@ -61,7 +61,7 @@
 #' If `output = "extended"`, a list with the components:
 #'
 #' \describe{
-#'   \item{`unconditional`}{alpha for the full set of items, as above}
+#'   \item{`unconditional`}{alpha for the full set of items, as above.}
 #'   \item{`conditional`}{a data frame with one row per item, giving the
 #'     alpha that would be realized if that item were excluded. `NULL`
 #'     when `x` has fewer than 3 items, since dropping one would leave

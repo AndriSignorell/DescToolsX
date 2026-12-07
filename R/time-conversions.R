@@ -11,7 +11,7 @@
 #' 
 #' @param x date-time object for `hmsToMin()`, vector of times in
 #' h:m:s format for `hmsToSec()`, or numeric vector of seconds for
-#' `secToHms()`
+#' `secToHms()`.
 #' @param digits number of decimal places for seconds, an integer from 0
 #'   to 15, or `NULL`. The default uses zero places if all non-missing values
 #'   have negligible fractional parts, otherwise two. Positive values round
@@ -19,9 +19,9 @@
 #'   compatibility, `digits = 0` discards fractions using [floor()].
 #' @return depending on the function:
 #' \describe{
-#'   \item{`hmsToMin()`}{numeric vector of times in minutes}
-#'   \item{`hmsToSec()`}{numeric vector of times in seconds}
-#'   \item{`secToHms()`}{character vector of times in h:m:s format}
+#'   \item{`hmsToMin()`}{numeric vector of times in minutes.}
+#'   \item{`hmsToSec()`}{numeric vector of times in seconds.}
+#'   \item{`secToHms()`}{character vector of times in h:m:s format.}
 #' }
 #'
 #' Missing seconds produce `NA_character_`; infinite values are rejected.

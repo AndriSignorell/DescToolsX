@@ -6,7 +6,7 @@
 #' It belongs to the class of Generalized Entropy measures
 #' with parameter \eqn{\alpha = 1}.
 #'
-#' @param x numeric vector of non-negative values, such as incomes
+#' @param x numeric vector of non-negative values, such as incomes.
 #' @param weights optional frequency weights. Each element of `x`
 #'   is replicated `weights` times. Must be a vector of non-negative
 #'   integers of the same length as `x`.

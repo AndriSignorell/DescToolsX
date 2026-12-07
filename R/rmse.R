@@ -6,7 +6,7 @@
 #'
 #' @param x a numeric vector of predicted values.
 #'   Methods for fitted models are provided by the package \pkg{alloy}.
-#' @param ... additional arguments passed to methods
+#' @param ... additional arguments passed to methods.
 #'
 #' @return a numeric scalar containing the RMSE
 #'
@@ -36,8 +36,8 @@ rmse <- function(x, ...) {
 
 
 #' @rdname rmse
-#' @param ref numeric vector of reference (true) values
-#' @param na.rm logical; whether to remove missing values
+#' @param ref numeric vector of reference (true) values.
+#' @param na.rm logical; whether to remove missing values.
 #' @export
 rmse.default <- function(x, ref, na.rm = FALSE, ...) {
   

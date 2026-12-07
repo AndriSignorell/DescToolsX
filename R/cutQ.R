@@ -13,7 +13,7 @@
 #' be fewer generated factor levels than the specified number of quantile
 #' intervals.
 #' 
-#' @param x continuous variable
+#' @param x continuous variable.
 #' @param breaks cut points used to create groups. By default, quartiles are
 #' used. See [quantile()] for details. A single integer specifies
 #' the intended number of groups; for example, `breaks = 10` creates
@@ -29,7 +29,7 @@
 #' quantiles themselves are always taken with `na.rm = TRUE`; this
 #' argument decides whether the missing values are dropped from the
 #' returned factor as well.
-#' @param \dots optional arguments passed to [cut()]
+#' @param \dots optional arguments passed to [cut()].
 #' @return a factor with one level for each quantile interval, or an integer
 #' vector when `labels = FALSE`
 #' @note Based on code by Gregory R. Warnes, adapted to conform to package standards.

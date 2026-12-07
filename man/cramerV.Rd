@@ -17,7 +17,7 @@ cramerV(
 \arguments{
 \item{x}{either a contingency table, a two-column object
 (matrix, data.frame or list), or a vector of observations
-(together with \code{y})}
+(together with \code{y}).}
 
 \item{y}{optional second vector. If \code{x} is not a vector,
 \code{y} must be \code{NULL}.}
@@ -32,10 +32,10 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 \item{method}{character string specifying the confidence interval method:
 \code{"ncchisq"} (default, using the noncentral chi-squared distribution),
 \code{"ncchisq-adj"}, \code{"fisher"} (using fisher z transformation),
-or \code{"fisher-adj"} (using the Fisher z transformation and bias correction)}
+or \code{"fisher-adj"} (using the Fisher z transformation and bias correction).}
 
 \item{correct}{logical; whether to apply the bias correction of Bergsma
-(2013); defaults to \code{FALSE}}
+(2013); defaults to \code{FALSE}.}
 
 \item{...}{further arguments, passed on to
 \code{\link[=normalizeToConfusion]{normalizeToConfusion()}} and \code{\link[=table]{table()}} for building
@@ -63,6 +63,10 @@ estimate \emph{and} to the interval: both are put through the same
 transformation of the chi-squared statistic, so estimate and bounds
 always live on the same scale. Formerly the two noncentral chi-squared
 methods returned an uncorrected interval around a corrected estimate.
+
+Empty rows and columns, such as unused factor levels, are ignored. If
+fewer than two rows or columns remain, the association is not defined and
+the result is \code{NA}.
 
 All four methods are analytical; there is no bootstrap here, and none is
 needed - unlike \link{contCoef}, where no generally accepted analytical

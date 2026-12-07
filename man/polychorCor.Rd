@@ -15,7 +15,7 @@ polychorCor(
 )
 }
 \arguments{
-\item{x}{a contingency table or an ordinal vector}
+\item{x}{a contingency table or an ordinal vector.}
 
 \item{y}{optional second ordinal vector. If supplied, a contingency table
 is constructed via \verb{table(x, y, \\dots)}.}
@@ -26,10 +26,10 @@ is constructed via \verb{table(x, y, \\dots)}.}
 \item{\code{"ml"}}{full maximum likelihood estimation}
 }}
 
-\item{control}{a list of control parameters passed to \code{\link[stats:optim]{stats::optim()}}}
+\item{control}{a list of control parameters passed to \code{\link[stats:optim]{stats::optim()}}.}
 
 \item{maxCor}{numeric; maximum absolute correlation allowed (default
-\code{0.9999}) to avoid numerical issues near the boundary}
+\code{0.9999}) to avoid numerical issues near the boundary.}
 
 \item{output}{character string, either \code{"default"} for the correlation
 only, or \code{"extended"} for the full set of estimates with standard
@@ -38,25 +38,25 @@ ml estimation, so it is an error to combine it with
 \code{estimator = "two-step"}.}
 
 \item{...}{further arguments passed to \code{\link[=table]{table()}} when \code{y}
-is supplied, for example \code{useNA}}
+is supplied, for example \code{useNA}.}
 }
 \value{
 if \code{output = "default"}, a numeric value giving the estimated correlation.
 
 If \code{output = "extended"}, a list with components:
 \describe{
-\item{\code{type}}{type of correlation}
-\item{\code{rho}}{estimated polychoric correlation}
-\item{\code{rowCuts}}{estimated row thresholds}
-\item{\code{colCuts}}{estimated column thresholds}
+\item{\code{type}}{type of correlation.}
+\item{\code{rho}}{estimated polychoric correlation.}
+\item{\code{rowCuts}}{estimated row thresholds.}
+\item{\code{colCuts}}{estimated column thresholds.}
 \item{\code{var}}{variance-covariance matrix of the estimates, on the
 scale of \code{rho} and the thresholds. The optimiser works on
 \code{atanh(rho)}, so the leading row and column are transformed
 back with the delta method, factor \eqn{(1 - \rho^2)}.}
-\item{\code{n}}{total sample size}
-\item{\code{chisq}}{likelihood-ratio test statistic}
-\item{\code{df}}{degrees of freedom}
-\item{\code{estimator}}{estimation method actually used}
+\item{\code{n}}{total sample size.}
+\item{\code{chisq}}{likelihood-ratio test statistic.}
+\item{\code{df}}{degrees of freedom.}
+\item{\code{estimator}}{estimation method actually used.}
 }
 The returned object has class \code{"Polychor"}.
 }

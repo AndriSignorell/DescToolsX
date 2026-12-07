@@ -5,7 +5,7 @@
 #' on a contingency table. Both a two-step estimator and full maximum
 #' likelihood (ml) estimation are supported.
 #'
-#' @param x a contingency table or an ordinal vector
+#' @param x a contingency table or an ordinal vector.
 #' @param y optional second ordinal vector. If supplied, a contingency table
 #'   is constructed via `table(x, y, \dots)`.
 #' @param estimator character string specifying the estimation method:
@@ -13,16 +13,16 @@
 #'     \item{`"two-step"`}{two-step estimator (default, fast)}
 #'     \item{`"ml"`}{full maximum likelihood estimation}
 #'   }
-#' @param control a list of control parameters passed to [stats::optim()]
+#' @param control a list of control parameters passed to [stats::optim()].
 #' @param maxCor numeric; maximum absolute correlation allowed (default
-#'   `0.9999`) to avoid numerical issues near the boundary
+#'   `0.9999`) to avoid numerical issues near the boundary.
 #' @param output character string, either `"default"` for the correlation
 #'   only, or `"extended"` for the full set of estimates with standard
 #'   errors computed via the Hessian matrix. The latter requires
 #'   ml estimation, so it is an error to combine it with
 #'   `estimator = "two-step"`.
 #' @param ... further arguments passed to [table()] when `y`
-#'   is supplied, for example `useNA`
+#'   is supplied, for example `useNA`.
 #'
 #' @details
 #' The polychoric correlation estimates the correlation between two latent
@@ -48,18 +48,18 @@
 #'
 #' If `output = "extended"`, a list with components:
 #' \describe{
-#'   \item{`type`}{type of correlation}
-#'   \item{`rho`}{estimated polychoric correlation}
-#'   \item{`rowCuts`}{estimated row thresholds}
-#'   \item{`colCuts`}{estimated column thresholds}
+#'   \item{`type`}{type of correlation.}
+#'   \item{`rho`}{estimated polychoric correlation.}
+#'   \item{`rowCuts`}{estimated row thresholds.}
+#'   \item{`colCuts`}{estimated column thresholds.}
 #'   \item{`var`}{variance-covariance matrix of the estimates, on the
 #'     scale of `rho` and the thresholds. The optimiser works on
 #'     `atanh(rho)`, so the leading row and column are transformed
 #'     back with the delta method, factor \eqn{(1 - \rho^2)}.}
-#'   \item{`n`}{total sample size}
-#'   \item{`chisq`}{likelihood-ratio test statistic}
-#'   \item{`df`}{degrees of freedom}
-#'   \item{`estimator`}{estimation method actually used}
+#'   \item{`n`}{total sample size.}
+#'   \item{`chisq`}{likelihood-ratio test statistic.}
+#'   \item{`df`}{degrees of freedom.}
+#'   \item{`estimator`}{estimation method actually used.}
 #' }
 #' The returned object has class `"Polychor"`.
 #'

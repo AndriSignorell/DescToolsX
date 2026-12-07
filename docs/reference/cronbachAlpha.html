@@ -23,7 +23,7 @@ item-specific variance. This reduces to Kuder-Richardson formula 20
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,8 +72,8 @@ item-specific variance. This reduces to Kuder-Richardson formula 20
 <span>  <span class="va">x</span>,</span>
 <span>  conf.level <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  sides <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"two.sided"</span>, <span class="st">"left"</span>, <span class="st">"right"</span><span class="op">)</span>,</span>
-<span>  returnConditional <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  output <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"default"</span>, <span class="st">"extended"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -83,7 +83,7 @@ item-specific variance. This reduces to Kuder-Richardson formula 20
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a \(n \times m\) matrix or data frame with item responses,
-\(n\) subjects (in rows) and \(m\) items (in columns)</p></dd>
+\(n\) subjects (in rows) and \(m\) items (in columns).</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
@@ -97,20 +97,21 @@ interval (one of <code>"two.sided"</code> (default), <code>"left"</code> or
 <code>"right"</code>). See <code><a href="ConfidenceIntervals.html">ConfidenceIntervals()</a></code>.</p></dd>
 
 
-<dt id="arg-returnconditional">returnConditional<a class="anchor" aria-label="anchor" href="#arg-returnconditional"></a></dt>
-<dd><p>logical; if <code>TRUE</code>, alpha is additionally
-calculated for the dataset with each item left out</p></dd>
-
-
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
 <dd><p>logical; if <code>TRUE</code>, incomplete cases are removed before
-the computation proceeds</p></dd>
+the computation proceeds.</p></dd>
+
+
+<dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
+<dd><p>character string, either <code>"default"</code> for alpha of all
+items, or <code>"extended"</code> to additionally calculate alpha with each item
+left out.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>a named numeric vector, or a list when
-<code>returnConditional = TRUE</code>.</p>
+<code>output = "extended"</code>.</p>
 <p>If <code>na.rm = FALSE</code> and <code>x</code> contains missing values, the same
 structure is returned with <code>NA_real_</code> throughout.</p>
 <p>If <code>conf.level = NA</code>, the numeric vector contains only <code>est</code>;
@@ -124,9 +125,9 @@ otherwise it has elements:</p><dl><dt><code>est</code></dt>
 <dd><p>upper confidence interval bound.</p></dd>
 
 
-</dl><p>If <code>returnConditional = TRUE</code>, a list with the components:</p>
+</dl><p>If <code>output = "extended"</code>, a list with the components:</p>
 <dl><dt><code>unconditional</code></dt>
-<dd><p>alpha for the full set of items, as above</p></dd>
+<dd><p>alpha for the full set of items, as above.</p></dd>
 
 <dt><code>conditional</code></dt>
 <dd><p>a data frame with one row per item, giving the
@@ -206,7 +207,7 @@ Kuder-Richardson reliability coefficient twenty.
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.4029851 -0.1799176  0.7377321 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># the conditional table is labelled with the column names of x</span></span></span>
-<span class="r-in"><span><span class="fu">cronbachAlpha</span><span class="op">(</span><span class="va">tmp</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, returnConditional <span class="op">=</span> <span class="cn">TRUE</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">cronbachAlpha</span><span class="op">(</span><span class="va">tmp</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, output <span class="op">=</span> <span class="st">"extended"</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $unconditional</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        est        lci        uci </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.4029851 -0.1799176  0.7377321 </span>
@@ -220,7 +221,7 @@ Kuder-Richardson reliability coefficient twenty.
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># fewer than 3 items: the conditional component is NULL</span></span></span>
-<span class="r-in"><span><span class="fu">cronbachAlpha</span><span class="op">(</span><span class="va">tmp</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, returnConditional <span class="op">=</span> <span class="cn">TRUE</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">cronbachAlpha</span><span class="op">(</span><span class="va">tmp</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span>, output <span class="op">=</span> <span class="st">"extended"</span>, conf.level <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $unconditional</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         est         lci         uci </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -0.04678363 -1.64464747  0.58567031 </span>

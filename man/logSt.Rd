@@ -10,20 +10,20 @@ logSt(x, base = 10, calib = x, threshold = NULL, mult = 1)
 logStInv(x, base = NULL, threshold = NULL)
 }
 \arguments{
-\item{x}{a vector or matrix of data to transform}
+\item{x}{a vector or matrix of data to transform.}
 
 \item{base}{a positive or complex number: the base with respect to which
 logarithms are computed. Defaults to 10. Use \code{base = exp(1)} for natural log.}
 
 \item{calib}{a vector or matrix of data used to calibrate the
-transformation and determine the required constant \eqn{c}}
+transformation and determine the required constant \eqn{c}.}
 
 \item{threshold}{constant \eqn{c} that determines the transformation. The
 inverse function \code{logStInv} will look for an attribute named
 \code{"threshold"} if the argument is set to \code{NULL}.}
 
 \item{mult}{a tuning constant affecting the transformation of small values,
-as described in Details}
+as described in Details.}
 }
 \value{
 the transformed data. The value \eqn{c} used for the transformation

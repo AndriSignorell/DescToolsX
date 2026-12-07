@@ -21,9 +21,9 @@ would strip a \code{ts} of its frequency and cycle positions.}
 \item{estimator}{method to be used in calculating lambda. Can be either
 \code{"guerrero"} (default) or \code{"loglik"}.}
 
-\item{lower}{lower limit for possible lambda values; defaults to -1}
+\item{lower}{lower limit for possible lambda values; defaults to -1.}
 
-\item{upper}{upper limit for possible lambda values; defaults to 2}
+\item{upper}{upper limit for possible lambda values; defaults to 2.}
 
 \item{nonseasonalLength}{number of observations per subseries used by the
 \code{"guerrero"} method for non-seasonal data, default is 2. Must be a

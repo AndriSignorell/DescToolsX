@@ -15,12 +15,12 @@
 }
 \arguments{
 \item{x}{a numeric variable for \code{.descNQ()}, or an object of class
-\code{"Desc.nq"} for the print and plot methods}
+\code{"Desc.nq"} for the print and plot methods.}
 
-\item{digits}{currently unused}
+\item{digits}{currently unused.}
 
 \item{output}{accepted for consistency with the other descriptions, see
-\code{\link[=desc]{desc()}}; this one has a single level}
+\code{\link[=desc]{desc()}}; this one has a single level.}
 
 \item{\dots}{further arguments. In \code{.descNQ()} unused, in \code{print()}
 passed to \code{\link[bedrock:printCharMatrix]{bedrock::printCharMatrix()}}. In \code{plot()} they are passed on
@@ -28,21 +28,21 @@ to the plot function selected by \code{which} (see section \strong{Plots}, where
 each function is linked) and go unchanged to \emph{every} selected plot.}
 
 \item{main}{main title for the plot; defaults to the title stored in
-\code{x$meta$main}}
+\code{x$meta$main}.}
 
 \item{which}{integer vector selecting the plots to draw, one plot per
 element, see section \strong{Plots}. Default \code{1}.}
 
-\item{g}{a categorical grouping variable (factor or coercible to factor)}
+\item{g}{a categorical grouping variable (factor or coercible to factor).}
 }
 \value{
 \code{.descNQ()} returns an object of class \code{c("Desc.nq", "Desc")}
 with components:
 \describe{
-\item{\code{tab}}{group-wise summary table}
-\item{\code{test}}{result of the Kruskal-Wallis test}
-\item{\code{vtest}}{result of Levene's test}
-\item{\code{eta}}{effect size}
+\item{\code{tab}}{group-wise summary table.}
+\item{\code{test}}{result of the Kruskal-Wallis test.}
+\item{\code{vtest}}{result of Levene's test.}
+\item{\code{eta}}{effect size.}
 }
 The plot method returns \code{x} invisibly.
 }

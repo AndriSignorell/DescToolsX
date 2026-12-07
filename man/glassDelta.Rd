@@ -15,9 +15,9 @@ glassDelta(
 )
 }
 \arguments{
-\item{x}{numeric vector containing the treatment group}
+\item{x}{numeric vector containing the treatment group.}
 
-\item{y}{numeric vector containing the control group}
+\item{y}{numeric vector containing the control group.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -28,7 +28,7 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 
 \item{useControlSd}{logical, if \code{TRUE} (default) the standard
 deviation of the control group \code{y} is used for standardization,
-otherwise the one of \code{x}}
+otherwise the one of \code{x}.}
 
 \item{correct}{logical, if \code{TRUE} the exact small-sample bias
 correction (Hedges' correction with \eqn{df = n_C - 1}) is applied.
@@ -43,9 +43,9 @@ values, \code{NA} is returned.}
 a named numeric vector. If \code{conf.level = NA}, only
 \code{est} is returned; otherwise the vector has elements:
 \describe{
-\item{\code{est}}{point estimate of Glass' delta}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of Glass' delta.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 
 In both cases the result carries the attribute \code{"magnitude"} with

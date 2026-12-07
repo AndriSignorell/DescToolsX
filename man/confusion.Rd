@@ -35,14 +35,14 @@ specificity(x, ...)
 \strong{predictions in the rows and references in the columns}
 }}
 
-\item{\dots}{further arguments passed to specific methods}
+\item{\dots}{further arguments passed to specific methods.}
 
 \item{pos}{optional character specifying the positive class (binary
 classification only). If \code{NULL}, the second level is used and
 a message is issued.}
 
 \item{conf.level}{confidence level for the accuracy interval; defaults
-to 0.95}
+to 0.95.}
 
 \item{ref}{optional reference (true labels). Required for the default
 method.}
@@ -52,25 +52,25 @@ reference are removed before computation. With the default \code{FALSE}
 such pairs make all statistics \code{NA}; the table of the complete pairs
 is still returned.}
 
-\item{digits}{integer; number of decimal places for printing}
+\item{digits}{integer; number of decimal places for printing.}
 
-\item{main}{character string specifying the plot title}
+\item{main}{character string specifying the plot title.}
 }
 \value{
 \code{confusion()} returns an object of class \code{"Confusion"} containing:
 \describe{
-\item{\code{table}}{confusion matrix}
-\item{\code{pos}}{positive class (binary only, else \code{NULL})}
-\item{\code{diag}}{number of correct predictions}
-\item{\code{n}}{total number of observations}
-\item{\code{acc}, \code{accLci}, \code{accUci}}{accuracy and CI}
-\item{\code{conf.level}}{confidence level used for the accuracy CI}
-\item{\code{nir}}{no-information rate}
+\item{\code{table}}{confusion matrix.}
+\item{\code{pos}}{positive class (binary only, else \code{NULL}).}
+\item{\code{diag}}{number of correct predictions.}
+\item{\code{n}}{total number of observations.}
+\item{\code{acc}, \code{accLci}, \code{accUci}}{accuracy and CI.}
+\item{\code{conf.level}}{confidence level used for the accuracy CI.}
+\item{\code{nir}}{no-information rate.}
 \item{\code{accPValue}}{p-value for accuracy greater than the
-no-information rate}
-\item{\code{kappa}}{Cohen's kappa}
-\item{\code{mcnemarPValue}}{McNemar test p-value}
-\item{\code{byclass}}{matrix of class-wise metrics}
+no-information rate.}
+\item{\code{kappa}}{Cohen's kappa.}
+\item{\code{mcnemarPValue}}{McNemar test p-value.}
+\item{\code{byclass}}{matrix of class-wise metrics.}
 }
 
 \code{sensitivity()} and \code{specificity()} return a named numeric vector containing

@@ -129,3 +129,20 @@ test_that("a degenerate table gives NA rather than a number", {
   expect_true(is.na(tschuprowT(matrix(c(4, 6), ncol = 1))))
   
 })
+
+
+test_that("tschuprowT ignores empty rows and columns", {
+  m  <- rbind(c(3, 4, 5), c(2, 2, 1))
+  m0 <- as.table(cbind(rbind(m, 0), 0))
+  expect_equal(tschuprowT(m0), tschuprowT(as.table(m)))
+  # unused levels of two factors
+  a <- factor(c("x", "y", "x", "y", "x"), levels = c("x", "y", "z"))
+  b <- factor(c("u", "v", "v", "u", "u"))
+  expect_equal(tschuprowT(a, b), tschuprowT(droplevels(a), b))
+})
+
+test_that("tschuprowT is NA when fewer than two rows or columns are left", {
+  for (z in list(rbind(c(3, 4, 5)), cbind(c(3, 4)),
+                 rbind(c(0, 0), c(3, 4)), cbind(c(3, 4), c(0, 0))))
+    expect_identical(tschuprowT(as.table(z)), NA_real_)
+})

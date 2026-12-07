@@ -8,7 +8,7 @@
 #' indicate stronger concentration.
 #'
 #' @param x numeric vector of non-negative values, such as market shares or
-#' frequencies
+#' frequencies.
 #' @param weights optional frequency weights. Each element of `x`
 #'   is replicated `weights` times.
 #' @param na.rm logical. If `TRUE`, missing values are removed.

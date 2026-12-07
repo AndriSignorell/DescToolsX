@@ -59,14 +59,14 @@
 #' algorithm carries its correct number 2; `5` still selects it, so results
 #' of existing calls do not change.
 #'
-#' @param x a numeric vector
+#' @param x a numeric vector.
 #' @param weights an optional numeric vector of non-negative, finite sample
 #'   weights, of the same length as `x`. Missing weights are handled like
 #'   missing values in `x`.
 #' @param probs numeric vector of probabilities with values in \eqn{[0,1]};
-#'   `NA` is allowed
+#'   `NA` is allowed.
 #' @param na.rm logical; if `TRUE`, observations with a missing value or a
-#'   missing weight are removed before the computation
+#'   missing weight are removed before the computation.
 #' @param names logical; if true, the result has a [names()] attribute. Set
 #'   to `FALSE` for speedup with many `probs`.
 #' @param type selects the quantile algorithm. Without weights one of the

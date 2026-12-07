@@ -19,9 +19,9 @@
 #'
 #' @param x a numeric vector. Must contain strictly positive values
 #'   (except `NA`s).
-#' @param lambda a single numeric transformation parameter
+#' @param lambda a single numeric transformation parameter.
 #' @param tol numeric tolerance for detecting the special case
-#'   \eqn{\lambda \approx 0}
+#'   \eqn{\lambda \approx 0}.
 #'
 #' @return a numeric vector of the same length as `x`. An input
 #'   consisting only of `NA` is an error.

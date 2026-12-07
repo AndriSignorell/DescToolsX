@@ -8,7 +8,7 @@
 #' a two-dimensional contingency table.
 #'
 #' @param x a vector of categorical data (then `y` must be given) or a
-#'   two-dimensional contingency table (matrix or `table`)
+#'   two-dimensional contingency table (matrix or `table`).
 #' @param y optional second categorical vector. If provided, a contingency
 #'   table is constructed from `x` and `y`.
 #' @param correct logical; if `TRUE`, applies a bias correction
@@ -33,6 +33,10 @@
 #' \eqn{\tilde\phi^2 = \max(0, \phi^2 - (r-1)(c-1)/(n-1))} and the dimensions
 #' by \eqn{\tilde r = r - (r-1)^2/(n-1)} and
 #' \eqn{\tilde c = c - (c-1)^2/(n-1)}.
+#'
+#' Empty rows and columns, such as unused factor levels, are ignored. If
+#' fewer than two rows or columns remain, the association is not defined and
+#' the result is `NA`.
 #'
 #' For a 2x2 table T coincides with Cramer's V and with the absolute value of
 #' the phi coefficient; the sign of the association is not reported.
@@ -93,6 +97,9 @@ tschuprowT <- function(x, y = NULL, correct = FALSE, ...){
   n <- sum(x)
   if(n < 2)
     stop("The table must contain at least 2 observations.")
+
+  # empty rows and columns have expected counts of 0, see cramerV()
+  x <- .dropEmpty(x)$tab
 
   d <- dim(x)
   df <- prod(d - 1L)

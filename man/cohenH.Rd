@@ -14,10 +14,10 @@ cohenH(
 }
 \arguments{
 \item{x}{a 2x2 contingency table or matrix, or a categorical vector
-when \code{y} is supplied}
+when \code{y} is supplied.}
 
 \item{y}{an optional second variable used together with \code{x}
-to create a contingency table via \code{table(x, y, ...)}}
+to create a contingency table via \code{table(x, y, ...)}.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -29,7 +29,7 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 two-sided interval is clamped to that range. One-sided intervals
 require \code{conf.level > 0.5}.}
 
-\item{...}{additional arguments passed to \code{table()}}
+\item{...}{additional arguments passed to \code{table()}.}
 }
 \value{
 if \code{conf.level = NA}, a numeric scalar containing Cohen's

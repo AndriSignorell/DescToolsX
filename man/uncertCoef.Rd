@@ -15,10 +15,10 @@ uncertCoef(
 )
 }
 \arguments{
-\item{x}{a numeric vector, factor, matrix, or data frame}
+\item{x}{a numeric vector, factor, matrix, or data frame.}
 
 \item{y}{\code{NULL} (default) or a vector, an ordered factor, matrix or
-data frame with compatible dimensions to \code{x}}
+data frame with compatible dimensions to \code{x}.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -32,7 +32,7 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 U(R|C), and the column direction calculates U(C|R).}
 
 \item{pZeroCorrection}{small positive value used to replace zero cells
-before taking logarithms}
+before taking logarithms.}
 
 \item{\dots}{further arguments are passed to the function
 \code{\link[=table]{table()}}, allowing, for example, \code{useNA} to be set. This
@@ -43,9 +43,9 @@ vector interface.}
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{uncertainty coefficient estimate}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{uncertainty coefficient estimate.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

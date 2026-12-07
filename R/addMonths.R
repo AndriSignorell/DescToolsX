@@ -9,11 +9,11 @@
 #' than a date in March. 
 #'
 #' @param x a `Date` object or an object coercible to one with
-#'   [as.Date()]
+#'   [as.Date()].
 #' @param n numeric vector containing finite whole numbers of months or
-#'   missing values
+#'   missing values.
 #' @param \dots further arguments passed to [as.Date()], such as
-#'   `origin`, `format`, or `tz`
+#'   `origin`, `format`, or `tz`.
 #'
 #' @return a vector of class `Date` having the length of the longer of
 #'   `x` and `n`

@@ -47,16 +47,16 @@
 #' 
 #' @name logSt
 #' @aliases logSt logStInv
-#' @param x a vector or matrix of data to transform
+#' @param x a vector or matrix of data to transform.
 #' @param base a positive or complex number: the base with respect to which
 #' logarithms are computed. Defaults to 10. Use `base = exp(1)` for natural log. 
 #' @param calib a vector or matrix of data used to calibrate the
-#' transformation and determine the required constant \eqn{c}
+#' transformation and determine the required constant \eqn{c}.
 #' @param threshold constant \eqn{c} that determines the transformation. The
 #' inverse function `logStInv` will look for an attribute named
 #' `"threshold"` if the argument is set to `NULL`. 
 #' @param mult a tuning constant affecting the transformation of small values,
-#' as described in Details
+#' as described in Details.
 #' 
 #' @return the transformed data. The value \eqn{c} used for the transformation
 #' and needed for inverse transformation is returned as

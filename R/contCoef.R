@@ -8,7 +8,7 @@
 #' @inheritParams Association
 #'
 #' @param correct logical; whether Sakoda's adjusted Pearson's C should be
-#' returned; defaults to `FALSE`
+#' returned; defaults to `FALSE`.
 #'
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -25,9 +25,9 @@
 #' @return if `conf.level = NA`, a numeric scalar containing Pearson's
 #' contingency coefficient; otherwise a named numeric vector with elements:
 #' \describe{
-#'   \item{`est`}{point estimate of the contingency coefficient}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of the contingency coefficient.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @details
@@ -135,7 +135,10 @@ contCoef <- function(x, y = NULL,
   tab <- do.call(normalizeToConfusion,
                  c(list(x, y, mode = "association"), tabArgs))
 
-  cc <- contcoef_table_cpp(tab, correct)
+  tab <- .dropEmpty(tab)$tab
+
+  # NA leaves by the exit for undefined estimates below
+  cc <- if (.noAssoc(tab)) NA_real_ else contcoef_table_cpp(tab, correct)
 
   if (is.na(conf.level))
     return(cc)

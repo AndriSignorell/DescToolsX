@@ -25,14 +25,14 @@
 #'   classification only). If `NULL`, the second level is used and
 #'   a message is issued.
 #' @param conf.level confidence level for the accuracy interval; defaults
-#'   to 0.95
+#'   to 0.95.
 #' @param na.rm logical; if `TRUE`, pairs with a missing prediction or
 #'   reference are removed before computation. With the default `FALSE`
 #'   such pairs make all statistics `NA`; the table of the complete pairs
 #'   is still returned.
-#' @param digits integer; number of decimal places for printing
-#' @param main character string specifying the plot title
-#' @param \dots further arguments passed to specific methods
+#' @param digits integer; number of decimal places for printing.
+#' @param main character string specifying the plot title.
+#' @param \dots further arguments passed to specific methods.
 #'
 #' @details
 #' The orientation of the table matters: rows are read as predictions and
@@ -62,18 +62,18 @@
 #'
 #' @return `confusion()` returns an object of class `"Confusion"` containing:
 #' \describe{
-#'   \item{`table`}{confusion matrix}
-#'   \item{`pos`}{positive class (binary only, else `NULL`)}
-#'   \item{`diag`}{number of correct predictions}
-#'   \item{`n`}{total number of observations}
-#'   \item{`acc`, `accLci`, `accUci`}{accuracy and CI}
-#'   \item{`conf.level`}{confidence level used for the accuracy CI}
-#'   \item{`nir`}{no-information rate}
+#'   \item{`table`}{confusion matrix.}
+#'   \item{`pos`}{positive class (binary only, else `NULL`).}
+#'   \item{`diag`}{number of correct predictions.}
+#'   \item{`n`}{total number of observations.}
+#'   \item{`acc`, `accLci`, `accUci`}{accuracy and CI.}
+#'   \item{`conf.level`}{confidence level used for the accuracy CI.}
+#'   \item{`nir`}{no-information rate.}
 #'   \item{`accPValue`}{p-value for accuracy greater than the
-#'     no-information rate}
-#'   \item{`kappa`}{Cohen's kappa}
-#'   \item{`mcnemarPValue`}{McNemar test p-value}
-#'   \item{`byclass`}{matrix of class-wise metrics}
+#'     no-information rate.}
+#'   \item{`kappa`}{Cohen's kappa.}
+#'   \item{`mcnemarPValue`}{McNemar test p-value.}
+#'   \item{`byclass`}{matrix of class-wise metrics.}
 #' }
 #'
 #' `sensitivity()` and `specificity()` return a named numeric vector containing

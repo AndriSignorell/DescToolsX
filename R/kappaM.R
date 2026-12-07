@@ -35,7 +35,7 @@
 #' rather than at \eqn{\pm\infty}. See [ConfidenceIntervals()].
 #'
 #' @param x a \eqn{n \times m}{n x m} matrix or data frame, \eqn{n} subjects
-#' in rows and \eqn{m} raters in columns
+#' in rows and \eqn{m} raters in columns.
 #' @param estimator a character string specifying the coefficient to compute.
 #' One of `"fleiss"` (default), `"conger"`, or `"light"`.
 #' These are three different coefficients for the same quantity, not three
@@ -58,9 +58,9 @@
 #' @return a named numeric vector. If `conf.level = NA`, only
 #' `est` is returned; otherwise the vector has elements:
 #' \describe{
-#'   \item{`est`}{point estimate of the selected kappa coefficient}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate of the selected kappa coefficient.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
 #' @note Based on code by Matthias Gamer previously published as `kappaM.fleiss()` in

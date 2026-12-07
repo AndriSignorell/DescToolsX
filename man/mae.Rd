@@ -13,11 +13,11 @@ mae(x, ...)
 \item{x}{a numeric vector of predicted values.
 Methods for fitted models are provided by the package \pkg{alloy}.}
 
-\item{...}{additional arguments passed to methods}
+\item{...}{additional arguments passed to methods.}
 
-\item{ref}{numeric vector of reference (true) values}
+\item{ref}{numeric vector of reference (true) values.}
 
-\item{na.rm}{logical; whether to remove missing values}
+\item{na.rm}{logical; whether to remove missing values.}
 }
 \value{
 a numeric scalar containing the MAE

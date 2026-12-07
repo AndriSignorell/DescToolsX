@@ -15,9 +15,9 @@ hodgesLehmann(
 )
 }
 \arguments{
-\item{x}{numeric vector}
+\item{x}{numeric vector.}
 
-\item{y}{optional numeric vector}
+\item{y}{optional numeric vector.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned. One-sided
@@ -33,7 +33,7 @@ rank-sum (two-sample) test; or \code{"boot"}, a bootstrap interval
 (one-sample only). Ignored without \code{conf.level}.}
 
 \item{na.rm}{logical; if \code{TRUE}, missing values are removed from \code{x} and
-\code{y} separately before the computation}
+\code{y} separately before the computation.}
 
 \item{...}{additional arguments for \code{method = "boot"} (\code{R}, \code{type},
 \code{parallel}, \code{ncpus}); an error with \code{method = "exact"}.
@@ -44,9 +44,9 @@ variance estimate per resample.}
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of the Hodges-Lehmann location}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of the Hodges-Lehmann location.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

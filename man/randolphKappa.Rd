@@ -8,7 +8,7 @@ randolphKappa(x, levels = NULL, ...)
 }
 \arguments{
 \item{x}{a matrix of size \eqn{N \times m} with subjects in rows and raters
-in columns; cells contain the assigned categories}
+in columns; cells contain the assigned categories.}
 
 \item{levels}{the categories a rater could have chosen from, or a single
 number giving how many there were. Defaults to \code{NULL}, i.e. the

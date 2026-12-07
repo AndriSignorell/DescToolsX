@@ -140,3 +140,79 @@ test_that("the 2x2 estimates show Cramer's V under its own name", {
 test_that("a perfect association does not warn about rows not shown", {
   expect_no_warning(desc(as.table(diag(3) * 5)))
 })
+
+# Empty rows and columns -------------------------------------------------------
+
+test_that("empty rows and columns are shown, but ignored in the inference", {
+  m0  <- rbind(m, Harrow = 0)                     # 4 x 3, one empty row
+  m00 <- cbind(m0, Nobody = 0)                    # 4 x 4, and an empty column
+
+  set.seed(1); d   <- desc(m)
+  set.seed(1); d0  <- desc(m0)
+  set.seed(1); d00 <- desc(m00)
+  for (z in list(d0, d00)) {
+    expect_equal(z$chisq.test$statistic, d$chisq.test$statistic)
+    expect_equal(z$chisq.test$parameter, d$chisq.test$parameter)
+    expect_equal(z$assocs, d$assocs)
+  }
+  expect_identical(d00$dim, c(4L, 4L))
+  expect_identical(d00$nEmpty, c(1L, 1L))
+
+  for (v in c("reduced", "default", "extended")) {
+    out <- capture.output(print(d00, output = v))
+    expect_true(any(grepl("Harrow", out)), info = v)
+    expect_true(any(grepl("1 empty row(s), 1 empty column(s)", out,
+                          fixed = TRUE)), info = v)
+    expect_false(any(grepl("NaN", out)), info = v)
+  }
+  expect_false(any(grepl("empty", capture.output(print(d)))))
+})
+
+test_that("a table that is 2 x 2 apart from empty rows gets the 2 x 2 tests", {
+  t0 <- as.table(rbind(tab, a3 = 0))
+  d  <- desc(t0)
+  expect_identical(d$ttype, "t2x2")
+  expect_equal(d$fisher.test$p.value, fisher.test(tab)$p.value)
+  expect_output(print(d), "Fisher")
+})
+
+test_that("unused factor levels after a subset do not stop desc()", {
+  d.x <- data.frame(a = factor(c("x", "y", "x", "y", "x"), c("x", "y", "z")),
+                    b = factor(c("u", "v", "v", "u", "u")),
+                    k = factor(rep("q", 5)))
+  expect_output(print(suppressWarnings(desc(a ~ b, data = d.x))), "Fisher")
+  expect_output(print(desc(table(d.x$a, d.x$k))), "no tests computed")
+})
+
+test_that("tables without anything to test are shown without tests", {
+  local_null_device()
+  tabs <- list(
+    oneRow   = as.table(rbind(c(3, 4, 5))),
+    oneCol   = as.table(cbind(c(3, 4))),
+    oneCell  = as.table(matrix(c(0, 0, 0, 9), 2)),
+    emptyRow = as.table(rbind(c(0, 0), c(3, 4))),
+    allZero  = as.table(matrix(0, 2, 2)),
+    noCells  = table(character(), character()),
+    oneLevel = table(rep("a", 4)),
+    zero1    = table(factor(character(), c("a", "b"))),
+    nDim     = table(c("a", "a"), c("b", "b"), c("u", "v")))
+  for (nm in names(tabs)) for (cl in c(0.95, NA)) {
+    expect_no_error(d <- desc(tabs[[nm]], conf.level = cl, plotit = TRUE))
+    expect_false(d$testable, info = nm)
+    expect_null(d$chisq.test, info = nm)
+    for (v in c("reduced", "default", "extended")) {
+      out <- NULL
+      expect_no_error(out <- capture.output(print(d, output = v)))
+      expect_true(any(grepl("no tests computed", out)), info = nm)
+      expect_false(any(grepl("X-squared", out)), info = nm)
+    }
+  }
+})
+
+test_that("n-dim tables ignore empty levels", {
+  d  <- desc(Titanic)
+  tt <- array(0, dim(Titanic) + c(1, 0, 0, 0))
+  tt[1:4, , , ] <- Titanic
+  expect_equal(desc(tt)$chisq.test$statistic, d$chisq.test$statistic)
+  expect_equal(desc(tt)$chisq.test$parameter, d$chisq.test$parameter)
+})

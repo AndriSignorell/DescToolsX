@@ -25,12 +25,12 @@
 #' \pkg{alloy}.
 #'
 #' @param x a numeric vector containing predicted probabilities in
-#'   \eqn{[0,1]}
+#'   \eqn{[0,1]}.
 #' @param ref numeric or logical vector containing the observed binary
 #'   outcomes (0/1), the reference the predictions are scored against.
 #'   Factors are not accepted, as the choice of the positive level would
 #'   have to be guessed.
-#' @param ... further arguments passed to methods
+#' @param ... further arguments passed to methods.
 #' @param eps Numeric scalar in \eqn{(0, 0.5)} used to clip probabilities
 #'   away from 0 and 1. Defaults to `.Machine$double.eps`.
 #'

@@ -8,12 +8,12 @@ phiCoef(x, y = NULL, ...)
 }
 \arguments{
 \item{x}{a vector of categorical data or a contingency table
-(matrix or \code{table})}
+(matrix or \code{table}).}
 
 \item{y}{optional second categorical vector. If provided, a contingency
 table is constructed from \code{x} and \code{y}.}
 
-\item{...}{additional arguments passed to \code{\link[base:table]{base::table()}}}
+\item{...}{additional arguments passed to \code{\link[base:table]{base::table()}}.}
 }
 \value{
 a numeric scalar containing the Phi coefficient
@@ -43,6 +43,10 @@ coefficient \eqn{(n_{11} n_{22} - n_{12} n_{21}) /
 correlation of the two 0/1 indicators and lies in \eqn{[-1, 1]}; the value
 returned here is its absolute value, so the direction of the association
 is not reported. See \code{\link[=pearsonCor]{pearsonCor()}} if the sign is needed.
+
+Empty rows and columns, such as unused factor levels, are ignored. If
+fewer than two rows or columns remain, the association is not defined and
+the result is \code{NA}.
 
 For contingency tables larger than 2x2, Phi is not bounded by 1 and
 may exceed 1. In such cases, \code{\link[=cramerV]{cramerV()}} is usually preferred.

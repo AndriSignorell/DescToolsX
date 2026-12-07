@@ -50,7 +50,7 @@
 #' @name varX
 #' @aliases varX varX.default varX.Freq sdX
 #'
-#' @param x a numeric vector, matrix, or data frame
+#' @param x a numeric vector, matrix, or data frame.
 #' @param estimator determines the estimator type; if `"unbiased"` (the
 #' default) then the usual unbiased estimate (using \eqn{n - 1} as denominator)
 #' is returned, if `"ml"` then it is the maximum likelihood estimate for a
@@ -65,14 +65,14 @@
 #' @param na.rm logical. Should missing values be removed? With weights,
 #' observations are dropped if `x` or the weight is missing.
 #' @param breaks breaks for calculating the variance for classified data as
-#' composed by [freq()]
-#' @param \dots further arguments passed to or from other methods
+#' composed by [freq()].
+#' @param \dots further arguments passed to or from other methods.
 #'
 #' @return
 #' \describe{
 #'   \item{`varX()`}{a numeric scalar for vector input or a covariance
-#'     matrix for a matrix or data frame}
-#'   \item{`sdX()`}{a numeric scalar containing the standard deviation}
+#'     matrix for a matrix or data frame.}
+#'   \item{`sdX()`}{a numeric scalar containing the standard deviation.}
 #' }
 #' @references Becker, R. A., Chambers, J. M. and Wilks, A. R. (1988) *The
 #' New S Language*.  Wadsworth & Brooks/Cole.

@@ -10,12 +10,12 @@
 #'   Euclidean distance is used, in which case the coefficient reduces to the
 #'   Gini-Simpson index \eqn{1 - \sum p_i^2}.
 #' @param normalize logical; if `TRUE`, the diversity is scaled by its
-#'   maximum over all relative abundances (see Details)
+#'   maximum over all relative abundances (see Details).
 #' @param na.rm logical; if `TRUE`, columns containing missing values
-#'   yield `NA` instead of aborting
+#'   yield `NA` instead of aborting.
 #' @param tol relative accuracy of the maximum used by
 #'   `normalize = TRUE`: the iteration stops once the maximum is certified
-#'   to within this fraction
+#'   to within this fraction.
 #'
 #' @return a numeric vector of diversity coefficients, one per column
 #'

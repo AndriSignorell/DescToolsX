@@ -30,37 +30,37 @@
 #' @name percTable
 #' @aliases percTable percTable.default percTable.table percTable.formula percTable.matrix print.PercTable
 #' 
-#' @param x a table, a matrix, or a vector to be tabulated
-#' @param y an optional second vector to be tabulated against `x`
-#' @param row.vars a vector of row variables (see Details)
+#' @param x a table, a matrix, or a vector to be tabulated.
+#' @param y an optional second vector to be tabulated against `x`.
+#' @param row.vars a vector of row variables (see Details).
 #' @param col.vars a vector of column variables (see Details). If this is left
 #' to `NULL` the table structure will be preserved. 
 #' @param justify either `"left"` or `"right"` for defining the
-#' alignment of the table cells
+#' alignment of the table cells.
 #' @param freq logical. Should absolute frequencies be included? Defaults to
 #' `TRUE`.
 #' @param prop character vector specifying the proportions to display, using
-#' `"rows"`, `"cols"`, `"total"`, or `"none"`
-#' @param expected logical; whether to include expected counts under independence
+#' `"rows"`, `"cols"`, `"total"`, or `"none"`.
+#' @param expected logical; whether to include expected counts under independence.
 #' @param margins vector specifying the margins to include. Use `1` or
 #' `"rows"` for row margins, `2` or `"cols"` for column
 #' margins, or both; `NULL` includes none.
 #' @param formula a formula of the form `lhs ~ rhs` where `lhs` will
 #' be tabled versus rhs (`table(lhs, rhs)`); `lhs ~ a:b` tables `lhs`
-#' against the cells of `a` and `b`
+#' against the cells of `a` and `b`.
 #' @param data an optional matrix or data frame (or similar: see
 #' [model.frame()]) containing the variables in the formula
 #' `formula`.  By default the variables are taken from
 #' `environment(formula)`.
 #' @param subset an optional expression specifying a subset of observations,
-#' evaluated in `data` (`subset = wine_delivered == 0`), as in [xtabs()]
+#' evaluated in `data` (`subset = wine_delivered == 0`), as in [xtabs()].
 #' @param na.action a function which indicates what should happen when the data
 #' contain NAs. Defaults to [na.omit()].
 #' @param blockSep logical, defining if an empty row should be introduced between
 #' the table rows. Default is FALSE, if only a table with one single
 #' description (either frequencies or percents) should be returned and
 #' `TRUE` in any other case. 
-#' @param \dots further arguments passed to `print.PercTable()`
+#' @param \dots further arguments passed to `print.PercTable()`.
 #' 
 #' @return an object of class `"PercTable"` containing the requested
 #' frequency and percentage tables. `print()` returns its argument
@@ -314,7 +314,12 @@ print.PercTable <- function(x,
   abstab <- names(tables) %in% c("freq", "expected")
   tables[abstab] <- lapply(tables[abstab], fm, fmt="abs.sty")
   ptab <-  names(tables) %in% c("perc", "p.row", "p.col")
-  tables[ptab] <- lapply(tables[ptab], fm, fmt="per.sty")
+  tables[ptab] <- lapply(tables[ptab], function(p) {
+    # the proportions of an empty row or column are 0/0
+    res <- fm(p, fmt="per.sty")
+    res[is.na(p)] <- "-"
+    res
+  })
   
   if (!is.null(mar)) {
     hasFreq <- "freq" %in% names(tables)

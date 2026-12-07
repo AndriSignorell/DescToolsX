@@ -7,17 +7,17 @@
 raterFrame(formula, data, subset, na.action, dropSubj = FALSE)
 }
 \arguments{
-\item{formula}{something like \code{rating ~ subjects | raters}}
+\item{formula}{something like \code{rating ~ subjects | raters}.}
 
-\item{data}{the data}
+\item{data}{the data.}
 
-\item{subset}{potential subset, evaluated in the long-format data}
+\item{subset}{potential subset, evaluated in the long-format data.}
 
 \item{na.action}{what should happen with missings, applied per subject
-(i.e. to the rows of the wide result)}
+(i.e. to the rows of the wide result).}
 
 \item{dropSubj}{logical; whether to drop the subject column (default
-\code{FALSE})}
+\code{FALSE}).}
 }
 \value{
 a \code{data.frame} of class \code{"raterFrame"} with subjects in rows and

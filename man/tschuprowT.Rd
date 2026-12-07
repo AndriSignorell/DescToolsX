@@ -8,7 +8,7 @@ tschuprowT(x, y = NULL, correct = FALSE, ...)
 }
 \arguments{
 \item{x}{a vector of categorical data (then \code{y} must be given) or a
-two-dimensional contingency table (matrix or \code{table})}
+two-dimensional contingency table (matrix or \code{table}).}
 
 \item{y}{optional second categorical vector. If provided, a contingency
 table is constructed from \code{x} and \code{y}.}
@@ -45,6 +45,10 @@ It replaces \eqn{\phi^2 = \chi^2/n} by
 \eqn{\tilde\phi^2 = \max(0, \phi^2 - (r-1)(c-1)/(n-1))} and the dimensions
 by \eqn{\tilde r = r - (r-1)^2/(n-1)} and
 \eqn{\tilde c = c - (c-1)^2/(n-1)}.
+
+Empty rows and columns, such as unused factor levels, are ignored. If
+fewer than two rows or columns remain, the association is not defined and
+the result is \code{NA}.
 
 For a 2x2 table T coincides with Cramer's V and with the absolute value of
 the phi coefficient; the sign of the association is not reported.

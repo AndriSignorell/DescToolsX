@@ -29,12 +29,12 @@ coefVarCI(
 }
 \arguments{
 \item{x}{a non-empty numeric vector of data values, or a fitted model for
-the \code{lm}/\code{aov} methods}
+the \code{lm}/\code{aov} methods.}
 
-\item{\dots}{further arguments}
+\item{\dots}{further arguments.}
 
 \item{weights}{a numeric vector of weights the same length as \code{x}
-giving the weights to use for elements of \code{x}}
+giving the weights to use for elements of \code{x}.}
 
 \item{unbiased}{logical; whether to apply a bias correction. See Details.
 Defaults to \code{FALSE}.}

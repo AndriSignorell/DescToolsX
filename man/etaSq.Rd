@@ -29,7 +29,7 @@ the response.}
 \code{etaSq.aovlist()} requires \code{type = 1}, which is its default.}
 
 \item{output}{character string, either \code{"default"} for the effect sizes
-only, or \code{"extended"} to include the full ANOVA table}
+only, or \code{"extended"} to include the full ANOVA table.}
 }
 \value{
 for \code{etaSq.lm()}, a numeric matrix with one row per model term
@@ -40,9 +40,9 @@ additional columns. \code{aovlDetails()} returns a data frame of effect
 terms and their ANOVA statistics, while \code{aovlErrorTerms()} returns a
 list with components:
 \describe{
-\item{\code{SS}}{error sums of squares}
-\item{\code{MS}}{error mean squares}
-\item{\code{DF}}{error degrees of freedom}
+\item{\code{SS}}{error sums of squares.}
+\item{\code{MS}}{error mean squares.}
+\item{\code{DF}}{error degrees of freedom.}
 }
 }
 \description{

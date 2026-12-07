@@ -14,22 +14,22 @@ madX(
 )
 }
 \arguments{
-\item{x}{a numeric vector}
+\item{x}{a numeric vector.}
 
 \item{weights}{a numerical vector of weights the same length as \code{x}
-giving the weights to use for elements of \code{x}}
+giving the weights to use for elements of \code{x}.}
 
 \item{center}{a numeric center or a function applied to \code{x}. When
 weights are supplied, the function must support a \code{weights} argument.
 Defaults to \code{medianX}.}
 
-\item{constant}{scale factor (default is \code{1.4826})}
+\item{constant}{scale factor (default is \code{1.4826}).}
 
 \item{medianType}{character string selecting the \code{"standard"},
-\code{"low"}, or \code{"high"} median for even sample sizes}
+\code{"low"}, or \code{"high"} median for even sample sizes.}
 
 \item{na.rm}{if \code{TRUE} then \code{NA} values are stripped from \code{x}
-before computation takes place}
+before computation takes place.}
 }
 \value{
 a numeric scalar containing the scaled median absolute deviation

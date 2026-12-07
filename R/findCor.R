@@ -6,7 +6,7 @@
 #' greedy approach similar to `caret::findCorrelation()`, but extends it
 #' with flexible scoring methods and multiple output formats.
 #'
-#' @param x a symmetric correlation matrix
+#' @param x a symmetric correlation matrix.
 #' @param cutoff numeric threshold in (0, 1). Pairs with absolute correlation
 #'   above this value are considered too highly correlated.
 #' @param method character string specifying how variable importance is scored.
@@ -34,11 +34,11 @@
 #'
 #' @return depending on `output`:
 #' \describe{
-#'   \item{`"index"`}{integer vector of column indices to remove}
-#'   \item{`"names"`}{character vector of column names}
-#'   \item{`"logical"`}{logical vector with one element per column}
+#'   \item{`"index"`}{integer vector of column indices to remove.}
+#'   \item{`"names"`}{character vector of column names.}
+#'   \item{`"logical"`}{logical vector with one element per column.}
 #'   \item{`"report"`}{list with elements `removed`, `kept`,
-#'     and `log`}
+#'     and `log`.}
 #' }
 #'
 #' @examples

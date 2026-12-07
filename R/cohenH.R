@@ -17,9 +17,9 @@
 #' is computed.
 #'
 #' @param x a 2x2 contingency table or matrix, or a categorical vector
-#'   when `y` is supplied
+#'   when `y` is supplied.
 #' @param y an optional second variable used together with `x`
-#'   to create a contingency table via `table(x, y, ...)`
+#'   to create a contingency table via `table(x, y, ...)`.
 #'   
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
@@ -30,7 +30,7 @@
 #'   two-sided interval is clamped to that range. One-sided intervals
 #'   require `conf.level > 0.5`.
 #'   
-#' @param ... additional arguments passed to `table()`
+#' @param ... additional arguments passed to `table()`.
 #'
 #' @return if `conf.level = NA`, a numeric scalar containing Cohen's
 #' \eqn{h}; otherwise a named numeric vector with elements:

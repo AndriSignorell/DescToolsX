@@ -18,7 +18,7 @@ huberM(
 )
 }
 \arguments{
-\item{x}{numeric vector of data values}
+\item{x}{numeric vector of data values.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -51,19 +51,19 @@ replicated data. The bootstrap resamples observations together with
 their weights.}
 
 \item{na.rm}{logical; whether to remove missing values before computation;
-default is \code{FALSE}}
+default is \code{FALSE}.}
 
 \item{...}{further arguments passed to the bootstrap engine when
 \code{method = "boot"}: \code{R}, \code{type}, \code{parallel},
-and \code{ncpus}; see Details}
+and \code{ncpus}; see Details.}
 }
 \value{
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{location estimate from Huber's M-estimator}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{location estimate from Huber's M-estimator.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{

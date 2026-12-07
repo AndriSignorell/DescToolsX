@@ -17,24 +17,24 @@
 #' intervals and can display them as a dot plot with error bars.
 #' 
 #' @param x a dichotomous numeric, integer, factor, character, or logical
-#' vector
+#' vector.
 #' 
-#' @param ... further arguments passed to methods
+#' @param ... further arguments passed to methods.
 #'   
 #' @param digits number of digits used to format relative frequencies; the
-#' default can be set with `setDescToolsXOption(digits = x)`
-#' @param order order of the levels
+#' default can be set with `setDescToolsXOption(digits = x)`.
+#' @param order order of the levels.
 #' @param includeX logical; if `TRUE`, the original vector is retained
-#' in the result
+#' in the result.
 #'
 #' @return an object of class `c("Desc.logical", "Desc")` with components:
 #' \describe{
-#'   \item{`afrq`}{absolute frequencies}
+#'   \item{`afrq`}{absolute frequencies.}
 #'   \item{`rfrq`}{matrix of binomial estimates with columns:
 #'     \describe{
-#'       \item{`est`}{point estimate of the binomial proportion}
-#'       \item{`lci`}{lower confidence interval bound}
-#'       \item{`uci`}{upper confidence interval bound}
+#'       \item{`est`}{point estimate of the binomial proportion.}
+#'       \item{`lci`}{lower confidence interval bound.}
+#'       \item{`uci`}{upper confidence interval bound.}
 #'     }}
 #' }
 #' 

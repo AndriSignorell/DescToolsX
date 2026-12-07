@@ -23,6 +23,15 @@
   labelled Cramer's V.
 - The level of detail had no effect on categorical ~ categorical pairs, nor
   in `print()` for data frames and lists.
+- `desc()` of a table stopped when a row or column was empty, e.g. because of
+  unused factor levels, and for tables with a single row or column. Empty
+  rows and columns are now ignored in tests and measures.
+- All association measures now treat empty rows and columns alike: they are
+  ignored. `cramerV()`, `tschuprowT()` and `phiCoef()` returned `NaN` or
+  stopped; `stuartTauC()` and `uncertCoef()` were slightly off.
+- With fewer than two rows or columns left, all of them return `NA` (mutual
+  information 0), where they gave 0, `NaN`, `Inf` or an error before.
+- `print()` of a `percTable()` stopped for tables with an empty row or column.
 - `plotit = TRUE` had no effect for dates; they get a `plot()` method.
 
 ## Robust estimators (from Wilcox's WRS functions)

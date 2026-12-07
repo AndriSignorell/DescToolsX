@@ -8,7 +8,7 @@ herfindahl(x, weights = NULL, parameter = 1, na.rm = FALSE)
 }
 \arguments{
 \item{x}{numeric vector of non-negative values, such as market shares,
-incomes, or frequencies}
+incomes, or frequencies.}
 
 \item{weights}{optional frequency weights. Each element of \code{x}
 is replicated \code{weights} times.}
@@ -17,7 +17,7 @@ is replicated \code{weights} times.}
 must be strictly positive, default is \code{1}. \code{m = 0} is rejected:
 it degenerates to a constant 1 for every input.}
 
-\item{na.rm}{logical; whether to remove missing values}
+\item{na.rm}{logical; whether to remove missing values.}
 }
 \value{
 numeric scalar containing the Herfindahl index

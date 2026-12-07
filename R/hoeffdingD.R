@@ -6,8 +6,8 @@
 #' rank statistics and Fenwick trees (Even-Zohar & Leng, 2020), and the
 #' classical \eqn{O(n^2)} one, which is slower but handles ties exactly.
 #'
-#' @param x numeric vector
-#' @param y numeric vector with the same length as `x`
+#' @param x numeric vector.
+#' @param y numeric vector with the same length as `x`.
 #' @param engine character string selecting the algorithm:
 #'   `"fast"` (default) or `"exact"`. Both compute the same
 #'   quantity; on data without ties they agree to floating point accuracy.

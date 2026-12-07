@@ -62,7 +62,7 @@
 #'   Methods for fitted models are provided by the package \pkg{alloy}.
 #' @param ref     a numeric vector of observed binary outcomes
 #'   (\eqn{0}/\eqn{1}), the reference the predictions are scored
-#'   against
+#'   against.
 #' @param scaled  logical. Should the scaled Brier score be returned?
 #'   Default `FALSE`.
 #'   

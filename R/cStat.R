@@ -6,14 +6,14 @@
 #'
 #' @param x a numeric vector of predicted values.
 #'   Methods for fitted models are provided by the package \pkg{alloy}.
-#' @param ref binary response vector (numeric, logical, or factor)
+#' @param ref binary response vector (numeric, logical, or factor).
 #' @param conf.level confidence level for the interval; `NA` (default)
-#' suppresses interval calculation
+#' suppresses interval calculation.
 #' @param sides character string specifying the sidedness of the confidence
 #'   interval (one of `"two.sided"` (default), `"left"` or
 #'   `"right"`). The open side is reported at the range boundary, 0 or 1.
 #'   See [ConfidenceIntervals()].
-#' @param ... additional arguments passed to methods
+#' @param ... additional arguments passed to methods.
 #'
 #' @return if `conf.level = NA`, an unnamed numeric scalar between 0
 #' and 1; otherwise a named numeric vector with elements:

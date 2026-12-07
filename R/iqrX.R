@@ -8,9 +8,9 @@
 #' [stats::IQR()], except that a missing value yields `NA` instead of an
 #' error when `na.rm = FALSE`.
 #'
-#' @param x numeric vector
+#' @param x numeric vector.
 #' @param weights optional numeric vector of non-negative sample weights, of
-#'   the same length as `x`
+#'   the same length as `x`.
 #' @param na.rm logical; whether to remove missing values. If `FALSE` and
 #'   `x` contains missing values, the result is `NA`.
 #' @param type integer selecting the quantile algorithm, see [quantileX()].

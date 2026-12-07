@@ -30,7 +30,7 @@ Methods for fitted models are provided by the package \pkg{alloy}.}
 
 \item{ref}{a numeric vector of observed binary outcomes
 (\eqn{0}/\eqn{1}), the reference the predictions are scored
-against}
+against.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}

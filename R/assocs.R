@@ -18,7 +18,7 @@
 #' function exists only to assemble the block `desc.table()` prints,
 #' and its shape is tied to that output rather than to a stable public contract.
 #'
-#' @param x a two-dimensional contingency table or matrix
+#' @param x a two-dimensional contingency table or matrix.
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   no confidence interval will be calculated. Default is 0.95.
 #'
@@ -148,15 +148,15 @@ print.AssocsTab <- function(x, digits = 4, ...){
 #' @name ordAssocs
 #' @aliases gkGamma kendallTauB kendallTauA stuartTauC somersDelta 
 #' 
-#' @param x numeric or ordinal vector, or a two-dimensional contingency table
-#' @param y optional second vector of the same length as `x`
+#' @param x numeric or ordinal vector, or a two-dimensional contingency table.
+#' @param y optional second vector of the same length as `x`.
 #' @param which measure returned by `ordAssocs()`: `"all"`,
 #'   `"gamma"`, `"tauA"`, `"tauB"`, `"tauC"`,
-#'   `"somers"`, or `"cstat"`
+#'   `"somers"`, or `"cstat"`.
 #' @param conf.level confidence level of the interval; `NA` returns only
-#'   the estimate
+#'   the estimate.
 #' @param direction direction of Somers' \eqn{D}; `"row"` or
-#'   `"column"`
+#'   `"column"`.
 #' @param sides character string specifying the sidedness of the confidence
 #'   interval (one of `"two.sided"` (default), `"left"` or
 #'   `"right"`). See details in [ConfidenceIntervals()].
@@ -170,9 +170,9 @@ print.AssocsTab <- function(x, digits = 4, ...){
 #'   am unnamed numeric scalar if `conf.level = NA`, and otherwise a named
 #'   numeric vector with elements:
 #'   \describe{
-#'   \item{`est`}{point estimate}
-#'   \item{`lci`}{lower confidence interval bound}
-#'   \item{`uci`}{upper confidence interval bound}
+#'   \item{`est`}{point estimate.}
+#'   \item{`lci`}{lower confidence interval bound.}
+#'   \item{`uci`}{upper confidence interval bound.}
 #'  }
 #'  
 #'  `ordAssocs()` returns the same structure in a named 
@@ -262,6 +262,12 @@ ordAssocs <- function(x, y = NULL,
     cl <- if(is.na(conf.level)) NA_real_ else confAdj
     z  <- assoc_cpp(x, y, cl)
 
+    # a constant variable: no association defined, see .noAssoc()
+    ok <- complete.cases(x, y)
+    if(length(unique(x[ok])) < 2L || length(unique(y[ok])) < 2L)
+      # ... except the c statistic, which is 0.5 for constant predictions
+      z[!startsWith(names(z), "cstat") | is.nan(z)] <- NA_real_
+
     resAll <- list(
       gamma  = if(is.na(conf.level)) z["gamma"]  else z[c("gamma",  "gamma_l",  "gamma_u")],
       tauA   = if(is.na(conf.level)) z["tau_a"]  else z[c("tau_a",  "tau_a_l",  "tau_a_u")],
@@ -281,9 +287,14 @@ ordAssocs <- function(x, y = NULL,
     # ============================
     # TABLE MODE
     # ============================
-    tab <- as.table(x)
+    tab <- .dropEmpty(as.table(x))$tab
 
-    if(is.na(conf.level)){
+    if(length(dim(tab)) == 2L && .noAssoc(tab)){
+
+      conDisPairs(tab)       # for its checks of the counts
+      resAll <- lapply(.ordAssocRange, function(z) .naEstimate(conf.level))
+
+    } else if(is.na(conf.level)){
 
       # Point estimates only - count the pairs once, here.
       cd <- conDisPairs(tab)

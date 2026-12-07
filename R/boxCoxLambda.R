@@ -17,8 +17,8 @@
 #' would strip a `ts` of its frequency and cycle positions.
 #' @param estimator method to be used in calculating lambda. Can be either
 #' `"guerrero"` (default) or `"loglik"`.
-#' @param lower lower limit for possible lambda values; defaults to -1
-#' @param upper upper limit for possible lambda values; defaults to 2
+#' @param lower lower limit for possible lambda values; defaults to -1.
+#' @param upper upper limit for possible lambda values; defaults to 2.
 #' @param nonseasonalLength number of observations per subseries used by the
 #' `"guerrero"` method for non-seasonal data, default is 2. Must be a
 #' whole number \eqn{\ge 2}. For seasonal time series the series' own

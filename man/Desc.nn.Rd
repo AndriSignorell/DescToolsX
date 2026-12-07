@@ -15,7 +15,7 @@
 }
 \arguments{
 \item{x}{numeric predictor for \code{.descNN()}, or an object of class
-\code{"Desc.nn"} for the print and plot methods}
+\code{"Desc.nn"} for the print and plot methods.}
 
 \item{output}{character string controlling the amount of printed output,
 one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default)
@@ -33,19 +33,19 @@ arguments specific to one function, such as \code{type} for
 \item{which}{integer vector selecting the plots to draw, one plot per
 element, see section \strong{Plots}. Default \code{1}.}
 
-\item{y}{numeric response variable}
+\item{y}{numeric response variable.}
 
-\item{conf.level}{confidence level for interval estimates (default 0.95)}
+\item{conf.level}{confidence level for interval estimates (default 0.95).}
 }
 \value{
 \code{.descNN()} returns an object of class
 \code{c("Desc.nn", "Desc")}. Its \code{lm$intercept} and \code{lm$slope}
 components contain:
 \describe{
-\item{\code{est}}{point estimate of the coefficient}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
-\item{\code{p}}{p-value}
+\item{\code{est}}{point estimate of the coefficient.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
+\item{\code{p}}{p-value.}
 }
 The print and plot methods return \code{x} invisibly.
 }

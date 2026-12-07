@@ -17,7 +17,7 @@ supports nominal, ordinal, interval, and ratio measurement levels."><meta proper
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.969</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,7 +77,7 @@ supports nominal, ordinal, interval, and ratio measurement levels.</p>
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a data frame, matrix, or similar wide-format object containing
-ratings (columns = raters, rows = subjects/items)</p></dd>
+ratings (columns = raters, rows = subjects/items).</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
@@ -117,8 +117,8 @@ are the raters. If <code>NULL</code>, all columns are assumed to be raters.</p><
 
 
 <dt id="arg-output">output<a class="anchor" aria-label="anchor" href="#arg-output"></a></dt>
-<dd><p>output format, either <code>"default"</code> (default) or
-<code>"extended"</code> for extended results</p></dd>
+<dd><p>character string, either <code>"default"</code> for the estimate
+only, or <code>"extended"</code> for the full list of results, see Value.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -133,36 +133,36 @@ replicates <code>R</code>, and <code>parallel</code> and <code>ncpus</code>. Def
     <p>if <code>output = "default"</code> and <code>conf.level = NA</code>, a numeric
 scalar. If <code>output = "default"</code> and a confidence interval is requested, a named
 numeric vector with elements:</p><dl><dt><code>est</code></dt>
-<dd><p>point estimate of Krippendorff's alpha</p></dd>
+<dd><p>point estimate of Krippendorff's alpha.</p></dd>
 
 <dt><code>lci</code></dt>
-<dd><p>lower confidence interval bound</p></dd>
+<dd><p>lower confidence interval bound.</p></dd>
 
 <dt><code>uci</code></dt>
-<dd><p>upper confidence interval bound</p></dd>
+<dd><p>upper confidence interval bound.</p></dd>
 
 
-</dl><p>If <code>output = "extended"</code>, a list with elements:</p><dl><dt><code>alpha</code></dt>
-<dd><p>point estimate of Krippendorff's alpha</p></dd>
+</dl><p>If <code>output = "extended"</code>, a list with elements:</p><dl><dt><code>est</code></dt>
+<dd><p>point estimate of Krippendorff's alpha.</p></dd>
 
 <dt><code>Do</code></dt>
-<dd><p>observed disagreement</p></dd>
+<dd><p>observed disagreement.</p></dd>
 
 <dt><code>De</code></dt>
-<dd><p>expected disagreement under chance</p></dd>
+<dd><p>expected disagreement under chance.</p></dd>
 
 <dt><code>O</code></dt>
-<dd><p>coincidence matrix</p></dd>
+<dd><p>coincidence matrix.</p></dd>
 
 <dt><code>nV</code></dt>
-<dd><p>category totals in coincidence space</p></dd>
+<dd><p>category totals in coincidence space.</p></dd>
 
 <dt><code>delta2</code></dt>
-<dd><p>pairwise distance matrix for the selected metric</p></dd>
+<dd><p>pairwise distance matrix for the selected metric.</p></dd>
 
 <dt><code>ci</code></dt>
 <dd><p>named numeric vector with <code>est</code>, <code>lci</code>, and
-<code>uci</code>, or <code>NA</code> if no interval is requested</p></dd>
+<code>uci</code>, or <code>NA</code> if no interval is requested.</p></dd>
 
 
 </dl></div>

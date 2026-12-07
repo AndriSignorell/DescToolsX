@@ -15,7 +15,7 @@ isConfusionTable(
 }
 \arguments{
 \item{x}{object to check, typically a \code{table}, \code{matrix}, or
-numeric \code{data.frame}}
+numeric \code{data.frame}.}
 
 \item{requireDimnames}{logical; if \code{TRUE}, both row and column names
 must be present. Defaults to \code{TRUE}.}
@@ -24,7 +24,7 @@ must be present. Defaults to \code{TRUE}.}
 row and column names must be the same set (order ignored). Defaults to \code{TRUE}.}
 
 \item{integerTol}{numeric tolerance for integer-like counts; defaults to
-\code{sqrt(.Machine$double.eps)}}
+\code{sqrt(.Machine$double.eps)}.}
 
 \item{acceptProportions}{logical; if \code{TRUE}, proportion tables are
 accepted when all entries are in \eqn{[0, 1]} and their sum is approximately
@@ -33,7 +33,7 @@ accepted when all entries are in \eqn{[0, 1]} and their sum is approximately
 }}
 
 \item{requireSquare}{logical; whether to require a square table; defaults to
-\code{TRUE}}
+\code{TRUE}.}
 }
 \value{
 \code{TRUE} if \code{x} looks like a confusion or coincidence

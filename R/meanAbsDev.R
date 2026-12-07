@@ -15,10 +15,10 @@
 #' [meanX()] has a weights arguments, too. If a user defined
 #' function is used it must be assured that it has a weights argument. 
 #' 
-#' @param x a vector containing the observations
+#' @param x a vector containing the observations.
 #' 
 #' @param weights a numerical vector of weights the same length as `x`
-#' giving the weights to use for elements of `x`
+#' giving the weights to use for elements of `x`.
 #' 
 #' @param center a numeric center or a function applied to `x`.
 #' User-defined functions must accept `weights` when weights are supplied.

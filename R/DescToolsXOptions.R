@@ -14,7 +14,7 @@
 #'   \item{`lang`}{language used for month and weekday names}
 #' }
 #'
-#' @param \dots named option values
+#' @param \dots named option values.
 #'
 #' @return a named list containing the previous values, invisibly
 #'

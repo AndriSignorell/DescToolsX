@@ -7,7 +7,7 @@
 scaleX(x, center = TRUE, scale = TRUE, robust = FALSE, na.rm = FALSE)
 }
 \arguments{
-\item{x}{a numeric matrix-like object}
+\item{x}{a numeric matrix-like object.}
 
 \item{center}{logical scalar or numeric vector. If \code{TRUE}, the column
 means (or medians, for \code{robust = TRUE}) are subtracted; if
@@ -21,7 +21,7 @@ Alternatively, a numeric vector of length \code{ncol(x)} supplies the
 divisors directly.}
 
 \item{robust}{logical; whether to standardize by median and MAD rather
-than by mean and standard deviation}
+than by mean and standard deviation.}
 
 \item{na.rm}{logical; if \code{TRUE}, missing values are omitted when the
 column centers and scales are computed. With the default \code{FALSE} a column

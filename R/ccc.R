@@ -27,8 +27,8 @@
 #' used. Infinite values carry no comparable convention - they leave the
 #' moments undefined and are rejected with an error.
 #'
-#' @param x a numeric vector
-#' @param y a numeric vector of equal length to `x`
+#' @param x a numeric vector.
+#' @param y a numeric vector of equal length to `x`.
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned. With perfect
@@ -44,7 +44,7 @@
 #' `"asymptotic"`.
 #' 
 #' @param na.rm logical; if `TRUE`, incomplete observation pairs are
-#' removed before computation
+#' removed before computation.
 #' @param ... additional arguments controlling the bootstrap procedure.
 #' Currently `R`, `parallel` and `ncpus` are supported.
 #'
@@ -59,13 +59,13 @@
 #' Additional diagnostics are stored as attributes:
 #'
 #' \describe{
-#'   \item{`nObs`}{number of observations used}
-#'   \item{`scaleShift`}{scale shift parameter}
-#'   \item{`locationShift`}{location shift parameter}
-#'   \item{`biasCorrection`}{bias correction factor}
-#'   \item{`method`}{confidence interval method, if applicable}
-#'   \item{`confLevel`}{confidence level, if applicable}
-#'   \item{`sides`}{confidence interval type, if applicable}
+#'   \item{`nObs`}{number of observations used.}
+#'   \item{`scaleShift`}{scale shift parameter.}
+#'   \item{`locationShift`}{location shift parameter.}
+#'   \item{`biasCorrection`}{bias correction factor.}
+#'   \item{`method`}{confidence interval method, if applicable.}
+#'   \item{`confLevel`}{confidence level, if applicable.}
+#'   \item{`sides`}{confidence interval type, if applicable.}
 #' }
 #'
 #' @references

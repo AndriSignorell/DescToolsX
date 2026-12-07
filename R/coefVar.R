@@ -55,9 +55,9 @@
 #' @aliases coefVar coefVar.lm coefVar.aov coefVar.default coefVarCI
 #'
 #' @param x a non-empty numeric vector of data values, or a fitted model for
-#' the `lm`/`aov` methods
+#' the `lm`/`aov` methods.
 #' @param weights a numeric vector of weights the same length as `x`
-#' giving the weights to use for elements of `x`
+#' giving the weights to use for elements of `x`.
 #' @param unbiased logical; whether to apply a bias correction. See Details.
 #' Defaults to `FALSE`.
 #' 
@@ -74,7 +74,7 @@
 #' 
 #' @param na.rm logical. Should missing values be removed? Defaults to
 #' `FALSE`, in which case missing values are an error.
-#' @param \dots further arguments
+#' @param \dots further arguments.
 #' @return an unnamed numeric scalar containing the coefficient of variation
 #' for `coefVar()`. If recycling in `coefVarCI()` yields a
 #' single case, it returns a named numeric vector with elements:

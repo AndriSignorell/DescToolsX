@@ -13,10 +13,10 @@ boxCoxInv(x, lambda, tol = 0.000001)
 \item{x}{a numeric vector. Must contain strictly positive values
 (except \code{NA}s).}
 
-\item{lambda}{a single numeric transformation parameter}
+\item{lambda}{a single numeric transformation parameter.}
 
 \item{tol}{numeric tolerance for detecting the special case
-\eqn{\lambda \approx 0}}
+\eqn{\lambda \approx 0}.}
 }
 \value{
 a numeric vector of the same length as \code{x}. An input

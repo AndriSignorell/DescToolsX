@@ -7,11 +7,11 @@
 nmse(x, ref, trainY, na.rm = FALSE)
 }
 \arguments{
-\item{x}{numeric vector of predicted values}
+\item{x}{numeric vector of predicted values.}
 
-\item{ref}{numeric vector of reference (true) values}
+\item{ref}{numeric vector of reference (true) values.}
 
-\item{trainY}{numeric vector used as the normalization baseline}
+\item{trainY}{numeric vector used as the normalization baseline.}
 
 \item{na.rm}{logical; whether to remove incomplete cases before the
 computation. Defaults to \code{FALSE}, in which case a missing value

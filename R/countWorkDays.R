@@ -15,10 +15,10 @@
 #' Holidays outside the interval are ignored, as are holidays falling on a
 #' non-work day; duplicated holiday dates are counted once.
 #'
-#' @param from initial dates
-#' @param to final dates
+#' @param from initial dates.
+#' @param to final dates.
 #' @param holidays a vector of dates (or strings coercible with
-#' [as.Date()]) to exclude
+#' [as.Date()]) to exclude.
 #' @param nonWorkDays a character vector containing the English three-letter
 #' weekday abbreviations to be treated as non-work days, i.e. a subset of
 #' `c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")`. Default is

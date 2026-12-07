@@ -28,7 +28,7 @@
 #' @name freq
 #' @aliases freq print.Freq
 #' 
-#' @param x variable to be described; may be any atomic type
+#' @param x variable to be described; may be any atomic type.
 #' @param breaks either a vector of two or more cut points or a single number
 #' (greater than or equal to 2) giving the number of intervals into which x is
 #' to be cut. For dates, a character interval specification accepted by
@@ -60,11 +60,11 @@
 #' @return an object of class `"Freq"` inheriting from `data.frame`,
 #' with columns:
 #' \describe{
-#'   \item{`level`}{levels or intervals of the tabulated variable}
-#'   \item{`freq`}{absolute frequencies}
-#'   \item{`perc`}{relative frequencies}
-#'   \item{`cumfreq`}{cumulative absolute frequencies}
-#'   \item{`cumperc`}{cumulative relative frequencies}
+#'   \item{`level`}{levels or intervals of the tabulated variable.}
+#'   \item{`freq`}{absolute frequencies.}
+#'   \item{`perc`}{relative frequencies.}
+#'   \item{`cumfreq`}{cumulative absolute frequencies.}
+#'   \item{`cumperc`}{cumulative relative frequencies.}
 #' }
 #' 
 #' @examples
@@ -172,7 +172,7 @@ freq <- function(x,
 
 #' @rdname freq
 #' @method print Freq
-#' @param digits number of digits used to display relative frequencies
+#' @param digits number of digits used to display relative frequencies.
 #' @export
 print.Freq <- function(x, digits = NULL, ...) {
   

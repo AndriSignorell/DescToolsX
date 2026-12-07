@@ -13,21 +13,21 @@
 #' @aliases freq2D freq2D.default freq2D.formula
 #' 
 #' @param x a vector of x values, or a data frame whose first two columns
-#' contain the x and y values
-#' @param y a vector of y values
-#' @param formula a [formula()], such as `y ~ x`
+#' contain the x and y values.
+#' @param y a vector of y values.
+#' @param formula a [formula()], such as `y ~ x`.
 #' @param data a `data.frame`, `matrix`, or `list` from which
-#' the variables in `formula` should be taken
+#' the variables in `formula` should be taken.
 #' @param subset an optional expression specifying a subset of observations,
-#' evaluated in `data` (`subset = depth > 100`), as in [plot.formula()]
+#' evaluated in `data` (`subset = depth > 100`), as in [plot.formula()].
 #' @param na.action a function which indicates what should happen when the data
 #' contain missing values. Defaults to [na.omit()].
 #' @param nBins the desired number of bins for the output, a scalar or a vector of
-#' length 2
+#' length 2.
 #' @param pad number of rows and columns to add to each margin, containing only
-#' zeros
-#' @param dnn names for the dimensions in the result
-#' @param \dots named arguments passed to the default method
+#' zeros.
+#' @param dnn names for the dimensions in the result.
+#' @param \dots named arguments passed to the default method.
 #' 
 #' @return a frequency matrix whose rows represent the y bins in descending
 #' order and whose columns represent the x bins

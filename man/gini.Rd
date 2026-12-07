@@ -15,7 +15,7 @@ gini(
 )
 }
 \arguments{
-\item{x}{numeric vector of non-negative values}
+\item{x}{numeric vector of non-negative values.}
 
 \item{conf.level}{confidence level of the interval. If set to \code{NA}
 (the default), only the point estimate is returned.}
@@ -30,9 +30,9 @@ correction factor \eqn{n/(n-1)}, with \eqn{n} the effective sample size
 \eqn{1/(1 - \sum w_i^2)}.}
 
 \item{weights}{optional non-negative numeric vector with the same length as
-\code{x}}
+\code{x}.}
 
-\item{na.rm}{logical; whether to remove missing values before computation}
+\item{na.rm}{logical; whether to remove missing values before computation.}
 
 \item{\dots}{additional arguments passed to the bootstrap procedure:
 \describe{
@@ -47,9 +47,9 @@ correction factor \eqn{n/(n-1)}, with \eqn{n} the effective sample size
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
 numeric vector with elements:
 \describe{
-\item{\code{est}}{point estimate of the Gini coefficient}
-\item{\code{lci}}{lower confidence interval bound}
-\item{\code{uci}}{upper confidence interval bound}
+\item{\code{est}}{point estimate of the Gini coefficient.}
+\item{\code{lci}}{lower confidence interval bound.}
+\item{\code{uci}}{upper confidence interval bound.}
 }
 }
 \description{
