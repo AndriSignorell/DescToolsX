@@ -16,7 +16,9 @@
 #' @param right logical; passed to `cut()`, defining interval closure
 #' 
 #' @param ... further arguments passed to methods
-#' @param verbose amount of printed output
+#' @param output character string controlling the amount of printed output,
+#'   one of `"default"`, `"reduced"` or `"extended"`. `NULL` (default)
+#'   uses the level given to [desc()].
 #'
 #' @details
 #' The function summarizes how a numeric variable `x` differs across
@@ -28,7 +30,7 @@
 #'   \item Kruskal-Wallis test with effect size (\eqn{\eta^2})
 #'   \item Levene's test for homogeneity of variance
 #'   \item Kendall's Tau-b with confidence interval and p-value
-#'   \item Spearman correlation (reported for higher verbosity levels)
+#'   \item Spearman correlation (reported at `output = "extended"`)
 #' }
 #'
 #' **Binary outcomes**
@@ -99,11 +101,11 @@
 #' desc(quality ~ delivery_min, Pizza)
 #'
 #' # more detail
-#' desc(quality ~ delivery_min, Pizza, verbose = 3)
+#' desc(quality ~ delivery_min, Pizza, output = "extended")
 #'
 #' # store result, print and plot separately
 #' d <- desc(quality ~ delivery_min, Pizza, plotit = FALSE)
-#' print(d, verbose = 1)
+#' print(d, output = "reduced")
 #'
 #' # the plots, see pharos::plot.Desc.qn()
 #' plot(d, which = 1)                     # spineplot
@@ -169,7 +171,7 @@ NULL
   tauBP  <- cor.test(as.integer(yOk), xOk,
                      method = "kendall", exact = FALSE)$p.value
   
-  # ── 7. Spearman (verbose >= 3) ───────────────────────────────────────────────
+  # ── 7. Spearman (extended) ───────────────────────────────────────────────
   spearmanR  <- cor(as.integer(yOk), xOk, method = "spearman")
   spearmanCI <- corCI(spearmanR, n = nValid, conf.level = conf.level)
   spearmanP  <- cor.test(as.integer(yOk), xOk,
@@ -243,9 +245,9 @@ NULL
   
 #' @rdname desc.qn
 #' @export
-print.Desc.qn <- function(x, verbose = NULL, ...) {
+print.Desc.qn <- function(x, output = NULL, ...) {
 
-  verbose <- verbose %||% x$meta$verbose %||% getOption("DescTools.verbose", default = 2L)
+  output <- .resolveOutput(output %||% x$meta$output)
   
   .printHeader(x$meta)
   
@@ -253,18 +255,13 @@ print.Desc.qn <- function(x, verbose = NULL, ...) {
   
   # ── Gruppenweise Kennzahlen ───────────────────────────────────────────────────
   
-  # Zeilenauswahl nach verbose
-  rows <- switch(as.character(verbose),
-                 "1" = c("median", "n", "np"),
-                 "2" = c("median", "iqr", "n", "np"),
-                 x$res$grpTable   # verbose = 3: alles, direkt zurückgeben
-  )
-  
-  if (verbose <= 2L) {
-    printCharMatrix(x$res$grpTable[rows, , drop = FALSE], sep = 3)
-  } else {
-    printCharMatrix(x$res$grpTable, sep=3)
-  }
+  # Zeilenauswahl nach output
+  rows <- switch(output,
+                 "reduced"  = c("median", "n", "np"),
+                 "default"  = c("median", "iqr", "n", "np"),
+                 "extended" = rownames(x$res$grpTable))
+
+  printCharMatrix(x$res$grpTable[rows, , drop = FALSE], sep = 3)
   
   
   fmtR <- function(r, ci, p){
@@ -283,7 +280,7 @@ print.Desc.qn <- function(x, verbose = NULL, ...) {
               x$res$eta2, attr(x$res$eta2, "label")))
   
   # ── Levene ───────────────────────────────────────────────────────────────────
-  if (verbose >= 2L) {
+  if (output != "reduced") {
     cat("\nLevene's test for homogeneity of variance (center = median):\n")
     cat(sprintf("  F = %.4f,  df1 = %d,  df2 = %d,  p = %s\n",
                 x$res$levene[[1L]][1L],
@@ -300,13 +297,13 @@ print.Desc.qn <- function(x, verbose = NULL, ...) {
   }
   
   # ── Tau-b ────────────────────────────────────────────────────────────────────
-  if (verbose >= 2L) {
+  if (output != "reduced") {
     cat(sprintf("\nKendall Tau-b:  %s\n",
                 fmtR(x$res$tauB$r, x$res$tauB$ci, x$res$tauB$p)))
   }
   
   # ── Spearman ─────────────────────────────────────────────────────────────────
-  if (verbose >= 3L) {
+  if (output == "extended") {
     cat(sprintf("Spearman r:     %s\n",
                 fmtR(x$res$spearman$r, x$res$spearman$ci, x$res$spearman$p)))
   }

@@ -55,11 +55,11 @@
 #' @export
 desc.logical <- function(x, order = "level", conf.level = 0.95,
                          includeX = TRUE,
-                         main = NULL, verbose = NULL, plotit = NULL,
+                         main = NULL, output = NULL, plotit = NULL,
                          digits = NULL, ...) {
   .descLogicalCore(x, xname = deparse(substitute(x)), order = order,
                    conf.level = conf.level, includeX = includeX,
-                   main = main, verbose = verbose, plotit = plotit,
+                   main = main, output = output, plotit = plotit,
                    digits = digits, ...)
 }
 
@@ -74,7 +74,7 @@ desc.logical <- function(x, order = "level", conf.level = 0.95,
 # desc.numeric()/desc.factor() rather than directly by the user.
 .descLogicalCore <- function(x, xname, order = "level", conf.level = 0.95,
                              includeX = TRUE,
-                             main = NULL, verbose = NULL, plotit = NULL,
+                             main = NULL, output = NULL, plotit = NULL,
                              digits = NULL, ...) {
   
   total_n <- length(x)
@@ -85,7 +85,7 @@ desc.logical <- function(x, order = "level", conf.level = 0.95,
     main <- xname
   
   if (n == 0L)
-    return(.descAllNA(x, xname, main, plotit, verbose))
+    return(.descAllNA(x, xname, main, plotit, output))
   
   ff <- table(x)
   
@@ -105,7 +105,7 @@ desc.logical <- function(x, order = "level", conf.level = 0.95,
   }
   
   res <- list(
-    meta = .descMeta(x, xname, main, plotit, verbose),
+    meta = .descMeta(x, xname, main, plotit, output),
     length = total_n,
     n = n,
     NAs = total_n - n,

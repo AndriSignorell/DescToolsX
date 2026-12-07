@@ -14,6 +14,9 @@
 #'   `"Desc.qq"` for the print and plot methods
 #' @param y a categorical variable
 #' @param digits currently unused
+#' @param output character string controlling the amount of printed output,
+#'   one of `"default"`, `"reduced"` or `"extended"`, see [desc.table()].
+#'   `NULL` (default) uses the level given to [desc()].
 #' @param which integer vector selecting the plots to draw, passed on to
 #'   [pharos::plot.Desc.table()], see section **Plots**. Default `1`.
 #' @param \dots further arguments. In `.descQQ()` passed to [desc()], in
@@ -96,7 +99,7 @@ NULL
 
 #' @rdname desc.qq
 #' @exportS3Method
-print.Desc.qq <- function(x, digits = NULL, ...) {
+print.Desc.qq <- function(x, digits = NULL, output = NULL, ...) {
   
   .printHeader(x$meta)
   
@@ -106,7 +109,10 @@ print.Desc.qq <- function(x, digits = NULL, ...) {
   # only the pair is plotted, once
   res <- x$res
   res$meta$plotit <- FALSE
-  print.Desc.table(res, printHeader=FALSE, ...)
+  # desc.formula() keeps 'output' for the pair, the inner table does not
+  # know it
+  print.Desc.table(res, output = output %||% x$meta$output,
+                   printHeader=FALSE, ...)
 
   .plotIfRequested(x)
 }

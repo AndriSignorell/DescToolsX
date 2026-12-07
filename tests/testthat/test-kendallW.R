@@ -33,13 +33,13 @@ test_that("kendallW warns when ties present and correct = FALSE", {
   expect_warning(kendallW(.anxiety, correct = FALSE), "ties")
 })
 
-test_that("kendallW test = TRUE returns an htest object", {
-  res <- kendallW(.anxiety, correct = TRUE, test = TRUE)
+test_that("kendallW output = 'test' returns an htest object", {
+  res <- kendallW(.anxiety, correct = TRUE, output = "test")
   expect_s3_class(res, "htest")
 })
 
-test_that("kendallW test = TRUE has estimate, statistic, p.value", {
-  res <- kendallW(.anxiety, correct = TRUE, test = TRUE)
+test_that("kendallW output = 'test' has estimate, statistic, p.value", {
+  res <- kendallW(.anxiety, correct = TRUE, output = "test")
   expect_named(res, c("estimate","parameter","statistic","p.value",
                       "alternative","method","data.name"))
 })
@@ -59,7 +59,7 @@ test_that("kendallW is equivalent to friedman.test for the doc example", {
     present   = c(3L, 4L, 6L),
     interest  = c(8L, 8L, 8L)
   )
-  kw  <- kendallW(t(d.att[, -1]), test = TRUE)
+  kw  <- kendallW(t(d.att[, -1]), output = "test")
   frd <- friedman.test(y = as.matrix(d.att[, -1]), groups = d.att$id)
   expect_equal(unname(kw$statistic), unname(frd$statistic), tolerance = 1e-6)
 })

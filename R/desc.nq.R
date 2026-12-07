@@ -16,6 +16,8 @@
 #' @param which integer vector selecting the plots to draw, one plot per
 #'   element, see section **Plots**. Default `1`.
 #' @param digits currently unused
+#' @param output accepted for consistency with the other descriptions, see
+#'   [desc()]; this one has a single level
 #' @param \dots further arguments. In `.descNQ()` unused, in `print()`
 #'   passed to [bedrock::printCharMatrix()]. In `plot()` they are passed on
 #'   to the plot function selected by `which` (see section **Plots**, where
@@ -127,7 +129,8 @@ NULL
 
 #' @rdname desc.nq
 #' @export
-print.Desc.nq <- function(x, digits = NULL, ...) {
+# output is a formal so that it does not travel on to printCharMatrix()
+print.Desc.nq <- function(x, digits = NULL, output = NULL, ...) {
 
   .printHeader(x$meta)
   

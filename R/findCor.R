@@ -19,7 +19,6 @@
 #'     \item `"report"` for a detailed list of removed and retained
 #'       variables and the decision log
 #'   }
-#' @param verbose logical; if `TRUE`, progress information is printed
 #'
 #' @details
 #' The function iteratively examines pairs of variables with correlations above
@@ -62,8 +61,7 @@
 findCor <- function(x,
                       cutoff = 0.9,
                       method = c("mean", "max", "median"),
-                      output = c("index", "names", "logical", "report"),
-                      verbose = FALSE) {
+                      output = c("index", "names", "logical", "report")) {
   
   # --- Argument handling ---
   method <- match.arg(method)
@@ -75,8 +73,6 @@ findCor <- function(x,
   if (!is.numeric(x))
     stop("x must be a numeric correlation matrix")
 
-  checkFlag(verbose)
-  
   # isSymmetric() on the unnamed matrix: all.equal() also compares
   # dimnames, so a matrix whose row and column names differ was rejected
   # as asymmetric even when it was numerically symmetric
@@ -127,13 +123,6 @@ findCor <- function(x,
       if (is.na(cij)) next
       
       if (cij > cutoff) {
-        
-        if (verbose) {
-          message(sprintf(
-            "Comparing %d vs %d (corr=%.3f): score_i=%.3f, score_j=%.3f",
-            ord[i], ord[j], cij, scores[ord[i]], scores[ord[j]]
-          ))
-        }
         
         # ord sorts by decreasing score, so for i < j the first branch
         # always held and the else was unreachable. Kept as a single

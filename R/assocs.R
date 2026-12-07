@@ -9,30 +9,28 @@
 #'
 #' Performs no computation of its own: the concordance-based ordinal
 #' measures come from `ordAssocs()`, the remaining ones from their
-#' respective exported functions. Its job is to collect them, stage the
-#' level of detail via `verbose`, and format the result.
+#' respective exported functions. Its job is to collect them and
+#' format the result.
 #'
 #' Not exported - the measures are individually available through
 #' `gkGamma()`, `kendallTauA()`, `kendallTauB()`,
 #' `stuartTauC()`, `somersDelta()` and `cStat()`. This
 #' function exists only to assemble the block `desc.table()` prints,
-#' and its shape (row selection via `verbose`, column names varying
-#' with it) is tied to that output rather than to a stable public contract.
+#' and its shape is tied to that output rather than to a stable public contract.
 #'
 #' @param x a two-dimensional contingency table or matrix
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   no confidence interval will be calculated. Default is 0.95.
-#' @param verbose integer from 1 to 3 controlling how many measures are included.
-#'   Levels 1 and 2 return the contingency coefficient, Cramer's V and
-#'   Kendall's Tau-b; level 3 adds the remaining measures.
+#'
+#' The first three rows (contingency coefficient, Cramer's V, Kendall's
+#' Tau-b) are what `desc.table()` shows by default, the remaining ones are
+#' added at `output = "extended"`.
 #'
 #' @return numeric matrix of class `AssocsTab`, one row per measure and
 #'   the columns `est`, `lci`, and `uci`
 #'
 #' @noRd
-.assocsTab <- function(x, conf.level = 0.95, verbose = 2){
-
-  verbose <- .checkVerbose(verbose)
+.assocsTab <- function(x, conf.level = 0.95){
 
   # all association measures combined for table description
   ords <- ordAssocs(x, conf.level = conf.level)
@@ -40,7 +38,7 @@
   # ordAssocs() returns bare scalars when conf.level is NA and c(est, lci,
   # uci) otherwise; rbind() would recycle a scalar across all three
   # columns, so pad explicitly. Keeps every row 3 wide and the column
-  # names fixed, independent of conf.level and verbose.
+  # names fixed, independent of conf.level.
   .row <- function(z) if(length(z) == 3L) unname(z) else c(unname(z[1L]), NA, NA)
 
   # conf.level = NA is a legal value for every measure below and simply
@@ -48,22 +46,19 @@
   # conf.level, one omitting it) were the same call twice.
   res <- rbind("Contingency Coeff." = .row(contCoef(x, conf.level = conf.level)),
                "Cramer V"           = .row(cramerV(x, conf.level = conf.level)),
-               "Kendall Tau-b"      = .row(ords$tauB))
-
-  if(verbose == 3) {
-    res <- rbind(res
-                 , "Goodman Kruskal Gamma" = .row(ords$gamma)
-                 , "Stuart Tau-c"          = .row(ords$tauC)
-                 , "Somers D R|C"          = .row(ords$somers)
-                 , "Pearson Correlation"   = .row(pearsonCor(x, conf.level = conf.level))
-                 , "Spearman Correlation"  = .row(spearmanCor(x, conf.level = conf.level))
-                 , "Lambda R|C"            = .row(gkLambda(x, direction = "row", conf.level = conf.level))
-                 , "Lambda sym"            = .row(gkLambda(x, direction = "sym", conf.level = conf.level))
-                 , "Uncertainty Coeff. R|C"  = .row(uncertCoef(x, direction = "row", conf.level = conf.level))
-                 , "Uncertainty Coeff. sym"  = .row(uncertCoef(x, direction = "sym", conf.level = conf.level))
-                 , "Mutual Information"    = .row(mutInf(x))
-    )
-  }
+               "Kendall Tau-b"      = .row(ords$tauB),
+               "Goodman Kruskal Gamma" = .row(ords$gamma),
+               "Stuart Tau-c"          = .row(ords$tauC),
+               "Somers D R|C"          = .row(ords$somers),
+               # a perfect correlation has no interval and warns about it; the NA
+               # bounds say as much, and not every level prints these rows
+               "Pearson Correlation"   = .row(suppressWarnings(pearsonCor(x, conf.level = conf.level))),
+               "Spearman Correlation"  = .row(suppressWarnings(spearmanCor(x, conf.level = conf.level))),
+               "Lambda R|C"            = .row(gkLambda(x, direction = "row", conf.level = conf.level)),
+               "Lambda sym"            = .row(gkLambda(x, direction = "sym", conf.level = conf.level)),
+               "Uncertainty Coeff. R|C"  = .row(uncertCoef(x, direction = "row", conf.level = conf.level)),
+               "Uncertainty Coeff. sym"  = .row(uncertCoef(x, direction = "sym", conf.level = conf.level)),
+               "Mutual Information"    = .row(mutInf(x)))
 
   colnames(res) <- c("est", "lci", "uci")
 

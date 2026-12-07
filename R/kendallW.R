@@ -34,10 +34,10 @@
 #' raters (in columns)
 #' @param correct a logical indicating whether the coefficient should be
 #' corrected for ties within raters (default `FALSE`)
-#' @param test a logical indicating whether the test statistic and p-value
-#' should be reported (default `FALSE`)
+#' @param output character string, either `"estimate"` (default) for the
+#' coefficient only, or `"test"` for the test statistic and p-value
 #'
-#' @return if `test = FALSE`, a numeric scalar containing Kendall's W.
+#' @return if `output = "estimate"`, a numeric scalar containing Kendall's W.
 #' Otherwise an object of class `"htest"` with components:
 #' \describe{
 #'   \item{`statistic`}{chi-squared test statistic}
@@ -71,7 +71,7 @@
 #' kendallW(anxiety, TRUE)
 #' 
 #' # with test results
-#' kendallW(anxiety, TRUE, test=TRUE)
+#' kendallW(anxiety, TRUE, output="test")
 #' 
 #' # example from Siegel and Castellan (1988)
 #' d.att <- data.frame(
@@ -86,7 +86,7 @@
 #'   interest  = c(8,8,8)
 #' )
 #' 
-#' kendallW(t(d.att[, -1]), test = TRUE)
+#' kendallW(t(d.att[, -1]), output = "test")
 #' 
 #' # which is perfectly the same as
 #' friedman.test(y=as.matrix(d.att[,-1]), groups = d.att$id)
@@ -101,7 +101,10 @@
 #'
 #'
 #' @export
-kendallW <- function(x, correct=FALSE, test=FALSE) {
+kendallW <- function(x, correct = FALSE,
+                     output = c("estimate", "test")) {
+
+  output <- match.arg(output)
   
   # see also old Jim Lemon function kendall.w
   # other solution: library(irr);  kendall(ratings, correct = TRUE)
@@ -178,7 +181,7 @@ kendallW <- function(x, correct=FALSE, test=FALSE) {
     
   }
   
-  if(test){
+  if(output == "test"){
     p.value <- pchisq(stat, ns-1, lower.tail = FALSE)
     method <- paste("Kendall's coefficient of concordance", coeff.name)
     

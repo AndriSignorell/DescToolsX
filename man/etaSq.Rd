@@ -8,11 +8,11 @@
 \alias{aovlErrorTerms}
 \title{Effect Size Calculations for ANOVAs}
 \usage{
-etaSq(fit, type = 2, anova = FALSE)
+etaSq(fit, type = 2, output = c("default", "extended"))
 
-\method{etaSq}{lm}(fit, type = 2, anova = FALSE)
+\method{etaSq}{lm}(fit, type = 2, output = c("default", "extended"))
 
-\method{etaSq}{aovlist}(fit, type = 1, anova = FALSE)
+\method{etaSq}{aovlist}(fit, type = 1, output = c("default", "extended"))
 
 aovlDetails(fit)
 
@@ -28,14 +28,14 @@ the response.}
 \item{type}{type of sums of squares to calculate.
 \code{etaSq.aovlist()} requires \code{type = 1}, which is its default.}
 
-\item{anova}{logical; whether to include the full ANOVA table with the
-effect sizes}
+\item{output}{character string, either \code{"default"} for the effect sizes
+only, or \code{"extended"} to include the full ANOVA table}
 }
 \value{
 for \code{etaSq.lm()}, a numeric matrix with one row per model term
 and columns \code{eta.sq} and \code{eta.sq.part}; for
 \code{etaSq.aovlist()}, a numeric matrix that additionally contains
-\code{eta.sq.gen}. If \code{anova = TRUE}, ANOVA statistics are included in
+\code{eta.sq.gen}. If \code{output = "extended"}, ANOVA statistics are included in
 additional columns. \code{aovlDetails()} returns a data frame of effect
 terms and their ANOVA statistics, while \code{aovlErrorTerms()} returns a
 list with components:
@@ -114,7 +114,7 @@ dfSPF <- data.frame(id=factor(rep(1:(3*10), times=3)),
 					IVwth=factor(rep(1:3, each=3*10)),
 					DV=c(DV_t1, DV_t2, DV_t3))
 spf <- aov(DV ~ IVbtw*IVwth + Error(id/IVwth), data=dfSPF)
-etaSq(spf, type=1, anova=TRUE)
+etaSq(spf, type=1, output="extended")
 
 }
 \references{

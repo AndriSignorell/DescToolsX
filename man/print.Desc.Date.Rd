@@ -4,21 +4,21 @@
 \alias{print.Desc.Date}
 \title{Print method for \code{"Desc.Date"} objects}
 \usage{
-\method{print}{Desc.Date}(x, verbose = NULL, ...)
+\method{print}{Desc.Date}(x, output = NULL, ...)
 }
 \arguments{
 \item{x}{an object of class \code{"Desc.Date"}}
 
-\item{verbose}{integer controlling the amount of printed detail.
-If \code{NULL}, the verbosity stored in the object metadata is used.
+\item{output}{character string controlling the amount of printed
+output. If \code{NULL} (default), the level given to \code{\link[=desc]{desc()}} is used.
 
 \describe{
-\item{0--1}{core statistics only (range, span, coverage,
+\item{\code{"reduced"}}{core statistics only (range, span, coverage,
 quantiles, and sentinel detection)}
-\item{2}{additionally prints weekday distribution with observed
+\item{\code{"default"}}{additionally prints weekday distribution with observed
 counts, expected counts, standardized residuals and
 chi-square p-value}
-\item{3}{additionally prints month distribution}
+\item{\code{"extended"}}{additionally prints month distribution}
 }}
 
 \item{...}{further arguments passed to underlying print methods}
@@ -33,7 +33,7 @@ by \code{\link[=desc]{desc()}}. The output includes core time-axis statistics
 such as range, span, coverage and fundamental quantiles.
 }
 \details{
-Depending on the selected verbosity level, weekday and month
+Depending on \code{output}, weekday and month
 distributions are shown including observed and expected counts,
 standardized residuals and chi-square p-values.
 

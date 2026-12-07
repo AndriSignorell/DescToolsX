@@ -36,8 +36,8 @@ boundary rather than at \eqn{\pm\infty}.}
 \item{fpc}{finite population correction, the sampling fraction \eqn{n/N}
 in \eqn{[0, 1)} (default \code{0})}
 
-\item{output}{output format, either \code{"default"} (default) or
-\code{"extended"} for extended results}
+\item{output}{character string, either \code{"default"} for the estimate
+only, or \code{"extended"} for the full list of results, see Value}
 
 \item{...}{must be empty. Named arguments are rejected rather than
 silently ignored.}

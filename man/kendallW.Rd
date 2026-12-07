@@ -4,7 +4,7 @@
 \alias{kendallW}
 \title{Kendall's Coefficient of Concordance W}
 \usage{
-kendallW(x, correct = FALSE, test = FALSE)
+kendallW(x, correct = FALSE, output = c("estimate", "test"))
 }
 \arguments{
 \item{x}{\eqn{n \times m}{k x m} matrix or dataframe, k subjects (in rows) m
@@ -13,11 +13,11 @@ raters (in columns)}
 \item{correct}{a logical indicating whether the coefficient should be
 corrected for ties within raters (default \code{FALSE})}
 
-\item{test}{a logical indicating whether the test statistic and p-value
-should be reported (default \code{FALSE})}
+\item{output}{character string, either \code{"estimate"} (default) for the
+coefficient only, or \code{"test"} for the test statistic and p-value}
 }
 \value{
-if \code{test = FALSE}, a numeric scalar containing Kendall's W.
+if \code{output = "estimate"}, a numeric scalar containing Kendall's W.
 Otherwise an object of class \code{"htest"} with components:
 \describe{
 \item{\code{statistic}}{chi-squared test statistic}
@@ -72,7 +72,7 @@ anxiety <- data.frame(rater1=c(3,3,3,4,5,5,2,3,5,2,2,6,1,5,2,2,1,2,4,3),
 kendallW(anxiety, TRUE)
 
 # with test results
-kendallW(anxiety, TRUE, test=TRUE)
+kendallW(anxiety, TRUE, output="test")
 
 # example from Siegel and Castellan (1988)
 d.att <- data.frame(
@@ -87,7 +87,7 @@ d.att <- data.frame(
   interest  = c(8,8,8)
 )
 
-kendallW(t(d.att[, -1]), test = TRUE)
+kendallW(t(d.att[, -1]), output = "test")
 
 # which is perfectly the same as
 friedman.test(y=as.matrix(d.att[,-1]), groups = d.att$id)

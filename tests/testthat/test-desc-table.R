@@ -66,11 +66,11 @@ test_that("n-dim tables test mutual independence like summary.table()", {
   expect_s3_class(desc(array(1:8, c(2, 2, 2))), "Desc.table")
 })
 
-test_that("verbose is stored and every level prints", {
-  for (v in 1:3) {
-    dm <- desc(m, verbose = v)
-    dt <- desc(tab, verbose = v)
-    expect_equal(dm$verbose, v)
+test_that("output is stored and every level prints", {
+  for (v in c("reduced", "default", "extended")) {
+    dm <- desc(m, output = v)
+    dt <- desc(tab, output = v)
+    expect_identical(dm$meta$output, v)
     expect_output(expect_invisible(print(dm)), "Chi-squared", info = v)
     expect_output(print(dt), "Fisher", info = v)
   }
@@ -84,17 +84,59 @@ test_that(".chisqIndependence() applies Yates only to 2x2", {
 
 
 test_that("the conf. level legend accompanies every table of intervals", {
-  # 2x2: the estimates table with intervals appears from verbose = 2 on;
+  # 2x2: the estimates table with intervals appears unless reduced;
   # its legend used to be unreachable
-  out1 <- capture.output(print(desc(tab, verbose = 1)))
-  out2 <- capture.output(print(desc(tab, verbose = 2)))
+  out1 <- capture.output(print(desc(tab, output = "reduced")))
+  out2 <- capture.output(print(desc(tab, output = "default")))
   expect_false(any(grepl("conf. level", out1, fixed = TRUE)))
   expect_true(any(grepl("95% conf. level", out2, fixed = TRUE)))
-  # r x c: intervals only in the full table of verbose = 3
+  # r x c: intervals only in the full table of the extended output
   expect_false(any(grepl("conf. level",
-                         capture.output(print(desc(m, verbose = 2))),
+                         capture.output(print(desc(m, output = "default"))),
                          fixed = TRUE)))
   expect_true(any(grepl("conf. level",
-                        capture.output(print(desc(m, verbose = 3))),
+                        capture.output(print(desc(m, output = "extended"))),
                         fixed = TRUE)))
+})
+
+test_that("output only selects what is printed, so print() can override it", {
+  lev <- c("reduced", "default", "extended")
+  for (z in list(m, tab)) {
+    strip <- function(d) { d$meta <- NULL; d }
+    # the interval of the contingency coefficient is bootstrapped
+    d <- lapply(lev, function(v) { set.seed(1); desc(z, output = v) })
+    expect_equal(strip(d[[1]]), strip(d[[3]]))
+    for (i in seq_along(lev))
+      expect_identical(capture.output(print(d[[2]], output = lev[i],
+                                            printHeader = FALSE)),
+                       capture.output(print(d[[i]], printHeader = FALSE)),
+                       info = lev[i])
+    # strictly more lines per level
+    k <- vapply(d, function(y) length(capture.output(print(y))), 1L)
+    expect_true(all(diff(k) > 0))
+  }
+})
+
+test_that("an explicit prop is respected at every level", {
+  d <- desc(m, prop = "cols", output = "extended")
+  expect_null(d$perctabExt)
+  expect_false(any(grepl("p.row", capture.output(print(d)), fixed = TRUE)))
+  out <- capture.output(print(desc(m, output = "extended")))
+  expect_true(any(grepl("p.row", out, fixed = TRUE)))
+  expect_true(any(grepl("p.col", out, fixed = TRUE)))
+})
+
+test_that("the 2x2 estimates show Cramer's V under its own name", {
+  # row 1 of the association table is the contingency coefficient
+  ln <- grep("Cramer's V",
+             capture.output(print(desc(tab, output = "extended"))),
+             value = TRUE)
+  expect_length(ln, 1L)
+  expect_match(ln, sprintf("%.3f", cramerV(tab)), fixed = TRUE)
+  expect_false(isTRUE(all.equal(round(unname(cramerV(tab)), 3),
+                                round(unname(contCoef(tab)), 3))))
+})
+
+test_that("a perfect association does not warn about rows not shown", {
+  expect_no_warning(desc(as.table(diag(3) * 5)))
 })

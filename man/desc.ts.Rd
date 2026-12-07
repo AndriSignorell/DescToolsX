@@ -11,7 +11,7 @@
   maxLag = 12,
   main = NULL,
   plotit = NULL,
-  verbose = NULL,
+  output = NULL,
   digits = NULL,
   ...
 )
@@ -34,9 +34,15 @@ If \code{NA}, no title is printed.}
 on the classes of the variables. Default can be defined by
 the option \code{plotit}, if it does not exist then it's set to \code{FALSE}.}
 
-\item{verbose}{integer controlling verbosity of table output.
-One of \code{1} (minimal), \code{2} (default), \code{3} (extensive).
-Applies to tables only.}
+\item{output}{character string controlling the amount of printed output,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default) uses
+the option \code{output} (see \code{\link[=setDescToolsXOption]{setDescToolsXOption()}}), and \code{"default"} if
+that is not set. Everything is computed in any case, so the level can
+also be chosen when printing: \code{print(x, output = "extended")}.
+The levels differ for dates, tables and the variable pairs
+numeric ~ numeric, categorical ~ numeric and
+categorical ~ categorical; the other descriptions accept the argument
+but have a single level.}
 
 \item{digits}{number of digits used to format numeric values}
 

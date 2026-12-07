@@ -8,8 +8,7 @@ findCor(
   x,
   cutoff = 0.9,
   method = c("mean", "max", "median"),
-  output = c("index", "names", "logical", "report"),
-  verbose = FALSE
+  output = c("index", "names", "logical", "report")
 )
 }
 \arguments{
@@ -29,8 +28,6 @@ One of \code{"mean"}, \code{"max"}, or \code{"median"}. Default is \code{"mean"}
 \item \code{"report"} for a detailed list of removed and retained
 variables and the decision log
 }}
-
-\item{verbose}{logical; if \code{TRUE}, progress information is printed}
 }
 \value{
 depending on \code{output}:

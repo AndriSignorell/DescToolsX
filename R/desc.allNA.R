@@ -5,10 +5,10 @@
 #
 # Downstream check: isTRUE(inherits(x, "Desc.AllNA"))
 #
-.descAllNA <- function(x, xname, main, plotit, verbose) {
+.descAllNA <- function(x, xname, main, plotit, output) {
   total_n <- length(x)
   res <- list(
-    meta   = .descMeta(x, xname, main, plotit, verbose),
+    meta   = .descMeta(x, xname, main, plotit, output),
     length = total_n,
     n      = 0L,
     NAs    = total_n,

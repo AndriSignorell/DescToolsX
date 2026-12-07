@@ -42,11 +42,11 @@ test_that("polychorCor estimator = 'ml' returns a numeric in [-1, 1]", {
   expect_lte(rho,  1)
 })
 
-test_that("polychorCor se = TRUE returns a list with expected components", {
+test_that("polychorCor output = 'extended' returns a list with expected components", {
   set.seed(3)
   x <- factor(sample(1:3, 80, replace = TRUE), ordered = TRUE)
   y <- factor(sample(1:3, 80, replace = TRUE), ordered = TRUE)
-  res <- polychorCor(x, y, estimator = "ml", returnSE = TRUE)
+  res <- polychorCor(x, y, estimator = "ml", output = "extended")
   expect_type(res, "list")
   expect_true(all(c("rho", "rowCuts", "colCuts", "var", "n") %in% names(res)))
 })
@@ -88,9 +88,9 @@ test_that("standard errors require ml", {
   a <- factor(sample(1:3, 100, replace = TRUE), ordered = TRUE)
   b <- factor(sample(1:3, 100, replace = TRUE), ordered = TRUE)
   
-  expect_error(polychorCor(a, b, estimator = "two-step", returnSE = TRUE), "ml")
+  expect_error(polychorCor(a, b, estimator = "two-step", output = "extended"), "ml")
   
-  res <- polychorCor(a, b, estimator = "ml", returnSE = TRUE)
+  res <- polychorCor(a, b, estimator = "ml", output = "extended")
   expect_s3_class(res, "Polychor")
   expect_identical(res$estimator, "ml")
 })

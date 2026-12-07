@@ -61,7 +61,7 @@
 #'   \item{`meta`}{metadata}
 #' }
 #'
-#' @seealso [desc()], [print.Desc.Date()]
+#' @seealso [desc()], [print.Desc.Date()], [plot.Desc.Date()]
 #'
 #' @method desc Date
 #' @family desc
@@ -73,7 +73,7 @@
 desc.Date <- function(x,
                       main    = NULL,
                       plotit  = NULL,
-                      verbose = NULL,
+                      output = NULL,
                       wprobs  = rep(1/7, 7),
                       mprobs  = NULL,
                       ...) {
@@ -88,7 +88,7 @@ desc.Date <- function(x,
   n      <- length(xOk)
 
   if (n == 0L)
-    return(.descAllNA(x, xname, main, plotit, verbose))
+    return(.descAllNA(x, xname, main, plotit, output))
 
   if (is.null(main))
     main <- xname
@@ -178,7 +178,7 @@ desc.Date <- function(x,
 
   res <- list(
 
-    meta = .descMeta(x, xname, main, plotit, verbose),
+    meta = .descMeta(x, xname, main, plotit, output),
 
     core = list(
       length     = nTotal,
@@ -221,7 +221,7 @@ desc.Date <- function(x,
 #' by [desc()]. The output includes core time-axis statistics
 #' such as range, span, coverage and fundamental quantiles.
 #'
-#' Depending on the selected verbosity level, weekday and month
+#' Depending on `output`, weekday and month
 #' distributions are shown including observed and expected counts,
 #' standardized residuals and chi-square p-values.
 #'
@@ -232,16 +232,16 @@ desc.Date <- function(x,
 #'
 #' @param x an object of class `"Desc.Date"`
 #'
-#' @param verbose integer controlling the amount of printed detail.
-#' If `NULL`, the verbosity stored in the object metadata is used.
+#' @param output character string controlling the amount of printed
+#' output. If `NULL` (default), the level given to [desc()] is used.
 #'
 #' \describe{
-#'   \item{0--1}{core statistics only (range, span, coverage,
+#'   \item{`"reduced"`}{core statistics only (range, span, coverage,
 #'               quantiles, and sentinel detection)}
-#'   \item{2}{additionally prints weekday distribution with observed
+#'   \item{`"default"`}{additionally prints weekday distribution with observed
 #'            counts, expected counts, standardized residuals and
 #'            chi-square p-value}
-#'   \item{3}{additionally prints month distribution}
+#'   \item{`"extended"`}{additionally prints month distribution}
 #' }
 #'
 #' @param ... further arguments passed to underlying print methods
@@ -263,12 +263,12 @@ desc.Date <- function(x,
 #'
 #' @method print Desc.Date
 #' @export
-print.Desc.Date <- function(x, verbose = NULL, ...) {
+print.Desc.Date <- function(x, output = NULL, ...) {
 
   .printHeader(x$meta)
 
-  verbose <- verbose %||% x$meta$verbose %||% 2
-  core    <- x$core
+  output <- .resolveOutput(output %||% x$meta$output)
+  core   <- x$core
 
   # -------------------------
   # Core (always)
@@ -295,8 +295,10 @@ print.Desc.Date <- function(x, verbose = NULL, ...) {
     cat("\n\u26A0 Sentinel detected:",
         paste(x$sentinel$reason, collapse = "; "), "\n")
 
-  if (verbose < 2)
-    return(invisible(x))
+  # .plotIfRequested() at every exit: the early returns skipped it, so
+  # plotit = TRUE never took effect for dates
+  if (output == "reduced")
+    return(.plotIfRequested(x))
 
   # -------------------------
   # Weekday block
@@ -317,8 +319,8 @@ print.Desc.Date <- function(x, verbose = NULL, ...) {
   printCharMatrix(out, align = c(rep("right", 5), "left"), showRowNames = FALSE, useCliStyle = TRUE)
   .printFootnote(gettextf("Chi-squared p-value: %s", fm(wd$p.value, fmt = "p")))
 
-  if (verbose < 3)
-    return(invisible(x))
+  if (output == "default")
+    return(.plotIfRequested(x))
 
   # -------------------------
   # Month block
@@ -338,6 +340,47 @@ print.Desc.Date <- function(x, verbose = NULL, ...) {
   colnames(out2) <- c("level", "obs", "perc", "stdres", "", "dev")
   printCharMatrix(out2, align = c(rep("right", 5), "left"), showRowNames = FALSE, useCliStyle = TRUE)
   .printFootnote(gettextf("Chi-squared p-value: %s", fm(mo$p.value, fmt = "p")))
+
+  .plotIfRequested(x)
+}
+
+
+#' Plot Method for Desc.Date Objects
+#'
+#' Bar plots of the weekday or month distribution of a date variable.
+#'
+#' @param x an object of class `"Desc.Date"`
+#' @param main main title for the plot; defaults to the title stored in
+#'   `x$meta$main`
+#' @param which integer vector selecting the plots to draw: `1` (default)
+#'   for the weekdays, `2` for the months
+#' @param ... further arguments passed to [pharos::plotBar()]
+#'
+#' @return `x`, invisibly
+#'
+#' @seealso [desc.Date()], [pharos::plotBar()]
+#'
+#' @examples
+#' d <- desc(Pizza$date, plotit = FALSE)
+#' plot(d)
+#' plot(d, which = 2)
+#'
+#' @method plot Desc.Date
+#' @export
+plot.Desc.Date <- function(x, main = x$meta$main, which = 1, ...) {
+
+  # abbreviated labels: barplot() drops full names that do not fit
+  bars <- function(height, labels)
+    pharos::plotBar(setNamesX(height, labels), main = main, ...)
+
+  for (j in which) {
+
+    switch(as.character(j),
+           "1" = bars(x$weekday$observed, format(as.Date("2023-01-02") + 0:6, "%a")),
+           "2" = bars(x$month$observed, format(as.Date(paste0("2023-", 1:12, "-01")), "%b")),
+           warning(gettextf("No plot defined for which = %s (valid: 1-2).", j))
+    )
+  }
 
   invisible(x)
 }

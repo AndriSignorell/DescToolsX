@@ -27,10 +27,15 @@
 #' on the classes of the variables. Default can be defined by 
 #' the option `plotit`, if it does not exist then it's set to `FALSE`.
 #' 
-#' @param verbose
-#' integer controlling verbosity of table output.
-#' One of `1` (minimal), `2` (default), `3` (extensive).
-#' Applies to tables only.
+#' @param output character string controlling the amount of printed output,
+#' one of `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses
+#' the option `output` (see [setDescToolsXOption()]), and `"default"` if
+#' that is not set. Everything is computed in any case, so the level can
+#' also be chosen when printing: `print(x, output = "extended")`.
+#' The levels differ for dates, tables and the variable pairs
+#' numeric ~ numeric, categorical ~ numeric and
+#' categorical ~ categorical; the other descriptions accept the argument
+#' but have a single level.
 #' 
 #' @param conf.level confidence level of the interval (default 0.95).
 #' If set to `NA`, no confidence interval is calculated.
@@ -123,7 +128,7 @@ print.Desc.list <- function(x, ...) {
     print(x$abstract)
   
   for (nm in names(x$data)) {
-    print(x$data[[nm]])
+    print(x$data[[nm]], ...)
   }
   
   invisible(x)
@@ -190,7 +195,25 @@ plot.Desc <- function(x, ...) {
   invisible(x)
 }
 
-.descMeta <- function(x, xname, main, plotit, verbose) {
+# Level of detail of a description: argument > option > "default".
+# The print methods pass `output %||% x$meta$output`, so a level given to
+# print() wins over the one given to desc().
+.resolveOutput <- function(output = NULL) {
+
+  output <- output %||% .getOption("output", "default")
+  levels <- c("default", "reduced", "extended")
+
+  i <- if (is.character(output) && length(output) == 1L)
+    pmatch(output, levels) else NA_integer_
+
+  if (is.na(i))
+    stop("'output' must be one of \"default\", \"reduced\" or \"extended\"",
+         call. = FALSE)
+
+  levels[i]
+}
+
+.descMeta <- function(x, xname, main, plotit, output) {
 
     list(
       xname      = xname,
@@ -201,7 +224,7 @@ plot.Desc <- function(x, ...) {
       plotit     = plotit %||% .getOption("plotit", FALSE),
       call       = match.call(),
       timestamp  = Sys.time(),
-      verbose    = verbose %||% getOption("Desc.verbose", 2)
+      output     = .resolveOutput(output)
     )
 
 }

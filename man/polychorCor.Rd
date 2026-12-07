@@ -8,9 +8,9 @@ polychorCor(
   x,
   y = NULL,
   estimator = c("two-step", "ml"),
-  returnSE = FALSE,
   control = list(),
   maxCor = 0.9999,
+  output = c("default", "extended"),
   ...
 )
 }
@@ -26,22 +26,24 @@ is constructed via \verb{table(x, y, \\dots)}.}
 \item{\code{"ml"}}{full maximum likelihood estimation}
 }}
 
-\item{returnSE}{logical; if \code{TRUE}, standard errors are computed via the
-Hessian matrix. This requires ml estimation, so it is an error to
-combine it with \code{estimator = "two-step"}.}
-
 \item{control}{a list of control parameters passed to \code{\link[stats:optim]{stats::optim()}}}
 
 \item{maxCor}{numeric; maximum absolute correlation allowed (default
 \code{0.9999}) to avoid numerical issues near the boundary}
 
+\item{output}{character string, either \code{"default"} for the correlation
+only, or \code{"extended"} for the full set of estimates with standard
+errors computed via the Hessian matrix. The latter requires
+ml estimation, so it is an error to combine it with
+\code{estimator = "two-step"}.}
+
 \item{...}{further arguments passed to \code{\link[=table]{table()}} when \code{y}
 is supplied, for example \code{useNA}}
 }
 \value{
-if \code{returnSE = FALSE}, a numeric value giving the estimated correlation.
+if \code{output = "default"}, a numeric value giving the estimated correlation.
 
-If \code{returnSE = TRUE}, a list with components:
+If \code{output = "extended"}, a list with components:
 \describe{
 \item{\code{type}}{type of correlation}
 \item{\code{rho}}{estimated polychoric correlation}
@@ -96,7 +98,7 @@ polychorCor(x, y)
 polychorCor(x, y, estimator = "ml")
 
 # With standard errors
-res <- polychorCor(x, y, estimator = "ml", returnSE = TRUE)
+res <- polychorCor(x, y, estimator = "ml", output = "extended")
 res$rho
 
 }

@@ -67,10 +67,10 @@ test_that(".normalizeBreaks() adds open ends only where needed", {
 test_that("desc(factor ~ numeric) routes to Desc.qn and prints", {
   f <- desc(y2 ~ x, data = data.frame(y2, x))
   expect_s3_class(f[[1]], c("Desc.qn", "Desc"))
-  for (v in 1:3)
-    expect_output(expect_invisible(print(f[[1]], verbose = v)),
+  for (v in c("reduced", "default", "extended"))
+    expect_output(expect_invisible(print(f[[1]], output = v)),
                   "Kruskal-Wallis", info = v)
-  expect_output(print(f[[1]], verbose = 3), "Spearman")
+  expect_output(print(f[[1]], output = "extended"), "Spearman")
   f3 <- desc(y3 ~ x, data = data.frame(y3, x))
   expect_output(print(f3[[1]]), "Conditional distribution")
 })

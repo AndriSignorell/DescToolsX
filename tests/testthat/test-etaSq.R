@@ -43,8 +43,8 @@ test_that("etaSq type = 3 works for one-way ANOVA", {
   expect_true(is.matrix(E3))
 })
 
-test_that("etaSq anova = TRUE adds SS, df, MS, F, p columns", {
-  E <- etaSq(anova1, anova = TRUE)
+test_that("etaSq output = 'extended' adds SS, df, MS, F, p columns", {
+  E <- etaSq(anova1, output = "extended")
   expect_true(all(c("SS","df","MS","F","p") %in% colnames(E)))
 })
 
@@ -62,8 +62,8 @@ test_that("etaSq stops with invalid type", {
   expect_error(etaSq(anova1, type = 99))
 })
 
-test_that("etaSq stops with non-logical anova argument", {
-  expect_error(etaSq(anova1, anova = "yes"))
+test_that("etaSq stops with an invalid output", {
+  expect_error(etaSq(anova1, output = "yes"))
 })
 
 
@@ -101,9 +101,9 @@ test_that("type 2 SS of a main effect ignores its interaction", {
   expect_equal(unname(E["a", "eta.sq.part"]), ssA / (ssA + ssRes))
 })
 
-test_that("anova = TRUE reproduces the type-1 ANOVA table", {
+test_that("output = 'extended' reproduces the type-1 ANOVA table", {
   fit <- lm(y ~ a + b, data = dBal)
-  E <- etaSq(fit, type = 1, anova = TRUE)
+  E <- etaSq(fit, type = 1, output = "extended")
   ref <- anova(fit)
   expect_equal(unname(E[, "SS"]), ref[, "Sum Sq"])
   expect_equal(unname(E[1:2, "F"]), ref[1:2, "F value"])
@@ -142,8 +142,8 @@ test_that("etaSq.aovlist works with its default type and matches summary()", {
   expect_equal(unname(E["N", "eta.sq.gen"]), ssN / (ssN + sseW + sseB))
 })
 
-test_that("etaSq.aovlist anova = TRUE carries the stratum statistics", {
-  E  <- etaSq(npkFit, anova = TRUE)
+test_that("etaSq.aovlist output = 'extended' carries the stratum statistics", {
+  E  <- etaSq(npkFit, output = "extended")
   sw <- summary(npkFit)[["Error: Within"]][[1]]
   expect_true(is.data.frame(E))
   expect_identical(colnames(E), c("eta.sq", "eta.sq.part", "eta.sq.gen", "SS",
@@ -163,10 +163,10 @@ test_that("a stratum whose terms have no residual df is an error, not a gap", {
                "no residual degrees of freedom")
 })
 
-test_that("etaSq.aovlist validates type and anova", {
+test_that("etaSq.aovlist validates type and output", {
   expect_error(etaSq(npkFit, type = 2), "type must be equal to 1")
   expect_error(etaSq(npkFit, type = "1"), "type must be")
-  expect_error(etaSq(npkFit, anova = NA_character_), "single logical")
+  expect_error(etaSq(npkFit, output = NA_character_), "should be one of")
 })
 
 

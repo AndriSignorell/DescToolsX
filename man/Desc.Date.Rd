@@ -8,7 +8,7 @@
   x,
   main = NULL,
   plotit = NULL,
-  verbose = NULL,
+  output = NULL,
   wprobs = rep(1/7, 7),
   mprobs = NULL,
   ...
@@ -27,9 +27,15 @@ If \code{NA}, no title is printed.}
 on the classes of the variables. Default can be defined by
 the option \code{plotit}, if it does not exist then it's set to \code{FALSE}.}
 
-\item{verbose}{integer controlling verbosity of table output.
-One of \code{1} (minimal), \code{2} (default), \code{3} (extensive).
-Applies to tables only.}
+\item{output}{character string controlling the amount of printed output,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default) uses
+the option \code{output} (see \code{\link[=setDescToolsXOption]{setDescToolsXOption()}}), and \code{"default"} if
+that is not set. Everything is computed in any case, so the level can
+also be chosen when printing: \code{print(x, output = "extended")}.
+The levels differ for dates, tables and the variable pairs
+numeric ~ numeric, categorical ~ numeric and
+categorical ~ categorical; the other descriptions accept the argument
+but have a single level.}
 
 \item{wprobs}{numeric vector of length 7 specifying expected
 probabilities for weekdays (Monday to Sunday). The default is a
@@ -95,7 +101,7 @@ large future dates or implausibly early calendar dates. It is meant
 as a diagnostic aid rather than a formal validation procedure.
 }
 \seealso{
-\code{\link[=desc]{desc()}}, \code{\link[=print.Desc.Date]{print.Desc.Date()}}
+\code{\link[=desc]{desc()}}, \code{\link[=print.Desc.Date]{print.Desc.Date()}}, \code{\link[=plot.Desc.Date]{plot.Desc.Date()}}
 
 Other desc:
 \code{\link[=desc]{desc()}},

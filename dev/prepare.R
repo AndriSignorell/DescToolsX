@@ -144,6 +144,20 @@ funs <- stats::setNames(lapply(suite, bedrock::funList), suite)
 lengths(funs)
 grep("CI$", unlist(funs), value = TRUE)
 
+lst <- list()
+for(p in suite) {
+  lst[[p]] <- sapply(bedrock::funList(p), 
+    function(x) bedrock::funArgs(x, p, output = "string"))
+}
+
+do.call(rbind, lapply(seq(lst), function(i)  
+  data.frame(pkg = names(lst)[i], 
+             fun = names(lst[[i]]),
+             args=lst[[i]]))
+)
+
+
+
 
 # == 6  @family and @concept tags from the taxonomy table ===================
 

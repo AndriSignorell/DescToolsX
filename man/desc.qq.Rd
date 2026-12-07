@@ -9,7 +9,7 @@
 \usage{
 .descQQ(x, y, ...)
 
-\method{print}{Desc.qq}(x, digits = NULL, ...)
+\method{print}{Desc.qq}(x, digits = NULL, output = NULL, ...)
 
 \method{plot}{Desc.qq}(x, main = x$meta$main, which = 1, ...)
 }
@@ -18,6 +18,10 @@
 \code{"Desc.qq"} for the print and plot methods}
 
 \item{digits}{currently unused}
+
+\item{output}{character string controlling the amount of printed output,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}, see \code{\link[=desc.table]{desc.table()}}.
+\code{NULL} (default) uses the level given to \code{\link[=desc]{desc()}}.}
 
 \item{\dots}{further arguments. In \code{.descQQ()} passed to \code{\link[=desc]{desc()}}, in
 \code{print()} to \code{\link[=print.Desc.table]{print.Desc.table()}}, in \code{plot()} to

@@ -8,8 +8,8 @@ cronbachAlpha(
   x,
   conf.level = NA,
   sides = c("two.sided", "left", "right"),
-  returnConditional = FALSE,
-  na.rm = FALSE
+  na.rm = FALSE,
+  output = c("default", "extended")
 )
 }
 \arguments{
@@ -23,15 +23,16 @@ cronbachAlpha(
 interval (one of \code{"two.sided"} (default), \code{"left"} or
 \code{"right"}). See \code{\link[=ConfidenceIntervals]{ConfidenceIntervals()}}.}
 
-\item{returnConditional}{logical; if \code{TRUE}, alpha is additionally
-calculated for the dataset with each item left out}
-
 \item{na.rm}{logical; if \code{TRUE}, incomplete cases are removed before
 the computation proceeds}
+
+\item{output}{character string, either \code{"default"} for alpha of all
+items, or \code{"extended"} to additionally calculate alpha with each item
+left out}
 }
 \value{
 a named numeric vector, or a list when
-\code{returnConditional = TRUE}.
+\code{output = "extended"}.
 
 If \code{na.rm = FALSE} and \code{x} contains missing values, the same
 structure is returned with \code{NA_real_} throughout.
@@ -44,7 +45,7 @@ otherwise it has elements:
 \item{\code{uci}}{upper confidence interval bound.}
 }
 
-If \code{returnConditional = TRUE}, a list with the components:
+If \code{output = "extended"}, a list with the components:
 
 \describe{
 \item{\code{unconditional}}{alpha for the full set of items, as above}
@@ -104,10 +105,10 @@ cronbachAlpha(tmp[, 1:4])
 cronbachAlpha(tmp[, 1:4], conf.level = 0.95)
 
 # the conditional table is labelled with the column names of x
-cronbachAlpha(tmp[, 1:4], returnConditional = TRUE, conf.level = 0.95)
+cronbachAlpha(tmp[, 1:4], output = "extended", conf.level = 0.95)
 
 # fewer than 3 items: the conditional component is NULL
-cronbachAlpha(tmp[, 1:2], returnConditional = TRUE, conf.level = 0.95)
+cronbachAlpha(tmp[, 1:2], output = "extended", conf.level = 0.95)
 
 }
 \references{

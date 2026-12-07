@@ -8,12 +8,14 @@
 \usage{
 .descQN(y, x, conf.level = 0.95, breaks, right)
 
-\method{print}{Desc.qn}(x, verbose = NULL, ...)
+\method{print}{Desc.qn}(x, output = NULL, ...)
 }
 \arguments{
 \item{x}{a numeric variable}
 
-\item{verbose}{amount of printed output}
+\item{output}{character string controlling the amount of printed output,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default)
+uses the level given to \code{\link[=desc]{desc()}}.}
 
 \item{...}{further arguments passed to methods}
 
@@ -64,7 +66,7 @@ levels of a categorical variable \code{y}.
 \item Kruskal-Wallis test with effect size (\eqn{\eta^2})
 \item Levene's test for homogeneity of variance
 \item Kendall's Tau-b with confidence interval and p-value
-\item Spearman correlation (reported for higher verbosity levels)
+\item Spearman correlation (reported at \code{output = "extended"})
 }
 
 \strong{Binary outcomes}
@@ -102,11 +104,11 @@ confidence intervals across the groups of \code{x}; binary \code{y} only.}
 desc(quality ~ delivery_min, Pizza)
 
 # more detail
-desc(quality ~ delivery_min, Pizza, verbose = 3)
+desc(quality ~ delivery_min, Pizza, output = "extended")
 
 # store result, print and plot separately
 d <- desc(quality ~ delivery_min, Pizza, plotit = FALSE)
-print(d, verbose = 1)
+print(d, output = "reduced")
 
 # the plots, see pharos::plot.Desc.qn()
 plot(d, which = 1)                     # spineplot

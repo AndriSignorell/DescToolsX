@@ -32,8 +32,8 @@
 #'   `"right"`). See details in [ConfidenceIntervals()].
 #'   Alpha lies in \eqn{[-1, 1]}, so the open side is reported at that
 #'   boundary rather than at an infinity it cannot reach.
-#' @param output output format, either `"default"` (default) or
-#'   `"extended"` for extended results
+#' @param output character string, either `"default"` for the estimate
+#'   only, or `"extended"` for the full list of results, see Value
 #' 
 #' @param ... bootstrap options, passed to [lumen::bootCI()]: the interval
 #' type `type` (`"bca"`, `"perc"`, `"basic"`, `"norm"`), the number of
@@ -62,7 +62,7 @@
 #'
 #' If `output = "extended"`, a list with elements:
 #' \describe{
-#'   \item{`alpha`}{point estimate of Krippendorff's alpha}
+#'   \item{`est`}{point estimate of Krippendorff's alpha}
 #'   \item{`Do`}{observed disagreement}
 #'   \item{`De`}{expected disagreement under chance}
 #'   \item{`O`}{coincidence matrix}
@@ -221,7 +221,7 @@ krippAlpha <- function(x,
   if(output == "default"){
     res <- if(is.na(conf.level)) alpha else ci
   } else {
-    res <- list(alpha = alpha, Do = Do, De = De, 
+    res <- list(est = alpha, Do = Do, De = De, 
                 O = O, nV = nV, delta2 = delta2, ci=ci)
   }
   

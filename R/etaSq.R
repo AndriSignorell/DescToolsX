@@ -27,13 +27,13 @@
 #' the response.
 #' @param type type of sums of squares to calculate.
 #' `etaSq.aovlist()` requires `type = 1`, which is its default.
-#' @param anova logical; whether to include the full ANOVA table with the
-#' effect sizes
+#' @param output character string, either `"default"` for the effect sizes
+#' only, or `"extended"` to include the full ANOVA table
 #' 
 #' @return for `etaSq.lm()`, a numeric matrix with one row per model term
 #' and columns `eta.sq` and `eta.sq.part`; for
 #' `etaSq.aovlist()`, a numeric matrix that additionally contains
-#' `eta.sq.gen`. If `anova = TRUE`, ANOVA statistics are included in
+#' `eta.sq.gen`. If `output = "extended"`, ANOVA statistics are included in
 #' additional columns. `aovlDetails()` returns a data frame of effect
 #' terms and their ANOVA statistics, while `aovlErrorTerms()` returns a
 #' list with components:
@@ -103,7 +103,7 @@
 #' 					IVwth=factor(rep(1:3, each=3*10)),
 #' 					DV=c(DV_t1, DV_t2, DV_t3))
 #' spf <- aov(DV ~ IVbtw*IVwth + Error(id/IVwth), data=dfSPF)
-#' etaSq(spf, type=1, anova=TRUE)
+#' etaSq(spf, type=1, output="extended")
 #' 
 
 
@@ -113,13 +113,15 @@
 #' @concept variance-analysis
 #' @concept anova-effect-size
 #' @export
-etaSq <- function (fit, type = 2, anova = FALSE) {
+etaSq <- function (fit, type = 2,
+                   output = c("default", "extended")) {
   UseMethod("etaSq")
 }
 
 #' @rdname etaSq
 #' @export
-etaSq.lm <- function (fit, type = 2, anova = FALSE) {
+etaSq.lm <- function (fit, type = 2,
+                   output = c("default", "extended")) {
   
   # file:    etaSquared.R
   # author:  Dan Navarro
@@ -134,9 +136,7 @@ etaSq.lm <- function (fit, type = 2, anova = FALSE) {
   # only displays the effect size, but if requested it will also print out the full
   # ANOVA table.
   
-  if (!is.logical(anova) || length(anova) != 1) {
-    stop("\"anova\" must be a single logical value")
-  }
+  output <- match.arg(output)
   
   if (!is.numeric(type) || length(type) != 1) {
     stop("type must be equal to 1, 2 or 3")
@@ -162,13 +162,8 @@ etaSq.lm <- function (fit, type = 2, anova = FALSE) {
   refit <- function(f) do.call("lm", list(formula = f, data = fit$model,
                                           weights = w))
   
-  # stats::anova() is still reachable in call position, but the logical
-  # argument of the same name makes every anova(fit) below read like a
-  # mistake; alias it once and use the alias.
-  anovaTab <- stats::anova
-  
   if (type == 1) {
-    ss <- anovaTab(fit)[, "Sum Sq", drop = FALSE]
+    ss <- anova(fit)[, "Sum Sq", drop = FALSE]
     ss.res <- ss[dim(ss)[1], ]
     ss.tot <- sum(ss)
     ss <- ss[-dim(ss)[1], , drop = FALSE]
@@ -188,10 +183,10 @@ etaSq.lm <- function (fit, type = 2, anova = FALSE) {
         m0 <- refit(fit$terms[-dependent.terms])
         if (length(dependent.terms) > 1) {
           m1 <- refit(fit$terms[-setdiff(dependent.terms, i)])
-          ss[i] <- anovaTab(m0, m1)$`Sum of Sq`[2]
+          ss[i] <- anova(m0, m1)$`Sum of Sq`[2]
         }
         else {
-          ss[i] <- anovaTab(m0, fit)$`Sum of Sq`[2]
+          ss[i] <- anova(m0, fit)$`Sum of Sq`[2]
         }
       }
     }
@@ -240,7 +235,7 @@ etaSq.lm <- function (fit, type = 2, anova = FALSE) {
       }
     }
   }
-  if (anova == FALSE) {
+  if (output == "default") {
     eta2 <- ss/ss.tot
     eta2p <- ss/(ss + ss.res)
     E <- cbind(eta2, eta2p)
@@ -253,7 +248,7 @@ etaSq.lm <- function (fit, type = 2, anova = FALSE) {
     eta2p <- ss/(ss + ss.res)
     k <- length(ss)
     eta2p[k] <- NA
-    df <- anovaTab(fit)[, "Df"]
+    df <- anova(fit)[, "Df"]
     ms <- ss/df
     Fval <- ms/ms[k]
     # lower.tail = FALSE rather than 1 - pf(): the complement loses all
@@ -273,7 +268,8 @@ etaSq.lm <- function (fit, type = 2, anova = FALSE) {
 #' @export
 # type = 1 as default: the only type this method supports. With the
 # generic's type = 2, etaSq(aovlistFit) failed unless type was spelled out.
-etaSq.aovlist <-  function (fit, type = 1, anova = FALSE) {
+etaSq.aovlist <-  function (fit, type = 1,
+                   output = c("default", "extended")) {
   
   # author:  Daniel Wollschlaeger
   # contact: contact@dwoll.de
@@ -282,9 +278,7 @@ etaSq.aovlist <-  function (fit, type = 1, anova = FALSE) {
   # etaSq.aovlist() calculates partial eta-squared and generalized eta-squared
   # for aovlists
   
-  if (!is.logical(anova) || length(anova) != 1) {
-    stop("\"anova\" must be a single logical value")
-  }
+  output <- match.arg(output)
   
   if (!is.numeric(type) || length(type) != 1) {
     stop("type must be equal to 1, 2 or 3")
@@ -312,7 +306,7 @@ etaSq.aovlist <-  function (fit, type = 1, anova = FALSE) {
   # cf. Bakeman, R. (2005) Behavior Research Methods. 37(3), 379-384. Tables 1, 2
   geta2 <- ss / (ss + sum(ss.res))
   
-  if (anova == FALSE) {
+  if (output == "default") {
     E <- cbind(eta2, eta2p, geta2)
     rownames(E) <- details$tt
     colnames(E) <- c("eta.sq", "eta.sq.part", "eta.sq.gen")

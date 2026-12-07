@@ -5,42 +5,6 @@
 #      copy and update when edited! )
 
 
-# Check and resolve verbose level
-#
-# @description
-# Resolves verbosity level using the following priority:
-# \itemize{
-#   \item function argument
-#   \item global option \code{DescTools.verbose}
-#   \item default (2)
-# }
-#
-# @param verbose Optional integer (1–3).
-#
-# @return Integer in {1,2,3}.
-
-
-.checkVerbose <- function(verbose = NULL){
-  
-  # resolve: arg > option > default
-  verbose <- if(!is.null(verbose)) {
-    verbose
-  } else {
-    getOption("DescToolsX.verbose", 2L)
-  }
-  
-  # validation
-  if(length(verbose) != 1 || !is.numeric(verbose) || !(verbose %in% 1:3)){
-    stop("verbose must be a single integer: 1 (minimal), 2 (standard), or 3 (detailed).")
-  }
-  
-  as.integer(verbose)
-}
-
-
-
-
- 
 ## ============================================================
 ## CONSOLIDATION CHECKLIST (run across package)
 ## ============================================================

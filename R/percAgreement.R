@@ -31,8 +31,8 @@
 #'   `"auto"`, `"confusion"`, or `"ratings"`
 #' @param fpc finite population correction, the sampling fraction \eqn{n/N}
 #'   in \eqn{[0, 1)} (default `0`)
-#' @param output output format, either `"default"` (default) or
-#'   `"extended"` for extended results
+#' @param output character string, either `"default"` for the estimate
+#'   only, or `"extended"` for the full list of results, see Value
 #' @param ... must be empty. Named arguments are rejected rather than
 #'   silently ignored.
 #'

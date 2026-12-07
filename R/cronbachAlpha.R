@@ -32,9 +32,6 @@
 #'
 #' @param x a \eqn{n \times m} matrix or data frame with item responses,
 #' \eqn{n} subjects (in rows) and \eqn{m} items (in columns)
-#' @param returnConditional logical; if `TRUE`, alpha is additionally
-#' calculated for the dataset with each item left out
-#' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.
 #' @param sides character string specifying the sidedness of the confidence
@@ -43,9 +40,12 @@
 #'
 #' @param na.rm logical; if `TRUE`, incomplete cases are removed before
 #' the computation proceeds
+#' @param output character string, either `"default"` for alpha of all
+#' items, or `"extended"` to additionally calculate alpha with each item
+#' left out
 #'
 #' @return a named numeric vector, or a list when
-#' `returnConditional = TRUE`.
+#' `output = "extended"`.
 #'
 #' If `na.rm = FALSE` and `x` contains missing values, the same
 #' structure is returned with `NA_real_` throughout.
@@ -58,7 +58,7 @@
 #'   \item{`uci`}{upper confidence interval bound.}
 #' }
 #'
-#' If `returnConditional = TRUE`, a list with the components:
+#' If `output = "extended"`, a list with the components:
 #'
 #' \describe{
 #'   \item{`unconditional`}{alpha for the full set of items, as above}
@@ -96,10 +96,10 @@
 #' cronbachAlpha(tmp[, 1:4], conf.level = 0.95)
 #'
 #' # the conditional table is labelled with the column names of x
-#' cronbachAlpha(tmp[, 1:4], returnConditional = TRUE, conf.level = 0.95)
+#' cronbachAlpha(tmp[, 1:4], output = "extended", conf.level = 0.95)
 #'
 #' # fewer than 3 items: the conditional component is NULL
-#' cronbachAlpha(tmp[, 1:2], returnConditional = TRUE, conf.level = 0.95)
+#' cronbachAlpha(tmp[, 1:2], output = "extended", conf.level = 0.95)
 #'
 #' @family assoc.agreement
 #' @concept internal-consistency
@@ -109,8 +109,8 @@
 cronbachAlpha <- function(x,
                           conf.level = NA,
                           sides = c("two.sided", "left", "right"),
-                          returnConditional = FALSE,
-                          na.rm = FALSE){
+                          na.rm = FALSE,
+                          output = c("default", "extended")){
 
   if(!is.matrix(x) && !is.data.frame(x))
     stop("Argument 'x' must be a matrix or a data frame.")
@@ -120,9 +120,7 @@ cronbachAlpha <- function(x,
   if(!is.numeric(x))
     stop("Argument 'x' must contain numeric values only.")
 
-  if(!is.logical(returnConditional) || length(returnConditional) != 1L ||
-     is.na(returnConditional))
-    stop("Argument 'returnConditional' must be a single non-missing logical value.")
+  output <- match.arg(output)
 
   if(!is.logical(na.rm) || length(na.rm) != 1L || is.na(na.rm))
     stop("Argument 'na.rm' must be a single non-missing logical value.")
@@ -169,7 +167,7 @@ cronbachAlpha <- function(x,
 
   # Shape consistency with every other exit: a bare NA_real_ forced callers
   # to type-check the result before they could index it, and it silently
-  # ignored returnConditional as well.
+  # ignored the requested output as well.
   if(anyNA(x)) {
 
     naRes <- .makeEstimateResult(
@@ -178,7 +176,7 @@ cronbachAlpha <- function(x,
       uci = if(is.na(conf.level)) NULL else NA_real_
     )
 
-    if(!returnConditional)
+    if(output == "default")
       return(naRes)
 
     return(list(unconditional = naRes, conditional = NULL))
@@ -196,7 +194,7 @@ cronbachAlpha <- function(x,
     sides = sides
   )
 
-  if(!returnConditional)
+  if(output == "default")
     return(res)
 
   nItems <- ncol(x)

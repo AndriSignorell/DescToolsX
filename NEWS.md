@@ -1,5 +1,30 @@
 # DescToolsX (development version)
 
+## Amount of output
+
+- The amount of output is now requested with `output` throughout, replacing
+  a mixture of arguments. The former ones are gone:
+    - `desc()` and its print methods: `verbose = 1/2/3` is now
+      `output = "reduced"/"default"/"extended"`. The default can be set with
+      `setDescToolsXOption(output = )`, the options `Desc.verbose`,
+      `DescTools.verbose` and `DescToolsX.verbose` are no longer read.
+    - `etaSq(anova = TRUE)`, `cronbachAlpha(returnConditional = TRUE)` and
+      `polychorCor(returnSE = TRUE)` are now `output = "extended"`.
+    - `kendallW(test = TRUE)` is now `output = "test"`, as in `hoeffdingD()`.
+    - `findCor()` loses `verbose`; `output = "report"` contains the log.
+- `krippAlpha(output = "extended")` names the estimate `est` instead of
+  `alpha`, as `percAgreement()` does.
+- `desc()` of a table computes everything regardless of `output`, so the
+  level can be changed when printing.
+
+## Bug fixes
+
+- `desc()` of a 2 x 2 table printed the contingency coefficient in the row
+  labelled Cramer's V.
+- The level of detail had no effect on categorical ~ categorical pairs, nor
+  in `print()` for data frames and lists.
+- `plotit = TRUE` had no effect for dates; they get a `plot()` method.
+
 ## Robust estimators (from Wilcox's WRS functions)
 
 - `varX()` and `sdX()` gain `trim`: winsorized variance / SD, cut at the

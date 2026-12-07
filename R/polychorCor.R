@@ -13,12 +13,14 @@
 #'     \item{`"two-step"`}{two-step estimator (default, fast)}
 #'     \item{`"ml"`}{full maximum likelihood estimation}
 #'   }
-#' @param returnSE logical; if `TRUE`, standard errors are computed via the
-#'   Hessian matrix. This requires ml estimation, so it is an error to
-#'   combine it with `estimator = "two-step"`.
 #' @param control a list of control parameters passed to [stats::optim()]
 #' @param maxCor numeric; maximum absolute correlation allowed (default
 #'   `0.9999`) to avoid numerical issues near the boundary
+#' @param output character string, either `"default"` for the correlation
+#'   only, or `"extended"` for the full set of estimates with standard
+#'   errors computed via the Hessian matrix. The latter requires
+#'   ml estimation, so it is an error to combine it with
+#'   `estimator = "two-step"`.
 #' @param ... further arguments passed to [table()] when `y`
 #'   is supplied, for example `useNA`
 #'
@@ -42,9 +44,9 @@
 #' Empty rows or columns in the contingency table are removed with a warning.
 #'
 #' @return
-#' if `returnSE = FALSE`, a numeric value giving the estimated correlation.
+#' if `output = "default"`, a numeric value giving the estimated correlation.
 #'
-#' If `returnSE = TRUE`, a list with components:
+#' If `output = "extended"`, a list with components:
 #' \describe{
 #'   \item{`type`}{type of correlation}
 #'   \item{`rho`}{estimated polychoric correlation}
@@ -84,7 +86,7 @@
 #' polychorCor(x, y, estimator = "ml")
 #'
 #' # With standard errors
-#' res <- polychorCor(x, y, estimator = "ml", returnSE = TRUE)
+#' res <- polychorCor(x, y, estimator = "ml", output = "extended")
 #' res$rho
 #'
 #' @family assoc.continuous
@@ -94,22 +96,20 @@
 #' @export
 polychorCor <- function(x, y = NULL,
                         estimator = c("two-step", "ml"),
-                        returnSE = FALSE,
                         control = list(),
                         maxCor = 0.9999,
+                        output = c("default", "extended"),
                         ...) {
 
   estimator <- match.arg(estimator)
-
-  if (!is.logical(returnSE) || length(returnSE) != 1L || is.na(returnSE))
-    stop("'returnSE' must be a single non-missing logical value")
+  output    <- match.arg(output)
 
   # Standard errors come from the ml Hessian. The former version quietly
-  # ran the full ml optimisation for returnSE = TRUE and then reported
+  # ran the full ml optimisation for the extended output and then reported
   # estimator = "two-step" in the result, so the object described an
   # estimator that had not been used.
-  if (returnSE && estimator == "two-step")
-    stop("standard errors require estimator = \"ml\"")
+  if (output == "extended" && estimator == "two-step")
+    stop("output = \"extended\" requires estimator = \"ml\"")
 
   if (!is.numeric(maxCor) || length(maxCor) != 1L || !is.finite(maxCor) ||
       maxCor <= 0 || maxCor >= 1)
@@ -186,12 +186,12 @@ polychorCor <- function(x, y = NULL,
                logLikFun,
                method = "BFGS",
                control = control,
-               hessian = returnSE)
+               hessian = output == "extended")
 
   rho <- tanh(fit$par[1])
   rho <- max(min(rho, maxCor), -maxCor)
 
-  if (!returnSE) return(rho)
+  if (output == "default") return(rho)
 
   # --- standard errors ---------------------------------------------------
   chisq <- 2 * (fit$value + sum(tab * log((tab + 1e-12) / n)))

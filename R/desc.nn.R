@@ -15,10 +15,9 @@
 #'
 #' @param x numeric predictor for `.descNN()`, or an object of class
 #' `"Desc.nn"` for the print and plot methods
-#' @param verbose integer controlling the amount of printed output
-#'   (1, 2, or 3). `NULL` (default) falls back to
-#'   `x$meta$verbose \%||\% getOption("DescTools.verbose", 2)`.
-#'   Has no effect on `plot()`.
+#' @param output character string controlling the amount of printed output,
+#'   one of `"default"`, `"reduced"` or `"extended"`. `NULL` (default)
+#'   uses the level given to [desc()].
 #' @param which integer vector selecting the plots to draw, one plot per
 #'   element, see section **Plots**. Default `1`.
 #' @param \dots further arguments. In `plot()` they are passed on to the
@@ -34,17 +33,17 @@
 #' @aliases .descNN
 #'
 #' @details
-#' **Print output by verbose level:**
+#' **Print output by level:**
 #'
 #' \describe{
-#'   \item{`verbose = 1`}{
+#'   \item{`output = "reduced"`}{
 #'     Summary (n, missings), Pearson r and Spearman r each with confidence
 #'     interval and effect size label, linear regression coefficients
 #'     (estimate, CI, significance) and R².}
-#'   \item{`verbose = 2` (default)}{
+#'   \item{`output = "default"`}{
 #'     All of the above, plus residual standard error and Shapiro-Wilk test
 #'     on residuals.}
-#'   \item{`verbose = 3`}{
+#'   \item{`output = "extended"`}{
 #'     All of the above, plus Breusch-Pagan test for heteroscedasticity
 #'     and Cook's distance summary.}
 #' }
@@ -125,11 +124,11 @@
 #' desc(temperature ~ delivery_min, Pizza)
 #'
 #' # more detail
-#' desc(temperature ~ delivery_min, Pizza, verbose = 3)
+#' desc(temperature ~ delivery_min, Pizza, output = "extended")
 #'
 #' # store result, print and plot separately
 #' d <- desc(temperature ~ delivery_min, Pizza, plotit = FALSE)
-#' print(d, verbose = 1)
+#' print(d, output = "reduced")
 #'
 #' # the four plots
 #' plot(d, which = 1)                     # scatterplot       -> plotXY()
@@ -210,7 +209,7 @@ NULL
                lmSum$fstatistic[3],
                lower.tail = FALSE)
   
-  # ── 5. Residual diagnostics (verbose >= 2) ───────────────────────────────────
+  # ── 5. Residual diagnostics (not reduced) ───────────────────────────────────
   residSe <- lmSum$sigma
   residDf <- lmFit$df.residual
   
@@ -220,7 +219,7 @@ NULL
     NULL
   }
   
-  # ── 6. Breusch-Pagan + Cook's distance (verbose >= 3) ───────────────────────
+  # ── 6. Breusch-Pagan + Cook's distance (extended) ───────────────────────
   bp      <- breuschPaganTest(lmFit)
   cook    <- cooks.distance(lmFit)
   cookMax <- max(cook, na.rm = TRUE)
@@ -278,16 +277,13 @@ NULL
 
 #' @exportS3Method
 #' @rdname desc.nn
-print.Desc.nn <- function(x, verbose = NULL, ...) {
+print.Desc.nn <- function(x, output = NULL, ...) {
 
   .printHeader(x$meta)
   
   cat(x$pair$strOut)
 
-  # verbose was accepted and then dropped: .printNN() fell back to the
-  # global option, so neither print(x, verbose = 3) nor
-  # desc(y ~ x, verbose = 3) showed the level-3 diagnostics
-  .printNN(x$res, verbose = verbose %||% x$meta$verbose)
+  .printNN(x$res, output = output %||% x$meta$output)
 
   # the plot belongs to the wrapper, which carries meta and data; inside
   # .printNN() the object has neither, so plotit never took effect
@@ -297,9 +293,9 @@ print.Desc.nn <- function(x, verbose = NULL, ...) {
 
 
 
-.printNN <- function(x, verbose = NULL, ...) {
+.printNN <- function(x, output = NULL, ...) {
 
-  verbose <- verbose %||% getOption("DescTools.verbose", default = 2L)
+  output <- .resolveOutput(output)
 
   # ── local format helpers ─────────────────────────────────────────────────────
   fmtEst <- function(est, lci, uci, p)
@@ -330,8 +326,8 @@ print.Desc.nn <- function(x, verbose = NULL, ...) {
               x$lm$r2, x$lm$r2Adj,
               format.pval(x$lm$p, digits = 3, eps = 0.001)))
 
-  # ── verbose >= 2: residual diagnostics ───────────────────────────────────────
-  if (verbose >= 2L) {
+  # ── not reduced: residual diagnostics ───────────────────────────────────────
+  if (output != "reduced") {
     cat(sprintf("  Residual SE: %.4f on %d df\n",
                 x$lm$residSe, x$lm$residDf))
     if (!is.null(x$shapiro)) {
@@ -343,8 +339,8 @@ print.Desc.nn <- function(x, verbose = NULL, ...) {
     }
   }
 
-  # ── verbose >= 3: Breusch-Pagan + Cook ───────────────────────────────────────
-  if (verbose >= 3L) {
+  # ── extended: Breusch-Pagan + Cook ───────────────────────────────────────
+  if (output == "extended") {
     cat("\n")
     cat(sprintf("  Breusch-Pagan test: BP = %.4f,  df = %d,  p = %s\n",
                 unname(x$bp$statistic),
@@ -364,7 +360,7 @@ print.Desc.nn <- function(x, verbose = NULL, ...) {
 #' @param main main title for the plot. Defaults to the title stored in
 #'   `x$meta$main`.
 #' @rdname desc.nn
-plot.Desc.nn <- function(x, main = x$meta$main, which = 1, verbose = NULL, ...) {
+plot.Desc.nn <- function(x, main = x$meta$main, which = 1, ...) {
 
   # Plain local names for the formulas below. `x$data$y ~ x$data$x` was
   # evaluated inside plotXY.formula(), whose own first argument is also

@@ -91,7 +91,7 @@ test_that("output = 'extended' carries the same interval as output = 'default'",
   set.seed(4); e <- krippAlpha(df, conf.level = 0.95, R = 199, output = "extended")
 
   expect_equal(e$ci, d)
-  expect_equal(e$alpha, unname(d[["est"]]))
+  expect_equal(e$est, unname(d[["est"]]))
 
   # and without an interval the triple is still indexable
   f <- krippAlpha(df, output = "extended")

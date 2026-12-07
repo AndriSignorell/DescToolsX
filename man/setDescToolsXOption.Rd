@@ -21,6 +21,8 @@ Options used by descriptive methods include:
 \describe{
 \item{\code{plotit}}{whether descriptive functions create plots by
 default}
+\item{\code{output}}{amount of output printed by descriptive functions,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}, see \code{\link[=desc]{desc()}}}
 \item{\code{footnote}}{characters used as footnote markers}
 \item{\code{lang}}{language used for month and weekday names}
 }

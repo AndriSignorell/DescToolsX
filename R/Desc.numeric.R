@@ -68,7 +68,7 @@
 #' @export
 desc.numeric <- function(x, maxrows = NULL, conf.level = 0.95,
                          includeX = TRUE,
-                         main = NULL, verbose = NULL, plotit = NULL,
+                         main = NULL, output = NULL, plotit = NULL,
                          digits = NULL,
                          ...) {
   
@@ -82,7 +82,7 @@ desc.numeric <- function(x, maxrows = NULL, conf.level = 0.95,
   
   # Guard: all-NA or length == 0
   if (n == 0L)
-    return(.descAllNA(x, xname, main, plotit, verbose))
+    return(.descAllNA(x, xname, main, plotit, output))
   
   # 0/1 indicator: route to the dichotomous (logical) engine. Only literal
   # 0/1 values qualify - this is not a general "k=2" check. Two arbitrary
@@ -94,7 +94,7 @@ desc.numeric <- function(x, maxrows = NULL, conf.level = 0.95,
   if (isTRUE(all(x[ok] %in% c(0, 1))) && length(unique(x[ok])) == 2L)
     return(.descLogicalCore(x, xname = xname, conf.level = conf.level,
                             includeX = includeX, main = main,
-                            verbose = verbose, plotit = plotit,
+                            output = output, plotit = plotit,
                             digits = digits, ...))
 
   nstat <- .numStats(x[ok])
@@ -144,7 +144,7 @@ desc.numeric <- function(x, maxrows = NULL, conf.level = 0.95,
     
     # xname, not a second deparse(substitute(x)): the promise is still
     # intact here so both give the same string, but one source is enough
-    meta = .descMeta(x, xname, main, plotit, verbose),
+    meta = .descMeta(x, xname, main, plotit, output),
     
     length = total_n,
     n = n,

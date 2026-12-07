@@ -73,7 +73,7 @@ desc.ts <- function(x,
                     maxLag = 12,
                     main = NULL,
                     plotit = NULL,
-                    verbose = NULL,
+                    output = NULL,
                     digits = NULL,
                     ...) {
 
@@ -89,7 +89,7 @@ desc.ts <- function(x,
 
   # ── Guard: all-NA or length == 0 ─────────────────────────────────────────
   if (n == 0L)
-    return(.descAllNA(x, xname, main, plotit, verbose))
+    return(.descAllNA(x, xname, main, plotit, output))
 
   # Tests that cannot deal with gaps get the observed values only; acf()
   # and Box.test() keep the time structure via na.pass, lm() drops rows.
@@ -103,7 +103,7 @@ desc.ts <- function(x,
 
   res <- list(
 
-    meta = .descMeta(x, xname, main, plotit, verbose),
+    meta = .descMeta(x, xname, main, plotit, output),
 
     length    = total_n,
     n         = n,

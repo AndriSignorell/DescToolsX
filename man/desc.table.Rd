@@ -12,7 +12,7 @@
   conf.level = 0.95,
   prop = NULL,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   ...
 )
@@ -22,7 +22,7 @@
   conf.level = 0.95,
   prop = NULL,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   ...
 )
@@ -32,12 +32,12 @@
   conf.level = 0.95,
   prop = NULL,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   ...
 )
 
-\method{print}{Desc.table}(x, printHeader = TRUE, ...)
+\method{print}{Desc.table}(x, output = NULL, printHeader = TRUE, ...)
 }
 \arguments{
 \item{x}{a \code{table} or \code{matrix} object. For the formula interface,
@@ -50,15 +50,15 @@ Default is \code{0.95}.}
 \item{prop}{character string controlling which proportions are shown in the
 cross-tabulation. One of \code{"rows"}, \code{"cols"}, \code{"total"}, or
 \code{"no"} (frequencies only). If \code{NULL} (default), \code{"rows"} is used,
-and all three proportions at \code{verbose = 3}; an explicit value is
-always respected.}
+and all three proportions at \code{output = "extended"}; an explicit
+value is always respected.}
 
 \item{main}{main title for the plot}
 
-\item{verbose}{integer controlling the amount of output (1, 2, or 3).
-\code{NULL} (default) falls back to
-\code{getOption("DescTools.verbose", 2)}. If set explicitly in the
-function call, that value takes priority over the global option.
+\item{output}{character string controlling the amount of printed output,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default)
+falls back to the level stored in the object when printing, and to
+the option \code{output} (see \code{\link[=setDescToolsXOption]{setDescToolsXOption()}}) in \code{desc()}.
 See Details for what each level produces.}
 
 \item{plotit}{whether a plot is produced automatically}
@@ -79,30 +79,30 @@ is also dispatched for \code{matrix} and cross-classified factor pairs via
 \code{Desc.qq} and \code{Desc.matrix}.
 }
 \details{
-The \code{verbose} argument controls which statistics are displayed. All
+The \code{output} argument controls which statistics are displayed. All
 of them are computed in any case; the lists below describe the printed
 output. The cross-tabulation always shows the frequencies together with
 the proportions selected by \code{prop}.
 
 \strong{2 x 2 tables}
 \itemize{
-\item \code{verbose = 1}: chi-squared test with Yates continuity
+\item \code{output = "reduced"}: chi-squared test with Yates continuity
 correction, Fisher's exact test
-\item \code{verbose = 2} (default): additionally McNemar's test and a table
+\item \code{output = "default"}: additionally McNemar's test and a table
 of odds ratio, relative risks (col1, col2) and proportion difference,
 each with confidence interval
-\item \code{verbose = 3}: additionally the uncorrected Pearson chi-squared
+\item \code{output = "extended"}: additionally the uncorrected Pearson chi-squared
 test, and relative risks (row1, row2), Cramér's V and Cohen's h in
 the table of estimates
 }
 
 \strong{r x c tables}
 \itemize{
-\item \code{verbose = 1}: Pearson chi-squared test
-\item \code{verbose = 2} (default): additionally the G-test (log likelihood
+\item \code{output = "reduced"}: Pearson chi-squared test
+\item \code{output = "default"}: additionally the G-test (log likelihood
 ratio) and the Mantel-Haenszel chi-squared test, and the point
 estimates of the first three association measures
-\item \code{verbose = 3}: the full table of nominal and ordinal association
+\item \code{output = "extended"}: the full table of nominal and ordinal association
 measures with confidence intervals (Cramér's V, contingency
 coefficient, lambda, uncertainty coefficient, mutual information,
 gamma, tau-b, tau-c, Somers' D, Pearson and Spearman correlation)
@@ -136,7 +136,7 @@ drawn by \code{\link[pharos:plotMosaic]{pharos::plotMosaic()}}, \code{\link[phar
 # from an existing table
 tab <- table(Pizza$driver, Pizza$area)
 desc(tab)
-desc(tab, prop = "rows", verbose = 3)
+desc(tab, prop = "rows", output = "extended")
 
 # 2x2 table — additional measures are shown automatically
 tab2 <- tab[1:2, 1:2]
@@ -150,7 +150,7 @@ m <- matrix(c(153, 153, 167, 123, 108, 109, 89, 122, 167),
             nrow = 3, byrow = TRUE,
             dimnames = list(c("Brent","Camden","Westminster"),
                             c("Allanah","Maria","Rhonda")))
-desc(m, verbose = 2)
+desc(m, output = "reduced")
 
 # plots, see pharos::plot.Desc.table()
 desc(tab, plotit = FALSE) |> plot(which = 4)

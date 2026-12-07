@@ -74,7 +74,7 @@
 #' @export
 desc.factor <- function(x, maxrows = NULL, order = NULL,
                         conf.level = 0.95,
-                        main = NULL, verbose = NULL, plotit = NULL,
+                        main = NULL, output = NULL, plotit = NULL,
                         digits = NULL, ...) {
   
   xname   <- deparse(substitute(x))
@@ -84,7 +84,7 @@ desc.factor <- function(x, maxrows = NULL, order = NULL,
   
   # ── Guard: all-NA oder length == 0 ─────────────────────────────────────────
   if (n == 0L)
-    return(.descAllNA(x, xname, main, plotit, verbose))
+    return(.descAllNA(x, xname, main, plotit, output))
   
   if (is.null(main))
     main <- xname
@@ -96,7 +96,7 @@ desc.factor <- function(x, maxrows = NULL, order = NULL,
     return(.descLogicalCore(x, xname = xname,
                             order = order %||% "level",
                             conf.level = conf.level, includeX = TRUE,
-                            main = main, verbose = verbose, plotit = plotit,
+                            main = main, output = output, plotit = plotit,
                             digits = digits, ...))
   
   if (is.null(order)) {
@@ -115,7 +115,7 @@ desc.factor <- function(x, maxrows = NULL, order = NULL,
   
   res <- list(
     
-    meta = .descMeta(x, xname, main, plotit, verbose),
+    meta = .descMeta(x, xname, main, plotit, output),
 
     length = total_n,
     n = n,

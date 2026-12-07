@@ -9,18 +9,17 @@
 \usage{
 .descNN(y, x, conf.level = 0.95)
 
-\method{print}{Desc.nn}(x, verbose = NULL, ...)
+\method{print}{Desc.nn}(x, output = NULL, ...)
 
-\method{plot}{Desc.nn}(x, main = x$meta$main, which = 1, verbose = NULL, ...)
+\method{plot}{Desc.nn}(x, main = x$meta$main, which = 1, ...)
 }
 \arguments{
 \item{x}{numeric predictor for \code{.descNN()}, or an object of class
 \code{"Desc.nn"} for the print and plot methods}
 
-\item{verbose}{integer controlling the amount of printed output
-(1, 2, or 3). \code{NULL} (default) falls back to
-\verb{x$meta$verbose \\\%||\\\% getOption("DescTools.verbose", 2)}.
-Has no effect on \code{plot()}.}
+\item{output}{character string controlling the amount of printed output,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default)
+uses the level given to \code{\link[=desc]{desc()}}.}
 
 \item{\dots}{further arguments. In \code{plot()} they are passed on to the
 plot function selected by \code{which} (see section \strong{Plots}, where each
@@ -56,17 +55,17 @@ quantitative variables. The function is dispatched automatically by
 \code{desc(y ~ x, data)} when both \code{y} and \code{x} are numeric.
 }
 \details{
-\strong{Print output by verbose level:}
+\strong{Print output by level:}
 
 \describe{
-\item{\code{verbose = 1}}{
+\item{\code{output = "reduced"}}{
 Summary (n, missings), Pearson r and Spearman r each with confidence
 interval and effect size label, linear regression coefficients
 (estimate, CI, significance) and R².}
-\item{\code{verbose = 2} (default)}{
+\item{\code{output = "default"}}{
 All of the above, plus residual standard error and Shapiro-Wilk test
 on residuals.}
-\item{\code{verbose = 3}}{
+\item{\code{output = "extended"}}{
 All of the above, plus Breusch-Pagan test for heteroscedasticity
 and Cook's distance summary.}
 }
@@ -114,11 +113,11 @@ every plot.
 desc(temperature ~ delivery_min, Pizza)
 
 # more detail
-desc(temperature ~ delivery_min, Pizza, verbose = 3)
+desc(temperature ~ delivery_min, Pizza, output = "extended")
 
 # store result, print and plot separately
 d <- desc(temperature ~ delivery_min, Pizza, plotit = FALSE)
-print(d, verbose = 1)
+print(d, output = "reduced")
 
 # the four plots
 plot(d, which = 1)                     # scatterplot       -> plotXY()

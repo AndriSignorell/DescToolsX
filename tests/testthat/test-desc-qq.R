@@ -33,3 +33,12 @@ test_that("plot.Desc.qq draws without error", {
   f <- desc(a ~ b, data = d)
   expect_no_error(plot(f[[1]]))
 })
+
+test_that("output reaches the inner table of a pair", {
+  # desc.formula() kept the argument to itself
+  ext <- capture.output(print(desc(a ~ b, data = d, output = "extended")))
+  expect_true(any(grepl("Uncertainty Coeff", ext)))
+  f <- desc(a ~ b, data = d)
+  expect_false(any(grepl("Uncertainty Coeff", capture.output(print(f)))))
+  expect_identical(capture.output(print(f, output = "extended")), ext)
+})

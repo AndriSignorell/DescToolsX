@@ -8,6 +8,8 @@
 #' \describe{
 #'   \item{`plotit`}{whether descriptive functions create plots by
 #'     default}
+#'   \item{`output`}{amount of output printed by descriptive functions,
+#'     one of `"default"`, `"reduced"` or `"extended"`, see [desc()]}
 #'   \item{`footnote`}{characters used as footnote markers}
 #'   \item{`lang`}{language used for month and weekday names}
 #' }

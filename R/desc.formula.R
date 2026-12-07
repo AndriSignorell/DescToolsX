@@ -5,7 +5,7 @@
 #' @method desc formula
 #' @export
 desc.formula <- function(formula, data, subset, na.action = na.pass,
-                         main = NULL, verbose = NULL, plotit = NULL, ...) {
+                         main = NULL, output = NULL, plotit = NULL, ...) {
   
   call <- match.call()
   
@@ -63,7 +63,7 @@ desc.formula <- function(formula, data, subset, na.action = na.pass,
                                        else gettextf("%s[%s]", y_name,
                                                      deparse1(subsetExpr))),
                   plotit  = plotit,
-                  verbose = verbose, ...))
+                  output  = output, ...))
     
     # ── Typ bestimmen ─────────────────────────────────────────────────────────
     ty   <- .typeOf(y)
@@ -84,7 +84,7 @@ desc.formula <- function(formula, data, subset, na.action = na.pass,
     
     structure(
       list(
-        meta = .descMetaXY(nm, y_name, main, plotit, verbose,
+        meta = .descMetaXY(nm, y_name, main, plotit, output,
                            gettextf("Desc.%s", type), call = call),
         pair = .calcPairSummary(xi, y),
         res  = FUN(y, xi, ...),
@@ -106,7 +106,7 @@ desc.formula <- function(formula, data, subset, na.action = na.pass,
 
 
 
-.descMetaXY <- function(xname, yname, main, plotit, verbose, class, call){
+.descMetaXY <- function(xname, yname, main, plotit, output, class, call){
   
   list(
     xname      = xname,
@@ -119,7 +119,7 @@ desc.formula <- function(formula, data, subset, na.action = na.pass,
     plotit     = plotit %||% .getOption("plotit", FALSE),
     call       = call,
     timestamp  = Sys.time(),
-    verbose    = verbose %||% getOption("Desc.verbose", 2)
+    output     = .resolveOutput(output)
   )
   
 }
@@ -142,7 +142,7 @@ desc.formula <- function(formula, data, subset, na.action = na.pass,
   # margins: desc.table() sets it for percTable() itself, passing it
   # again would fail with "matched by multiple actual arguments"
   setdiff(unique(nms),
-          c("x", "y", "g", "...", "main", "plotit", "verbose", "margins"))
+          c("x", "y", "g", "...", "main", "plotit", "output", "margins"))
 }
 
 

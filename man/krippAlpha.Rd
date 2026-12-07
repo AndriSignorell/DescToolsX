@@ -45,8 +45,8 @@ If \code{NULL}, levels are inferred from the data.}
 \item{raters}{optional vector specifying which columns of \code{x}
 are the raters. If \code{NULL}, all columns are assumed to be raters.}
 
-\item{output}{output format, either \code{"default"} (default) or
-\code{"extended"} for extended results}
+\item{output}{character string, either \code{"default"} for the estimate
+only, or \code{"extended"} for the full list of results, see Value}
 
 \item{...}{bootstrap options, passed to \code{\link[lumen:bootCI]{lumen::bootCI()}}: the interval
 type \code{type} (\code{"bca"}, \code{"perc"}, \code{"basic"}, \code{"norm"}), the number of
@@ -65,7 +65,7 @@ numeric vector with elements:
 
 If \code{output = "extended"}, a list with elements:
 \describe{
-\item{\code{alpha}}{point estimate of Krippendorff's alpha}
+\item{\code{est}}{point estimate of Krippendorff's alpha}
 \item{\code{Do}}{observed disagreement}
 \item{\code{De}}{expected disagreement under chance}
 \item{\code{O}}{coincidence matrix}

@@ -12,12 +12,12 @@
 #' @param prop character string controlling which proportions are shown in the
 #'   cross-tabulation. One of `"rows"`, `"cols"`, `"total"`, or
 #'   `"no"` (frequencies only). If `NULL` (default), `"rows"` is used,
-#'   and all three proportions at `verbose = 3`; an explicit value is
-#'   always respected.
-#' @param verbose integer controlling the amount of output (1, 2, or 3).
-#'   `NULL` (default) falls back to
-#'   `getOption("DescTools.verbose", 2)`. If set explicitly in the
-#'   function call, that value takes priority over the global option.
+#'   and all three proportions at `output = "extended"`; an explicit
+#'   value is always respected.
+#' @param output character string controlling the amount of printed output,
+#'   one of `"default"`, `"reduced"` or `"extended"`. `NULL` (default)
+#'   falls back to the level stored in the object when printing, and to
+#'   the option `output` (see [setDescToolsXOption()]) in `desc()`.
 #'   See Details for what each level produces.
 #' @param conf.level numeric, confidence level for all confidence intervals.
 #'   Default is `0.95`.
@@ -28,30 +28,30 @@
 #'
 #' @name desc.table
 #' @details
-#' The `verbose` argument controls which statistics are displayed. All
+#' The `output` argument controls which statistics are displayed. All
 #' of them are computed in any case; the lists below describe the printed
 #' output. The cross-tabulation always shows the frequencies together with
 #' the proportions selected by `prop`.
 #'
 #' **2 x 2 tables**
 #' \itemize{
-#'   \item `verbose = 1`: chi-squared test with Yates continuity
+#'   \item `output = "reduced"`: chi-squared test with Yates continuity
 #'     correction, Fisher's exact test
-#'   \item `verbose = 2` (default): additionally McNemar's test and a table
+#'   \item `output = "default"`: additionally McNemar's test and a table
 #'     of odds ratio, relative risks (col1, col2) and proportion difference,
 #'     each with confidence interval
-#'   \item `verbose = 3`: additionally the uncorrected Pearson chi-squared
+#'   \item `output = "extended"`: additionally the uncorrected Pearson chi-squared
 #'     test, and relative risks (row1, row2), Cramér's V and Cohen's h in
 #'     the table of estimates
 #' }
 #'
 #' **r x c tables**
 #' \itemize{
-#'   \item `verbose = 1`: Pearson chi-squared test
-#'   \item `verbose = 2` (default): additionally the G-test (log likelihood
+#'   \item `output = "reduced"`: Pearson chi-squared test
+#'   \item `output = "default"`: additionally the G-test (log likelihood
 #'     ratio) and the Mantel-Haenszel chi-squared test, and the point
 #'     estimates of the first three association measures
-#'   \item `verbose = 3`: the full table of nominal and ordinal association
+#'   \item `output = "extended"`: the full table of nominal and ordinal association
 #'     measures with confidence intervals (Cramér's V, contingency
 #'     coefficient, lambda, uncertainty coefficient, mutual information,
 #'     gamma, tau-b, tau-c, Somers' D, Pearson and Spearman correlation)
@@ -97,7 +97,7 @@
 #' # from an existing table
 #' tab <- table(Pizza$driver, Pizza$area)
 #' desc(tab)
-#' desc(tab, prop = "rows", verbose = 3)
+#' desc(tab, prop = "rows", output = "extended")
 #'
 #' # 2x2 table — additional measures are shown automatically
 #' tab2 <- tab[1:2, 1:2]
@@ -111,7 +111,7 @@
 #'             nrow = 3, byrow = TRUE,
 #'             dimnames = list(c("Brent","Camden","Westminster"),
 #'                             c("Allanah","Maria","Rhonda")))
-#' desc(m, verbose = 2)
+#' desc(m, output = "reduced")
 #'
 #' # plots, see pharos::plot.Desc.table()
 #' desc(tab, plotit = FALSE) |> plot(which = 4)
@@ -128,14 +128,9 @@ NULL
 #' @rdname desc.table
 #' @export
 desc.table <- function(x, conf.level = 0.95, prop = NULL,
-                       main = NULL, verbose = NULL, plotit = NULL,
+                       main = NULL, output = NULL, plotit = NULL,
                        ...) {
 
-  # resolve verbose: function arg > global option > hardcoded default
-  verbose <- .checkVerbose(verbose)
-  
-  prop <- prop %||% (if(verbose>2) c("rows","cols","total") else "rows")
-  
   ttype <- if (identical(dim(x), c(2L, 2L))) {
     "t2x2"
   } else if (length(dim(x)) > 2) {
@@ -150,13 +145,12 @@ desc.table <- function(x, conf.level = 0.95, prop = NULL,
   
   res <- list(
     
-    meta = .descMeta(x, deparse(substitute(x)), main, plotit, verbose),
+    meta = .descMeta(x, deparse(substitute(x)), main, plotit, output),
     
     n = sum(x),
     dim = dim(x),
     # unique = NULL,
     ttype = ttype,
-    verbose = verbose,
     conf.level = conf.level,
     chisq.test = r.chisq, 
     chisq.test.cont = if (ttype == "t2x2") {
@@ -191,7 +185,7 @@ desc.table <- function(x, conf.level = 0.95, prop = NULL,
       cohenH(x, conf.level = conf.level)
     },
     assocs = if (ttype %in% c("t2x2", "trxc")) {
-      .assocsTab(x, conf.level = conf.level, verbose=verbose) 
+      .assocsTab(x, conf.level = conf.level)
     } else {
       NULL
     },
@@ -204,7 +198,12 @@ desc.table <- function(x, conf.level = 0.95, prop = NULL,
     } else if (ttype == "tndim") {
       NULL
     } else {
-      percTable(x, margins=c(1,2), prop=prop, ...)
+      percTable(x, margins=c(1,2), prop=prop %||% "rows", ...)
+    },
+    # shown at output = "extended", unless the proportions were chosen
+    # explicitly; computed here so that print() can switch the level
+    perctabExt = if (is.null(prop) && ttype %in% c("t2x2", "trxc")) {
+      percTable(x, margins=c(1,2), prop=c("rows","cols","total"), ...)
     },
     approx.ok = if (ttype == "tndim") {
       r.chisq$approx.ok
@@ -234,7 +233,11 @@ desc.array <- desc.table
 
 #' @rdname desc.table
 #' @export
-print.Desc.table <- function(x, printHeader=TRUE, ...) {
+print.Desc.table <- function(x, output = NULL, printHeader=TRUE, ...) {
+  
+  output   <- .resolveOutput(output %||% x$meta$output)
+  reduced  <- output == "reduced"
+  extended <- output == "extended"
   
   if(printHeader)
     .printHeader(x$meta)
@@ -317,12 +320,12 @@ print.Desc.table <- function(x, printHeader=TRUE, ...) {
         )
       
       # 2. data --------------------------------------------
-      print(x$perctab)
+      print(if (extended) x$perctabExt %||% x$perctab else x$perctab)
       cat("\n\n")
       
       # 3. inference --------------------------------------------
       if (x$ttype == "t2x2") {
-        if (x$meta$verbose == "3") {
+        if (extended) {
           cat("Pearson's Chi-squared test:\n  ",
               .captOut(x$chisq.test)[5], "\n",
               sep = ""
@@ -340,13 +343,13 @@ print.Desc.table <- function(x, printHeader=TRUE, ...) {
             sep = ""
         )
         
-        if (x$meta$verbose %in% c("2", "3")) { # print only with verbosity > 1
+        if (!reduced) {
           cat("", .captOut(x$mcnemar.test)[5], "\n", sep = "")
         }
 
-        if (x$meta$verbose %in% c("2", "3")) { # print only with verbosity > 1
+        if (!reduced) {
           cat("\n")
-          if (x$meta$verbose == "2") {
+          if (!extended) {
             m <- ftable(fm(rbind(
               "odds ratio    " = x$or,
               "rel. risk (col1)  " = x$relRisk1,
@@ -361,7 +364,7 @@ print.Desc.table <- function(x, printHeader=TRUE, ...) {
               "rel. risk (row1)  " = x$relRisk1r,
               "rel. risk (row2)  " = x$relRisk2r,
               "prop. diff        " = x$propdiff,
-              "Cramer's V        " = x$assocs[1,],
+              "Cramer's V        " = x$assocs["Cramer V", ],
               "Cohen's H         " = x$cohenH
             ), digits = 3, align = "\\r"))
           }
@@ -384,7 +387,7 @@ print.Desc.table <- function(x, printHeader=TRUE, ...) {
           cat(cli::col_cyan("  Note: expected counts < 5 in some cells\n"))
         }
         
-        if (x$meta$verbose > 1) { # print only with verbosity > 1
+        if (!reduced) {
           
           # Log-likelihood chi-squared (G2) test of independence (homogeneity)
           cat("Log likelihood ratio (G-test) test of independence:\n  ",
@@ -399,19 +402,17 @@ print.Desc.table <- function(x, printHeader=TRUE, ...) {
         }
         
 
-      # as.character(): switch() on a number selects by POSITION, which
-      # only coincided with the labels because they happen to be 1, 2, 3
-      switch(as.character(x$meta$verbose),
-             "1" = {
+      switch(output,
+             "reduced" = {
                cat("\n")
              },
-             "2" = {
+             "default" = {
                cat("\n")
                printCharMatrix(fm(x$assocs[1:3, 1], 3))
                cat("\n")
                
              },
-             "3" = {
+             "extended" = {
                cat("\n")
                  print(fm(as.data.frame(x$assocs),
                           fmt="num.sty", naForm = "-  "),
@@ -419,7 +420,7 @@ print.Desc.table <- function(x, printHeader=TRUE, ...) {
              }
       )
       
-      if (x$meta$verbose == 3)
+      if (extended)
         printCiLegend()
     }
     

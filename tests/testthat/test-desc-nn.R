@@ -31,14 +31,14 @@ test_that("the regression is the response on the predictor, not the reverse", {
                                 unname(coef(lm(x ~ y, data = dnn))[2]))))
 })
 
-test_that("print.Desc.nn honours verbose from the call and from desc()", {
+test_that("print.Desc.nn honours output from the call and from desc()", {
   res <- desc(y ~ x, data = dnn)[["x"]]
-  out1 <- capture.output(print(res, verbose = 1))
-  out3 <- capture.output(print(res, verbose = 3))
+  out1 <- capture.output(print(res, output = "reduced"))
+  out3 <- capture.output(print(res, output = "extended"))
   expect_false(any(grepl("Residual SE", out1)))
   expect_true(any(grepl("Breusch-Pagan", out3)))
-  # verbose given to desc() is stored in meta and used by print()
-  out <- capture.output(print(desc(y ~ x, data = dnn, verbose = 3)))
+  # output given to desc() is stored in meta and used by print()
+  out <- capture.output(print(desc(y ~ x, data = dnn, output = "extended")))
   expect_true(any(grepl("Breusch-Pagan", out)))
   expect_output(expect_invisible(print(res)), "Pearson  r:")
 })
@@ -48,7 +48,7 @@ test_that("Shapiro-Wilk is skipped outside 3..5000 observations", {
   x <- rnorm(5001)
   r <- .descNN(y = x + rnorm(5001), x = x)
   expect_null(r$shapiro)
-  expect_output(.printNN(r, verbose = 2), "skipped")
+  expect_output(.printNN(r, output = "default"), "skipped")
 })
 
 test_that("stars and effect size labels follow their thresholds", {

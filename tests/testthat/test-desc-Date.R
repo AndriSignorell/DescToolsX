@@ -65,16 +65,16 @@ test_that("sentinel detection collects every triggered reason", {
   expect_output(print(ds), "Sentinel detected")
 })
 
-test_that("print.Desc.Date shows blocks according to verbose", {
+test_that("print.Desc.Date shows blocks according to output", {
   d <- desc(x)
-  out1 <- capture.output(res <- print(d, verbose = 1))
+  out1 <- capture.output(res <- print(d, output = "reduced"))
   expect_identical(res, d)
   expect_true(any(grepl("median", out1)))
   expect_false(any(grepl("Weekday distribution", out1)))
-  out2 <- capture.output(print(d, verbose = 2))
+  out2 <- capture.output(print(d, output = "default"))
   expect_true(any(grepl("Weekday distribution", out2)))
   expect_false(any(grepl("Month distribution", out2)))
-  out3 <- capture.output(print(d, verbose = 3))
+  out3 <- capture.output(print(d, output = "extended"))
   expect_true(any(grepl("Month distribution", out3)))
 })
 
@@ -82,4 +82,16 @@ test_that(".residMark() maps residuals to the documented markers", {
   expect_identical(
     as.character(.residMark(c(-4, -2.5, -1.7, 0, 1.7, 2.5, 4))),
     c("---", "--", "-", "", "+", "++", "+++"))
+})
+
+test_that("dates are plotted on request, at every level", {
+  local_null_device()
+  d <- desc(x, plotit = TRUE)
+  k <- count_plot_new(plot(d))
+  expect_gt(k, 0L)
+  for (v in c("reduced", "default", "extended"))
+    expect_identical(count_plot_new(capture.output(print(d, output = v))), k,
+                     info = v)
+  expect_invisible(plot(d, which = 1:2))
+  expect_warning(plot(d, which = 7), "which = 7")
 })

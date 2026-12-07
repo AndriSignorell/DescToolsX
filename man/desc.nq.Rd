@@ -9,7 +9,7 @@
 \usage{
 .descNQ(x, g, ...)
 
-\method{print}{Desc.nq}(x, digits = NULL, ...)
+\method{print}{Desc.nq}(x, digits = NULL, output = NULL, ...)
 
 \method{plot}{Desc.nq}(x, main = x$meta$main, which = 1, ...)
 }
@@ -18,6 +18,9 @@
 \code{"Desc.nq"} for the print and plot methods}
 
 \item{digits}{currently unused}
+
+\item{output}{accepted for consistency with the other descriptions, see
+\code{\link[=desc]{desc()}}; this one has a single level}
 
 \item{\dots}{further arguments. In \code{.descNQ()} unused, in \code{print()}
 passed to \code{\link[bedrock:printCharMatrix]{bedrock::printCharMatrix()}}. In \code{plot()} they are passed on

@@ -71,3 +71,46 @@ test_that("plot.Desc and print.Desc walk a formula result", {
   expect_identical(r, res)
   expect_no_error(plot(res))
 })
+
+
+# Level of detail --------------------------------------------------------------
+
+test_that(".resolveOutput(): argument > option > default", {
+  withr::local_options(list(DescToolsX.output = NULL))
+  expect_identical(.resolveOutput(), "default")
+  expect_identical(.resolveOutput("ext"), "extended")
+  setDescToolsXOption(output = "reduced")
+  expect_identical(.resolveOutput(), "reduced")
+  expect_identical(.resolveOutput("extended"), "extended")
+  for (bad in list("all", 3, NA, NA_character_, character(), c("a", "b"), TRUE))
+    expect_error(.resolveOutput(bad), "'output' must be one of")
+})
+
+test_that("every desc method honours the option and rejects invalid levels", {
+  xs <- list(num = c(1.5, 2.5, 3.5, 7), lgl = c(TRUE, FALSE, TRUE),
+             fac = factor(c("a", "b", "c")), chr = c("a", "b", "c"),
+             dat = as.Date("2024-01-01") + 0:9, tab = table(c("a", "b", "b")),
+             ts = AirPassengers, na = c(NA_real_, NA_real_))
+  for (nm in names(xs)) {
+    expect_error(desc(xs[[nm]], output = "all"), "'output'", info = nm)
+    withr::with_options(list(DescToolsX.output = "extended"),
+      expect_identical(desc(xs[[nm]])$meta$output, "extended", info = nm))
+    expect_identical(desc(xs[[nm]], output = "reduced")$meta$output,
+                     "reduced", info = nm)
+  }
+})
+
+test_that("output passes through data frames and formulas, desc() and print()", {
+  d.x <- data.frame(num = c(2.1, 3.4, 1.8, 5.5, 4.2),
+                    dat = as.Date("2024-01-01") + 0:4,
+                    grp = factor(c("a", "b", "a", "c", "b")))
+  has <- function(x, ...) any(grepl("Month distribution",
+                                    capture.output(print(x, ...))))
+  expect_false(has(desc(d.x)))
+  expect_true(has(desc(d.x, output = "extended")))
+  expect_true(has(desc(d.x), output = "extended"))   # print.Desc.list() dropped it
+
+  # numeric ~ categorical has a single level, but must accept the argument
+  f <- desc(Sepal.Length ~ Species, data = iris, output = "reduced")
+  expect_no_error(capture.output(print(f, output = "extended")))
+})

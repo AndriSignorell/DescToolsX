@@ -112,18 +112,10 @@ test_that("findCor removes the higher-scoring variable of a pair", {
 
 # Review 25.09.2026 ------------------------------------------------------------
 
-test_that("verbose reports each removal", {
-  cm <- matrix(c(1, 0.95, 0.2, 0.95, 1, 0.3, 0.2, 0.3, 1), 3,
-               dimnames = list(letters[1:3], letters[1:3]))
-  expect_message(findCor(cm, cutoff = 0.9, verbose = TRUE), "Comparing")
-  expect_silent(findCor(cm, cutoff = 0.9))
-})
-
-test_that("findCor validates type, cutoff and verbose", {
+test_that("findCor validates type and cutoff", {
   cm <- diag(3)
   expect_error(findCor(matrix(letters[1:4], 2), cutoff = 0.8), "numeric")
   expect_error(findCor(cm, cutoff = NA_real_), "cutoff")
   expect_error(findCor(cm, cutoff = c(0.5, 0.6)), "cutoff")
-  expect_error(findCor(cm, verbose = NA), "verbose")
   expect_error(findCor(matrix(1), cutoff = 0.5), "two variables")
 })

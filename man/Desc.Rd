@@ -43,7 +43,7 @@ desc(x, ...)
   subset,
   na.action = na.pass,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   ...
 )
@@ -54,7 +54,7 @@ desc(x, ...)
   conf.level = 0.95,
   includeX = TRUE,
   main = NULL,
-  verbose = NULL,
+  output = NULL,
   plotit = NULL,
   digits = NULL,
   ...
@@ -99,9 +99,15 @@ title. By default (\code{main = NULL}) the title will
 be composed as: \if{html}{\out{<variable name>}} (<class(es)>).
 If \code{NA}, no title is printed.}
 
-\item{verbose}{integer controlling verbosity of table output.
-One of \code{1} (minimal), \code{2} (default), \code{3} (extensive).
-Applies to tables only.}
+\item{output}{character string controlling the amount of printed output,
+one of \code{"default"}, \code{"reduced"} or \code{"extended"}. \code{NULL} (default) uses
+the option \code{output} (see \code{\link[=setDescToolsXOption]{setDescToolsXOption()}}), and \code{"default"} if
+that is not set. Everything is computed in any case, so the level can
+also be chosen when printing: \code{print(x, output = "extended")}.
+The levels differ for dates, tables and the variable pairs
+numeric ~ numeric, categorical ~ numeric and
+categorical ~ categorical; the other descriptions accept the argument
+but have a single level.}
 
 \item{plotit}{logical. Should a plot be created? The plot type depends
 on the classes of the variables. Default can be defined by
