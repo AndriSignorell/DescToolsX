@@ -124,8 +124,9 @@ via `.extractBootArgs()`:
 
 - `type`:
 
-  confidence interval type: `"perc"`, `"basic"`, `"norm"` or `"bca"`
-  (default)
+  confidence interval type: `"perc"`, `"basic"`, `"norm"` or `"bca"`.
+  Default is `"bca"`, or `"perc"` if there are more observations than
+  replicates
 
 - `parallel`:
 

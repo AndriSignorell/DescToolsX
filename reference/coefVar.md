@@ -186,7 +186,7 @@ in Statistics Theory and Methods*, Volume 36, No. 12, pp 2187-2206.
 
 Other dispersion: [`iqrX()`](iqrX.md), [`madX()`](madX.md),
 [`meanAbsDev()`](meanAbsDev.md), [`meanSE()`](meanSE.md),
-[`rangeX()`](rangeX.md), [`varX()`](varX.md)
+[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
 
 ## Examples
 

@@ -2,6 +2,45 @@
 
 ## DescToolsX (development version)
 
+### New functions for epidemiology and claims data
+
+- [`smd()`](../reference/smd.md) gives standardized mean differences for
+  numeric and categorical variables, optionally weighted.
+  `tOne(smd = TRUE)` adds them to the table.
+- [`confusion()`](../reference/confusion.md) reports confidence
+  intervals for sensitivity, specificity, predictive values, prevalence
+  and detection rates (`byclassCI`), as well as the likelihood ratios
+  with their intervals.
+- [`scv()`](../reference/scv.md) gives the systematic component of
+  variation between regions, [`plotFunnel()`](../reference/scv.md) the
+  corresponding funnel plot.
+- [`episodes()`](../reference/episodes.md) merges intervals per person
+  to episodes, with a permissible gap.
+
+### Changes
+
+- The bootstrap intervals of [`gini()`](../reference/gini.md),
+  [`huberM()`](../reference/huberM.md),
+  [`skew()`](../reference/skew.md), [`kurt()`](../reference/kurt.md) and
+  [`hodgesLehmann()`](../reference/hodgesLehmann.md) no longer fail if
+  there are more observations than replicates. The default type is then
+  `"perc"` instead of `"bca"`.
+- [`lc()`](../reference/Lc.md) and [`predict.Lc()`](../reference/Lc.md)
+  gain `weightType`. With `"sampling"` the bootstrap interval is
+  appropriate for sampling weights. Frequency weights with a large sum
+  are no longer slow; intervals for a given seed change.
+- The formula interface of [`lc()`](../reference/Lc.md) supports
+  `weights`, also for grouped data.
+- [`gini()`](../reference/gini.md) gains `weightType`. The interval for
+  frequency weights is now that of the expanded data. It used to
+  resample rows, as is appropriate for `weightType = "sampling"`.
+- [`gini()`](../reference/gini.md) requires whole numbers as frequency
+  weights, unless `unbiased = FALSE`, and so does
+  [`lc()`](../reference/Lc.md). For other weights both have
+  `weightType = "sampling"`.
+- [`gini()`](../reference/gini.md) returns `NA` in case of missing
+  values or empty data, instead of an error.
+
 ### Amount of output
 
 - The amount of output is now requested with `output` throughout,

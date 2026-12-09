@@ -51,7 +51,8 @@ specificity(x, ...)
 
 - conf.level:
 
-  confidence level for the accuracy interval; defaults to 0.95.
+  confidence level for the intervals of the accuracy and of the
+  class-wise statistics; defaults to 0.95.
 
 - ref:
 
@@ -120,6 +121,11 @@ specificity(x, ...)
 
   matrix of class-wise metrics.
 
+- `byclassCI`:
+
+  array of their confidence bounds, with the dimensions metric, bound
+  (`"lci"`, `"uci"`) and class.
+
 `sensitivity()` and `specificity()` return a named numeric vector
 containing the sensitivity or specificity, respectively, for each
 reported class.
@@ -166,6 +172,18 @@ column margin. `confusion.default()` builds the table accordingly.
 
 - Matthews Correlation Coefficient (MCC)
 
+- Positive and negative likelihood ratio
+
+The proportions are given with the Wilson interval of
+[`lumen::binomCI()`](https://andrisignorell.github.io/lumen/reference/binomCI.html),
+the likelihood ratios with the Koopman interval of
+[`lumen::binomRatioCI()`](https://andrisignorell.github.io/lumen/reference/binomRatioCI.html).
+There is no interval for balanced accuracy, F-value and MCC. Note that
+predictive values, prevalence and detection rates refer to the share of
+positives in the data at hand. If this was set by the design, as in a
+case-control study, neither they nor their intervals apply to the
+population.
+
 ## Examples
 
 ``` r
@@ -190,16 +208,18 @@ confusion(pred, ref)
 #>                   Kappa : 0.1667
 #>  McNemar's Test P-Value : 1
 #> 
-#>             Sensitivity : 0.5000
-#>             Specificity : 0.6667
-#>          Pos Pred Value : 0.5000
-#>          Neg Pred Value : 0.6667
-#>              Prevalence : 0.4000
-#>          Detection Rate : 0.2000
-#>    Detection Prevalence : 0.4000
+#>             Sensitivity : 0.5000  (0.0945, 0.9055)
+#>             Specificity : 0.6667  (0.2077, 0.9385)
+#>          Pos Pred Value : 0.5000  (0.0945, 0.9055)
+#>          Neg Pred Value : 0.6667  (0.2077, 0.9385)
+#>              Prevalence : 0.4000  (0.1176, 0.7693)
+#>          Detection Rate : 0.2000  (0.0362, 0.6245)
+#>    Detection Prevalence : 0.4000  (0.1176, 0.7693)
 #>       Balanced Accuracy : 0.5833
 #>                 F-Value : 0.5000
 #>     Matthews Cor.-Coef. : 0.1667
+#>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1854)
+#>    Neg Likelihood Ratio : 0.7500  (0.1295, 3.2159)
 #> 
 #>        'Positive' Class : B
 #> 
@@ -223,16 +243,18 @@ confusion(table(pred, ref))
 #>                   Kappa : 0.1667
 #>  McNemar's Test P-Value : 1
 #> 
-#>             Sensitivity : 0.5000
-#>             Specificity : 0.6667
-#>          Pos Pred Value : 0.5000
-#>          Neg Pred Value : 0.6667
-#>              Prevalence : 0.4000
-#>          Detection Rate : 0.2000
-#>    Detection Prevalence : 0.4000
+#>             Sensitivity : 0.5000  (0.0945, 0.9055)
+#>             Specificity : 0.6667  (0.2077, 0.9385)
+#>          Pos Pred Value : 0.5000  (0.0945, 0.9055)
+#>          Neg Pred Value : 0.6667  (0.2077, 0.9385)
+#>              Prevalence : 0.4000  (0.1176, 0.7693)
+#>          Detection Rate : 0.2000  (0.0362, 0.6245)
+#>    Detection Prevalence : 0.4000  (0.1176, 0.7693)
 #>       Balanced Accuracy : 0.5833
 #>                 F-Value : 0.5000
 #>     Matthews Cor.-Coef. : 0.1667
+#>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1854)
+#>    Neg Likelihood Ratio : 0.7500  (0.1295, 3.2159)
 #> 
 #>        'Positive' Class : B
 #> 

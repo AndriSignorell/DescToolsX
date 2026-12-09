@@ -105,7 +105,8 @@ for the test of \\p = 1/2\\,
 
 Other effect.size: [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md),
 [`etaSq()`](etaSq.md), [`glassDelta()`](glassDelta.md),
-[`oddsRatio()`](oddsRatio.md), [`relRisk()`](relRisk.md)
+[`oddsRatio()`](oddsRatio.md), [`relRisk()`](relRisk.md),
+[`smd()`](smd.md)
 
 ## Examples
 

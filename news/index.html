@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.972</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,6 +48,30 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="desctoolsx-development-version">DescToolsX (development version)<a class="anchor" aria-label="anchor" href="#desctoolsx-development-version"></a></h2>
+<div class="section level3">
+<h3 id="new-functions-for-epidemiology-and-claims-data-development-version">New functions for epidemiology and claims data<a class="anchor" aria-label="anchor" href="#new-functions-for-epidemiology-and-claims-data-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/smd.html">smd()</a></code> gives standardized mean differences for numeric and categorical variables, optionally weighted. <code>tOne(smd = TRUE)</code> adds them to the table.</li>
+<li>
+<code><a href="../reference/confusion.html">confusion()</a></code> reports confidence intervals for sensitivity, specificity, predictive values, prevalence and detection rates (<code>byclassCI</code>), as well as the likelihood ratios with their intervals.</li>
+<li>
+<code><a href="../reference/scv.html">scv()</a></code> gives the systematic component of variation between regions, <code><a href="../reference/scv.html">plotFunnel()</a></code> the corresponding funnel plot.</li>
+<li>
+<code><a href="../reference/episodes.html">episodes()</a></code> merges intervals per person to episodes, with a permissible gap.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-development-version">Changes<a class="anchor" aria-label="anchor" href="#changes-development-version"></a></h3>
+<ul><li>The bootstrap intervals of <code><a href="../reference/gini.html">gini()</a></code>, <code><a href="../reference/huberM.html">huberM()</a></code>, <code><a href="../reference/skew.html">skew()</a></code>, <code><a href="../reference/kurt.html">kurt()</a></code> and <code><a href="../reference/hodgesLehmann.html">hodgesLehmann()</a></code> no longer fail if there are more observations than replicates. The default type is then <code>"perc"</code> instead of <code>"bca"</code>.</li>
+<li>
+<code><a href="../reference/Lc.html">lc()</a></code> and <code><a href="../reference/Lc.html">predict.Lc()</a></code> gain <code>weightType</code>. With <code>"sampling"</code> the bootstrap interval is appropriate for sampling weights. Frequency weights with a large sum are no longer slow; intervals for a given seed change.</li>
+<li>The formula interface of <code><a href="../reference/Lc.html">lc()</a></code> supports <code>weights</code>, also for grouped data.</li>
+<li>
+<code><a href="../reference/gini.html">gini()</a></code> gains <code>weightType</code>. The interval for frequency weights is now that of the expanded data. It used to resample rows, as is appropriate for <code>weightType = "sampling"</code>.</li>
+<li>
+<code><a href="../reference/gini.html">gini()</a></code> requires whole numbers as frequency weights, unless <code>unbiased = FALSE</code>, and so does <code><a href="../reference/Lc.html">lc()</a></code>. For other weights both have <code>weightType = "sampling"</code>.</li>
+<li>
+<code><a href="../reference/gini.html">gini()</a></code> returns <code>NA</code> in case of missing values or empty data, instead of an error.</li>
+</ul></div>
 <div class="section level3">
 <h3 id="amount-of-output-development-version">Amount of output<a class="anchor" aria-label="anchor" href="#amount-of-output-development-version"></a></h3>
 <ul><li>The amount of output is now requested with <code>output</code> throughout, replacing a mixture of arguments. The former ones are gone:

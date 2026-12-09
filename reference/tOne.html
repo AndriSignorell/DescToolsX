@@ -17,7 +17,7 @@ adequate statistical tests."><meta property="og:image" content="/logo.png"></hea
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.972</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,7 +65,8 @@ adequate statistical tests.</p>
 <span>  align <span class="op">=</span> <span class="st">"\\l"</span>, FUN <span class="op">=</span> <span class="cn">NULL</span>, tests <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  intRef <span class="op">=</span> <span class="st">"high"</span>,</span>
 <span>  fmt <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>abs <span class="op">=</span> <span class="st">"abs.sty"</span>, num <span class="op">=</span> <span class="st">"num.sty"</span>, per <span class="op">=</span> <span class="st">"per.sty"</span>,</span>
-<span>             pval <span class="op">=</span> <span class="fu"><a href="https://andrisignorell.github.io/pharos/reference/style.html" class="external-link">style</a></span><span class="op">(</span>fmt <span class="op">=</span> <span class="st">"*"</span>, naForm <span class="op">=</span> <span class="st">"   "</span><span class="op">)</span><span class="op">)</span></span>
+<span>             pval <span class="op">=</span> <span class="fu"><a href="https://andrisignorell.github.io/pharos/reference/style.html" class="external-link">style</a></span><span class="op">(</span>fmt <span class="op">=</span> <span class="st">"*"</span>, naForm <span class="op">=</span> <span class="st">"   "</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  smd <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'TOne'</span></span>
@@ -141,7 +142,14 @@ reporting the last and <code>"low"</code> the first level.</p></dd>
 
 <dt id="arg-fmt">fmt<a class="anchor" aria-label="anchor" href="#arg-fmt"></a></dt>
 <dd><p>fm codes for absolute, numeric and percentage values, and for
-the p-values of the tests.</p></dd>
+the p-values of the tests. An additional element <code>smd</code> sets the format of
+the standardized mean differences.</p></dd>
+
+
+<dt id="arg-smd">smd<a class="anchor" aria-label="anchor" href="#arg-smd"></a></dt>
+<dd><p>logical, should a column with the absolute standardized mean
+differences between the groups be added, see <code><a href="smd.html">smd()</a></code>? Missing values are
+removed. Defaults to <code>FALSE</code>. Without groups it has no effect.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -319,6 +327,24 @@ to MS-Word. Both font and alignment are freely selectable in the Word table.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #555555;">---</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #555555;">¹) Kruskal-Wallis test, ²) Fisher exact test, ³) Chi-Square test</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #555555;">Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># balance of the covariates: standardized mean differences instead of tests</span></span></span>
+<span class="r-in"><span><span class="fu">tOne</span><span class="op">(</span>x <span class="op">=</span> <span class="va">Pizza</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"driver"</span>, <span class="st">"wine_ordered"</span><span class="op">)</span><span class="op">]</span>,</span></span>
+<span class="r-in"><span>     groups <span class="op">=</span> <span class="va">Pizza</span><span class="op">$</span><span class="va">weekday</span> <span class="op">&gt;</span> <span class="fl">5</span>, total <span class="op">=</span> <span class="cn">FALSE</span>, tests <span class="op">=</span> <span class="cn">NA</span>, smd <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">   var                  FALSE            TRUE             SMD  </span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    n                    713 (60.6%)      464 (39.4%)           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    temperature          48.922 (9.835)   46.312 (9.880)   0.265</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    driver                                                 1.000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Butcher            0 (0.0%)         93 (20.1%)            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Carpenter          162 (22.8%)      103 (22.2%)           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Carter             198 (27.9%)      28 (6.0%)             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Farmer             90 (12.7%)       22 (4.8%)             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Hunter             94 (13.3%)       61 (13.2%)            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Miller             69 (9.7%)        54 (11.7%)            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Taylor             96 (13.5%)       102 (22.0%)           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    wine_ordered (= 1)   108 (15.3%)      78 (17.0%)       0.048</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># replace kruskal.test by ANOVA and report the p.value</span></span></span>

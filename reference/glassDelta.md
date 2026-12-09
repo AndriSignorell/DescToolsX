@@ -120,7 +120,8 @@ Software*, 20(8), 1-24.
 
 Other effect.size: [`cliffDelta()`](cliffDelta.md),
 [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`oddsRatio()`](oddsRatio.md), [`relRisk()`](relRisk.md)
+[`oddsRatio()`](oddsRatio.md), [`relRisk()`](relRisk.md),
+[`smd()`](smd.md)
 
 ## Examples
 

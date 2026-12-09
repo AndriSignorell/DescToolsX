@@ -57,7 +57,7 @@ package).
 
 Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
 [`madX()`](madX.md), [`meanSE()`](meanSE.md), [`rangeX()`](rangeX.md),
-[`varX()`](varX.md)
+[`scv()`](scv.md), [`varX()`](varX.md)
 
 ## Examples
 

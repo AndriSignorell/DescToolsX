@@ -15,7 +15,7 @@ optionally with bootstrap confidence intervals."><meta property="og:image" conte
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.972</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,8 @@ optionally with bootstrap confidence intervals.</p>
 <span>  unbiased <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  weights <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">...</span></span>
+<span>  <span class="va">...</span>,</span>
+<span>  weightType <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"frequency"</span>, <span class="st">"sampling"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -88,8 +89,9 @@ interval (one of <code>"two.sided"</code> (default), <code>"left"</code> or
 
 <dt id="arg-unbiased">unbiased<a class="anchor" aria-label="anchor" href="#arg-unbiased"></a></dt>
 <dd><p>logical; whether to apply the small-sample bias
-correction factor \(n/(n-1)\), with \(n\) the effective sample size
-(the sum of the weights). For unweighted data this is the usual
+correction factor \(n/(n-1)\), with \(n\) the sum of the frequency
+weights, or the effective sample size
+\((\sum w)^2/\sum w^2\) for sampling weights. For unweighted data this is the usual
 \(1/(1 - \sum w_i^2)\).</p></dd>
 
 
@@ -99,12 +101,13 @@ correction factor \(n/(n-1)\), with \(n\) the effective sample size
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
-<dd><p>logical; whether to remove missing values before computation.</p></dd>
+<dd><p>logical; whether to remove missing values before computation.
+Defaults to <code>FALSE</code>, in which case a missing value gives <code>NA</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>additional arguments passed to the bootstrap procedure:</p><dl><dt><code>type</code></dt>
-<dd><p>confidence interval type (default <code>"bca"</code>)</p></dd>
+<dd><p>confidence interval type, see Details</p></dd>
 
 <dt><code>R</code></dt>
 <dd><p>number of bootstrap replications (default 999)</p></dd>
@@ -118,6 +121,13 @@ correction factor \(n/(n-1)\), with \(n\) the effective sample size
 
 
 </dl></dd>
+
+
+<dt id="arg-weighttype">weightType<a class="anchor" aria-label="anchor" href="#arg-weighttype"></a></dt>
+<dd><p>the meaning of the weights, one of <code>"frequency"</code> (default)
+or <code>"sampling"</code>. Without weights it is irrelevant. Frequencies must be
+whole numbers, unless <code>unbiased = FALSE</code>; the interval is then of type
+<code>"perc"</code> by default, and <code>"bca"</code> is not available.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -139,12 +149,18 @@ numeric vector with elements:</p><dl><dt><code>est</code></dt>
     <p>The Gini coefficient ranges from 0 (perfect equality) to 1 (maximal
 inequality). For finite samples, the uncorrected estimator is biased;
 setting <code>unbiased = TRUE</code> applies a standard correction factor.</p>
-<p>Weights are interpreted as frequency (replication) weights, meaning that
-each observation contributes proportionally to its weight in the empirical
-distribution.</p>
+<p>Weights are interpreted as frequency weights by default: a weight of 3 stands
+for three observations of the same value, and estimate and interval are
+those of the expanded data. With <code>weightType = "sampling"</code> they are sampling
+weights, as in an extrapolation: the observation represents three units of
+the population. Then only the proportions of the weights matter. For the
+interval the observations are resampled together with their weights, and
+the sample size in the bias correction is Kish's effective one. Taking
+sampling weights for frequencies yields far too narrow intervals.</p>
 <p>Confidence intervals are obtained via bootstrap resampling using the
 <span class="pkg">boot</span> package. The default interval type is bias-corrected and
-accelerated ("bca").</p>
+accelerated ("bca"), or the percentile interval ("perc") if there are more
+observations than replicates.</p>
 <p>The implementation uses a numerically stable formulation based on the Lorenz
 curve:</p>
 <p>$$

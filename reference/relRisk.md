@@ -152,7 +152,8 @@ Epidemiology* (3rd ed.). Lippincott Williams & Wilkins.
 
 Other effect.size: [`cliffDelta()`](cliffDelta.md),
 [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md)
+[`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
+[`smd()`](smd.md)
 
 ## Examples
 

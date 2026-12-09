@@ -52,6 +52,7 @@
 <url><loc>/reference/desc.ts.html</loc></url>
 <url><loc>/reference/divCoef.html</loc></url>
 <url><loc>/reference/entropy.html</loc></url>
+<url><loc>/reference/episodes.html</loc></url>
 <url><loc>/reference/etaSq.html</loc></url>
 <url><loc>/reference/expFreq.html</loc></url>
 <url><loc>/reference/extremes.html</loc></url>
@@ -118,10 +119,12 @@
 <url><loc>/reference/rmse.html</loc></url>
 <url><loc>/reference/rosenbluth.html</loc></url>
 <url><loc>/reference/scaleX.html</loc></url>
+<url><loc>/reference/scv.html</loc></url>
 <url><loc>/reference/setDescToolsXOption.html</loc></url>
 <url><loc>/reference/simpson.html</loc></url>
 <url><loc>/reference/skew.html</loc></url>
 <url><loc>/reference/smape.html</loc></url>
+<url><loc>/reference/smd.html</loc></url>
 <url><loc>/reference/spearmanCor.html</loc></url>
 <url><loc>/reference/tOne.html</loc></url>
 <url><loc>/reference/theil.html</loc></url>

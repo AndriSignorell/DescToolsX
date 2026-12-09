@@ -50,7 +50,8 @@ non-work day; duplicated holiday dates are counted once.
 
 Other date.time: [`addMonths()`](AddMonths.md),
 [`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md), [`generation()`](generation.md),
+[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
+[`generation()`](generation.md),
 [`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
 
 ## Examples

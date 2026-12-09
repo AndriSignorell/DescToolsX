@@ -85,7 +85,7 @@ robust, [`iqrX()`](iqrX.md) for the same using weights,
 
 Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
 [`meanAbsDev()`](meanAbsDev.md), [`meanSE()`](meanSE.md),
-[`rangeX()`](rangeX.md), [`varX()`](varX.md)
+[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
 
 ## Examples
 

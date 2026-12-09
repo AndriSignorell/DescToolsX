@@ -212,7 +212,7 @@ is absent, `"local"` is used as default.
 Other date.time: [`addMonths()`](AddMonths.md),
 [`countWorkDays()`](countWorkDays.md),
 [`date-time-predicates`](date-time-predicates.md),
-[`generation()`](generation.md),
+[`episodes()`](episodes.md), [`generation()`](generation.md),
 [`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
 
 ## Examples
@@ -255,7 +255,7 @@ week(x, method = "us")
 
 # day is both readable and writable
 day(x)
-#> [1] 7
+#> [1] 9
 day(x) <- 20
 x
 #> [1] "2026-12-20"

@@ -97,7 +97,7 @@ Psychological Methods 8(4), 434-447.
 Other effect.size: [`cliffDelta()`](cliffDelta.md),
 [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md),
 [`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
-[`relRisk()`](relRisk.md)
+[`relRisk()`](relRisk.md), [`smd()`](smd.md)
 
 ## Examples
 

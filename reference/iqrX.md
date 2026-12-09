@@ -54,7 +54,7 @@ that a missing value yields `NA` instead of an error when
 
 Other dispersion: [`coefVar()`](coefVar.md), [`madX()`](madX.md),
 [`meanAbsDev()`](meanAbsDev.md), [`meanSE()`](meanSE.md),
-[`rangeX()`](rangeX.md), [`varX()`](varX.md)
+[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
 
 ## Examples
 

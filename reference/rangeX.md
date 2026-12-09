@@ -93,7 +93,7 @@ Robust range contributed by Werner Stahel.
 
 Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
 [`madX()`](madX.md), [`meanAbsDev()`](meanAbsDev.md),
-[`meanSE()`](meanSE.md), [`varX()`](varX.md)
+[`meanSE()`](meanSE.md), [`scv()`](scv.md), [`varX()`](varX.md)
 
 ## Examples
 

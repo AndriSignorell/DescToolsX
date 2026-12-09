@@ -60,7 +60,8 @@ standards.
 Other date.time: [`addMonths()`](AddMonths.md),
 [`countWorkDays()`](countWorkDays.md),
 [`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md), [`generation()`](generation.md),
+[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
+[`generation()`](generation.md),
 [`time-conversions`](time-conversions.md)
 
 ## Examples

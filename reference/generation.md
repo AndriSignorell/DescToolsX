@@ -46,7 +46,7 @@ generation is not settled enough to hard-code an upper bound.
 Other date.time: [`addMonths()`](AddMonths.md),
 [`countWorkDays()`](countWorkDays.md),
 [`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md),
+[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
 [`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
 
 ## Examples

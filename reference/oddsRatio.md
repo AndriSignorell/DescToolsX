@@ -219,7 +219,8 @@ Hall/CRC.
 
 Other effect.size: [`cliffDelta()`](cliffDelta.md),
 [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`glassDelta()`](glassDelta.md), [`relRisk()`](relRisk.md)
+[`glassDelta()`](glassDelta.md), [`relRisk()`](relRisk.md),
+[`smd()`](smd.md)
 
 ## Examples
 

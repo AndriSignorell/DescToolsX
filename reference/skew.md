@@ -119,7 +119,8 @@ However, Joanes and Gill (1998) advise against this approach, pointing
 out that the normal assumptions would virtually always be violated. They
 suggest using the bootstrap method. That's why the default method for
 the confidence interval type is set to `"boot"`. If not further
-specified the boot ci type will be chosen as `"bca"`. If some bootstrap
+specified the boot ci type will be chosen as `"bca"`, or `"perc"` if
+there are more observations than replicates `R`. If some bootstrap
 replicates are undefined (a constant resample) or
 [`boot::boot.ci()`](https://rdrr.io/pkg/boot/man/boot.ci.html) cannot
 compute the interval, the bounds are `NA` with a warning.  

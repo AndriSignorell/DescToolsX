@@ -15,7 +15,7 @@ for predicted vs. observed labels."><meta property="og:image" content="/logo.png
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.972</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -100,8 +100,8 @@ a message is issued.</p></dd>
 
 
 <dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
-<dd><p>confidence level for the accuracy interval; defaults
-to 0.95.</p></dd>
+<dd><p>confidence level for the intervals of the accuracy and
+of the class-wise statistics; defaults to 0.95.</p></dd>
 
 
 <dt id="arg-ref">ref<a class="anchor" aria-label="anchor" href="#arg-ref"></a></dt>
@@ -160,6 +160,10 @@ no-information rate.</p></dd>
 <dt><code>byclass</code></dt>
 <dd><p>matrix of class-wise metrics.</p></dd>
 
+<dt><code>byclassCI</code></dt>
+<dd><p>array of their confidence bounds, with the dimensions
+metric, bound (<code>"lci"</code>, <code>"uci"</code>) and class.</p></dd>
+
 
 </dl><p><code>sensitivity()</code> and <code>specificity()</code> return a named numeric vector containing
 the sensitivity or specificity, respectively, for each reported class.</p>
@@ -186,7 +190,15 @@ column margin. <code>confusion.default()</code> builds the table accordingly.</p
 <li><p>Balanced Accuracy</p></li>
 <li><p>F-value (harmonic mean of Precision and Recall)</p></li>
 <li><p>Matthews Correlation Coefficient (MCC)</p></li>
-</ul></div>
+<li><p>Positive and negative likelihood ratio</p></li>
+</ul><p>The proportions are given with the Wilson interval of <code><a href="https://andrisignorell.github.io/lumen/reference/binomCI.html" class="external-link">lumen::binomCI()</a></code>,
+the likelihood ratios with the Koopman interval of
+<code><a href="https://andrisignorell.github.io/lumen/reference/binomRatioCI.html" class="external-link">lumen::binomRatioCI()</a></code>. There is no interval for balanced accuracy, F-value
+and MCC. Note that predictive values, prevalence and detection rates
+refer to the share of positives in the data at hand. If this was set by
+the design, as in a case-control study, neither they nor their
+intervals apply to the population.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -211,16 +223,18 @@ column margin. <code>confusion.default()</code> builds the table accordingly.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span>                   Kappa : 0.1667</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  McNemar's Test P-Value : 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             Sensitivity : 0.5000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             Specificity : 0.6667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          Pos Pred Value : 0.5000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          Neg Pred Value : 0.6667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              Prevalence : 0.4000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          Detection Rate : 0.2000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Detection Prevalence : 0.4000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             Sensitivity : 0.5000  (0.0945, 0.9055)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             Specificity : 0.6667  (0.2077, 0.9385)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Pos Pred Value : 0.5000  (0.0945, 0.9055)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Neg Pred Value : 0.6667  (0.2077, 0.9385)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              Prevalence : 0.4000  (0.1176, 0.7693)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Detection Rate : 0.2000  (0.0362, 0.6245)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Detection Prevalence : 0.4000  (0.1176, 0.7693)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       Balanced Accuracy : 0.5833</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                 F-Value : 0.5000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Matthews Cor.-Coef. : 0.1667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1854)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Neg Likelihood Ratio : 0.7500  (0.1295, 3.2159)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        'Positive' Class : B</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -244,16 +258,18 @@ column margin. <code>confusion.default()</code> builds the table accordingly.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span>                   Kappa : 0.1667</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  McNemar's Test P-Value : 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             Sensitivity : 0.5000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             Specificity : 0.6667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          Pos Pred Value : 0.5000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          Neg Pred Value : 0.6667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              Prevalence : 0.4000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          Detection Rate : 0.2000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Detection Prevalence : 0.4000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             Sensitivity : 0.5000  (0.0945, 0.9055)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             Specificity : 0.6667  (0.2077, 0.9385)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Pos Pred Value : 0.5000  (0.0945, 0.9055)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Neg Pred Value : 0.6667  (0.2077, 0.9385)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              Prevalence : 0.4000  (0.1176, 0.7693)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          Detection Rate : 0.2000  (0.0362, 0.6245)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Detection Prevalence : 0.4000  (0.1176, 0.7693)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       Balanced Accuracy : 0.5833</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                 F-Value : 0.5000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Matthews Cor.-Coef. : 0.1667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1854)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Neg Likelihood Ratio : 0.7500  (0.1295, 3.2159)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        'Positive' Class : B</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

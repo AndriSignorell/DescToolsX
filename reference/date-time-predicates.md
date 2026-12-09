@@ -69,7 +69,8 @@ reported as not varying.
 
 Other date.time: [`addMonths()`](AddMonths.md),
 [`countWorkDays()`](countWorkDays.md),
-[`date_functions`](date_functions.md), [`generation()`](generation.md),
+[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
+[`generation()`](generation.md),
 [`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
 
 ## Examples

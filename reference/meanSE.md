@@ -62,7 +62,7 @@ Testing*, 5th ed. Academic Press.
 
 Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
 [`madX()`](madX.md), [`meanAbsDev()`](meanAbsDev.md),
-[`rangeX()`](rangeX.md), [`varX()`](varX.md)
+[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
 
 ## Examples
 

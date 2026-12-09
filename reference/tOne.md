@@ -13,7 +13,8 @@ tOne(
   align = "\\l", FUN = NULL, tests = NULL,
   intRef = "high",
   fmt = list(abs = "abs.sty", num = "num.sty", per = "per.sty",
-             pval = style(fmt = "*", naForm = "   "))
+             pval = style(fmt = "*", naForm = "   ")),
+  smd = FALSE
 )
 
 # S3 method for class 'TOne'
@@ -86,7 +87,15 @@ x[i, j, ..., drop = FALSE]
 - fmt:
 
   fm codes for absolute, numeric and percentage values, and for the
-  p-values of the tests.
+  p-values of the tests. An additional element `smd` sets the format of
+  the standardized mean differences.
+
+- smd:
+
+  logical, should a column with the absolute standardized mean
+  differences between the groups be added, see [`smd()`](smd.md)?
+  Missing values are removed. Defaults to `FALSE`. Without groups it has
+  no effect.
 
 - ...:
 
@@ -274,6 +283,24 @@ tOne(iris[, -5], iris[, 5],
 #> ---
 #> ¹) Kruskal-Wallis test, ²) Fisher exact test, ³) Chi-Square test
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> 
+
+# balance of the covariates: standardized mean differences instead of tests
+tOne(x = Pizza[, c("temperature", "driver", "wine_ordered")],
+     groups = Pizza$weekday > 5, total = FALSE, tests = NA, smd = TRUE)
+#> 
+#>    var                  FALSE            TRUE             SMD  
+#>    n                    713 (60.6%)      464 (39.4%)           
+#>    temperature          48.922 (9.835)   46.312 (9.880)   0.265
+#>    driver                                                 1.000
+#>      Butcher            0 (0.0%)         93 (20.1%)            
+#>      Carpenter          162 (22.8%)      103 (22.2%)           
+#>      Carter             198 (27.9%)      28 (6.0%)             
+#>      Farmer             90 (12.7%)       22 (4.8%)             
+#>      Hunter             94 (13.3%)       61 (13.2%)            
+#>      Miller             69 (9.7%)        54 (11.7%)            
+#>      Taylor             96 (13.5%)       102 (22.0%)           
+#>    wine_ordered (= 1)   108 (15.3%)      78 (17.0%)       0.048
 #> 
 
 # replace kruskal.test by ANOVA and report the p.value

@@ -149,7 +149,7 @@ for tests and base R's implementations
 
 Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
 [`madX()`](madX.md), [`meanAbsDev()`](meanAbsDev.md),
-[`meanSE()`](meanSE.md), [`rangeX()`](rangeX.md)
+[`meanSE()`](meanSE.md), [`rangeX()`](rangeX.md), [`scv()`](scv.md)
 
 ## Examples
 

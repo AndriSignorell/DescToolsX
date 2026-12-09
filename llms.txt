@@ -315,6 +315,8 @@ Classical, weighted, robust, and nonlinear descriptive statistics.
 - [`tukeyBiweight()`](tukeyBiweight.md) : Tukey's Biweight Mean
 - [`coefVar()`](coefVar.md) [`coefVarCI()`](coefVar.md) : Coefficient of
   Variation
+- [`scv()`](scv.md) [`plotFunnel()`](scv.md) : Systematic Component of
+  Variation
 - [`iqrX()`](iqrX.md) : The (Weighted) Interquartile Range
 - [`madX()`](madX.md) : Median Absolute Deviation
 - [`meanAbsDev()`](meanAbsDev.md) : Mean Absolute Deviation From a
@@ -399,6 +401,7 @@ Standardized effects, ANOVA effects, odds ratios, and relative risks.
   [`aovlErrorTerms()`](etaSq.md) : Effect Size Calculations for ANOVAs
 - [`glassDelta()`](glassDelta.md) : Glass' Delta Effect Size
 - [`cliffDelta()`](cliffDelta.md) : Cliff's Delta
+- [`smd()`](smd.md) : Standardized Mean Difference
 - [`cohenH()`](cohenH.md) : Cohen's h for a 2x2 Table
 - [`oddsRatio()`](oddsRatio.md)
   [`print(`*`<OddsRatio>`*`)`](oddsRatio.md) : Compute Odds Ratios
@@ -484,6 +487,7 @@ categorization.
   [`hasVaryingTime()`](date-time-predicates.md) : Date and Time Class
   Predicates
 - [`addMonths()`](AddMonths.md) : Add Months to a Date
+- [`episodes()`](episodes.md) : Merge Intervals to Episodes
 - [`countWorkDays()`](countWorkDays.md) : Count Work Days Between Two
   Dates
 - [`year()`](date_functions.md) [`month()`](date_functions.md)

@@ -12,13 +12,26 @@ package.
 
 ``` r
 # S3 method for class 'formula'
-lc(formula, data, subset, na.action = na.pass, ...)
+lc(formula, data, subset, na.action = na.pass, weights = NULL, ...)
 
 # Default S3 method
-lc(x, weights = NULL, na.rm = FALSE, ...)
+lc(
+  x,
+  weights = NULL,
+  na.rm = FALSE,
+  ...,
+  weightType = c("frequency", "sampling")
+)
 
 # S3 method for class 'Lc'
-predict(object, newdata, conf.level = NA, general = FALSE, ...)
+predict(
+  object,
+  newdata,
+  conf.level = NA,
+  general = FALSE,
+  weightType = object$weightType,
+  ...
+)
 ```
 
 ## Arguments
@@ -42,6 +55,13 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
   function for handling missing values in the model frame. Default is
   [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html).
 
+- weights:
+
+  numeric vector of non-negative weights of the same length as `x`.
+  Defaults to equal weights. See `weightType` for their meaning. In the
+  formula interface they are first looked up in `data`, and have one
+  element for each of its rows, i.e. before `subset` is applied.
+
 - ...:
 
   further arguments passed to `lc.default()` from `lc.formula()`. In
@@ -55,19 +75,24 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
 
   numeric vector of non-negative values.
 
-- weights:
-
-  numeric vector of non-negative weights of the same length as `x`.
-  Defaults to equal weights. Bootstrap intervals draw
-  `floor(sum(weights))` observations with probabilities proportional to
-  `weights`; the sum must be finite and at least one. Thus rescaling the
-  weights changes the bootstrap sample size; frequency weights are
-  appropriate when the weights represent replicated observations.
-
 - na.rm:
 
   logical. If `TRUE`, observations with `NA` in `x` or `weights` are
   removed before computation. Default is `FALSE`.
+
+- weightType:
+
+  the meaning of the weights, which affects the Gini coefficient and the
+  bootstrap interval, but not the curve.
+  [`predict()`](https://rdrr.io/r/stats/predict.html) takes it from the
+  object by default. With `"frequency"` (default of `lc()`) a weight of
+  3 stands for three observations of the same value. Such weights must
+  be whole numbers, and the bootstrap draws `sum(weights)` units. With
+  `"sampling"` it is a sampling weight: the observation represents three
+  units of the population, e.g. in an extrapolation. Here the
+  observations are drawn together with their weights, and the scale of
+  these has no influence. Taking sampling weights for frequencies yields
+  far too narrow intervals. Without weights the two are the same.
 
 - object:
 
@@ -113,7 +138,7 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
 
   `Gini`
 
-  :   estimated Gini coefficient.
+  :   estimated Gini coefficient, see [`gini()`](gini.md).
 
   `x`
 
@@ -122,6 +147,10 @@ predict(object, newdata, conf.level = NA, general = FALSE, ...)
   `n`
 
   :   corresponding weights after missing-value removal.
+
+  `weightType`
+
+  :   the meaning of the weights.
 
 - `lc.formula()`:
 
@@ -155,7 +184,7 @@ object is returned when there is only one group; otherwise an
 `"LcList"`.
 
 Bootstrap confidence intervals in `predict.Lc()` are based on resampling
-with replacement from the (weighted) empirical distribution, followed by
+with replacement (for weighted data see `weightType`), followed by
 interpolation of each replicate at the requested population shares and
 pointwise quantiles across bootstrap replicates. The number of
 replications is controlled by `R` passed via `...` and extracted by
@@ -188,7 +217,7 @@ lc_obj$Gini
 
 # with weights
 w <- runif(100, 0.5, 2)
-lc(x, weights = w)
+lc(x, weights = w, weightType = "sampling")
 #> $p
 #>   [1] 0.00000000 0.01667602 0.02765357 0.03283079 0.04202449 0.04696748
 #>   [7] 0.05638264 0.06201162 0.07023687 0.07523165 0.08742561 0.09825205
@@ -247,7 +276,7 @@ lc(x, weights = w)
 #>  [97] 1.417077864 1.455720308 1.497414723 1.554890558 1.678085725
 #> 
 #> $Gini
-#> [1] 0.4611728
+#> [1] 0.4623978
 #> 
 #> $x
 #>   [1]  0.5344838  1.2015872  0.4336018  4.9297132  1.3902836  0.4402254
@@ -285,6 +314,9 @@ lc(x, weights = w)
 #>  [92] 0.6971248 1.9723452 0.9905206 1.2604092 1.5221638 0.6487537 0.6783538
 #>  [99] 0.5756595 1.8938809
 #> 
+#> $weightType
+#> [1] "sampling"
+#> 
 #> attr(,"class")
 #> [1] "Lc"
 
@@ -313,9 +345,9 @@ predict(lc_obj, newdata = seq(0, 1, by = 0.25),
         conf.level = 0.95, R = 200)
 #>      p          L        lci        uci
 #> 1 0.00 0.00000000 0.00000000 0.00000000
-#> 2 0.25 0.05914571 0.04688052 0.07469386
-#> 3 0.50 0.18850553 0.15672765 0.22737628
-#> 4 0.75 0.42410184 0.36339943 0.48715348
+#> 2 0.25 0.05914571 0.04752529 0.07429303
+#> 3 0.50 0.18850553 0.15577048 0.22644466
+#> 4 0.75 0.42410184 0.36389108 0.48367785
 #> 5 1.00 1.00000000 1.00000000 1.00000000
         
         

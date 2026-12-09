@@ -13,7 +13,8 @@ gini(
   unbiased = TRUE,
   weights = NULL,
   na.rm = FALSE,
-  ...
+  ...,
+  weightType = c("frequency", "sampling")
 )
 ```
 
@@ -37,9 +38,9 @@ gini(
 - unbiased:
 
   logical; whether to apply the small-sample bias correction factor
-  \\n/(n-1)\\, with \\n\\ the effective sample size (the sum of the
-  weights). For unweighted data this is the usual \\1/(1 - \sum
-  w_i^2)\\.
+  \\n/(n-1)\\, with \\n\\ the sum of the frequency weights, or the
+  effective sample size \\(\sum w)^2/\sum w^2\\ for sampling weights.
+  For unweighted data this is the usual \\1/(1 - \sum w_i^2)\\.
 
 - weights:
 
@@ -47,7 +48,8 @@ gini(
 
 - na.rm:
 
-  logical; whether to remove missing values before computation.
+  logical; whether to remove missing values before computation. Defaults
+  to `FALSE`, in which case a missing value gives `NA`.
 
 - ...:
 
@@ -55,7 +57,7 @@ gini(
 
   `type`
 
-  :   confidence interval type (default `"bca"`)
+  :   confidence interval type, see Details
 
   `R`
 
@@ -68,6 +70,13 @@ gini(
   `ncpus`
 
   :   number of CPUs
+
+- weightType:
+
+  the meaning of the weights, one of `"frequency"` (default) or
+  `"sampling"`. Without weights it is irrelevant. Frequencies must be
+  whole numbers, unless `unbiased = FALSE`; the interval is then of type
+  `"perc"` by default, and `"bca"` is not available.
 
 ## Value
 
@@ -92,13 +101,20 @@ The Gini coefficient ranges from 0 (perfect equality) to 1 (maximal
 inequality). For finite samples, the uncorrected estimator is biased;
 setting `unbiased = TRUE` applies a standard correction factor.
 
-Weights are interpreted as frequency (replication) weights, meaning that
-each observation contributes proportionally to its weight in the
-empirical distribution.
+Weights are interpreted as frequency weights by default: a weight of 3
+stands for three observations of the same value, and estimate and
+interval are those of the expanded data. With `weightType = "sampling"`
+they are sampling weights, as in an extrapolation: the observation
+represents three units of the population. Then only the proportions of
+the weights matter. For the interval the observations are resampled
+together with their weights, and the sample size in the bias correction
+is Kish's effective one. Taking sampling weights for frequencies yields
+far too narrow intervals.
 
 Confidence intervals are obtained via bootstrap resampling using the
 boot package. The default interval type is bias-corrected and
-accelerated ("bca").
+accelerated ("bca"), or the percentile interval ("perc") if there are
+more observations than replicates.
 
 The implementation uses a numerically stable formulation based on the
 Lorenz curve:

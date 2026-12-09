@@ -145,7 +145,7 @@ Methods*, 10, 317-328.
 Other effect.size: [`cliffDelta()`](cliffDelta.md),
 [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
 [`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
-[`relRisk()`](relRisk.md)
+[`relRisk()`](relRisk.md), [`smd()`](smd.md)
 
 ## Examples
 
