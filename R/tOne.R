@@ -80,7 +80,8 @@
 #'   align = "\\\\l", FUN = NULL, tests = NULL,
 #'   intRef = "high",
 #'   fmt = list(abs = "abs.sty", num = "num.sty", per = "per.sty",
-#'              pval = style(fmt = "*", naForm = "   "))
+#'              pval = style(fmt = "*", naForm = "   ")),
+#'   smd = FALSE
 #' )
 #'
 #' @name tOne
@@ -120,7 +121,12 @@
 #' reporting the last and `"low"` the first level.
 #'
 #' @param fmt fm codes for absolute, numeric and percentage values, and for
-#' the p-values of the tests.
+#' the p-values of the tests. An additional element `smd` sets the format of
+#' the standardized mean differences.
+#'
+#' @param smd logical, should a column with the absolute standardized mean
+#' differences between the groups be added, see [smd()]? Missing values are
+#' removed. Defaults to `FALSE`. Without groups it has no effect.
 #'
 #' @return a character matrix of class `TOne`.
 #'
@@ -151,6 +157,10 @@
 #'       fm(IQR(x, na.rm = TRUE), digits = 3))
 #'   }
 #' )
+#'
+#' # balance of the covariates: standardized mean differences instead of tests
+#' tOne(x = Pizza[, c("temperature", "driver", "wine_ordered")],
+#'      groups = Pizza$weekday > 5, total = FALSE, tests = NA, smd = TRUE)
 #'
 #' # replace kruskal.test by ANOVA and report the p.value
 #' # Change tests for all the types
@@ -240,15 +250,18 @@ tOne <- function(x, groups = NA, addLength=TRUE,
                  align="\\l", FUN = NULL, tests = NULL, intRef="high",
                  fmt=list(abs  = "abs.sty",
                           num  = "num.sty", per="per.sty",
-                          pval = style(fmt = "*", naForm = "   ")) ) {
+                          pval = style(fmt = "*", naForm = "   ")),
+                 smd = FALSE) {
 
+  checkFlag(smd)
 
   # set the fms, take the provided fmt and combine with defaults
   fmt <- c(fmt,
            list(abs  = "abs.sty",
                 num  = "num.sty",
                 per =  "per.sty",
-                pval = style(fmt = "*", naForm = "   ")))
+                pval = style(fmt = "*", naForm = "   "),
+                smd  = style(digits = 3)))
   # use the first instance, so user defined fms are preferred
   # and the standards come into effect if there are no user specifications.
   # NOTE: this must deduplicate by NAME - duplicated(fmt) compares the
@@ -480,6 +493,25 @@ tOne <- function(x, groups = NA, addLength=TRUE,
 
   res <- do.call(rbind, lst)
 
+  # standardized mean differences, in the first row of each variable. The
+  # column is appended at the very end, as the last one is taken for the test
+  # throughout.
+  smd <- smd && !no_groups
+  if(smd){
+    smdCol <- if(has_x)
+      unlist(lapply(seq_len(ncol(x)), function(i){
+        z <- x[[i]]
+        d <- if(ctype[i] %in% c("num", "cat", "dich"))
+          abs(.smd(z, factor(groups), rep_len(1, length(z)), na.rm=TRUE))
+        else NA_real_
+        c(if(is.na(d)) "" else fm(d, fmt=fmt$smd), rep("", NROW(lst[[i]]) - 1L))
+      }))
+    else
+      ""
+    if(addLength)
+      smdCol <- c("", smdCol)
+  }
+
 
   if(addLength)
     res <- rbind(c("n", c(fm(sum(!is.na(groups)), fmt=fmt$abs),
@@ -504,6 +536,9 @@ tOne <- function(x, groups = NA, addLength=TRUE,
 
   if(notest)
     res <- res[, -ncol(res), drop=FALSE]
+
+  if(smd)
+    res <- cbind(res, SMD=smdCol)
 
   # colnames() is masked by the argument of the same name, but as the latter
   # is not a function, the function is still found in the call below

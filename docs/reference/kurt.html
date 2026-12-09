@@ -15,7 +15,7 @@ as kurt(x) + 3 if required."><meta property="og:image" content="/logo.png"></hea
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.971</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.972</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -160,7 +160,8 @@ against this approach, pointing out that the normal assumptions would
 virtually always be violated.  They suggest using the bootstrap method.
 That's why the default method for the confidence interval type is set to
 <code>"boot"</code>. If not further specified the boot ci type will be chosen as
-<code>"bca"</code>. If some bootstrap replicates are undefined (a constant
+<code>"bca"</code>, or <code>"perc"</code> if there are more observations than replicates <code>R</code>.
+If some bootstrap replicates are undefined (a constant
 resample) or <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot::boot.ci()</a></code> cannot compute the interval, the bounds
 are <code>NA</code> with a warning. <br></p>
 <p><strong>Weights</strong> are frequency weights: <code>sum(weights)</code> takes the place of

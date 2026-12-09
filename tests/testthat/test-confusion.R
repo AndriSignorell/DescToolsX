@@ -130,7 +130,8 @@ test_that("confusion metrics agree with an asymmetric hand-calculated table", {
   expected <- c(sens = 30/40, spec = 55/60, ppv = 30/35,
                 npv = 55/65, prev = 0.4, detrate = 0.3, detprev = 0.35,
                 bacc = (30/40 + 55/60)/2, fval = 60/75,
-                mcc = (30*55 - 5*10)/sqrt(35*40*60*65))
+                mcc = (30*55 - 5*10)/sqrt(35*40*60*65),
+                lrPos = (30/40)/(5/60), lrNeg = (10/40)/(55/60))
   expect_equal(res$byclass[, "yes"], expected)
   expect_equal(res$n, 100)
   expect_equal(res$diag, 85)
@@ -223,4 +224,55 @@ test_that("Confusion plotting draws on a file device", {
   grDevices::pdf(path)
   on.exit({ grDevices::dev.off(); unlink(path) }, add = TRUE)
   expect_error(plot(confusion(.pred2, .ref2, pos = "A"), main = "Classification"), NA)
+})
+
+
+# -- class-wise intervals and likelihood ratios ------------------------------
+
+test_that("confusion gives intervals for the class-wise proportions", {
+
+  tab <- as.table(matrix(c(80, 20, 15, 185), 2,
+                         dimnames = rep(list(c("pos", "neg")), 2)))
+  r  <- confusion(tab, pos = "pos", conf.level = 0.9)
+  ci <- r$byclassCI[, , "pos"]
+  expect_identical(rownames(ci), rownames(r$byclass))
+  b  <- function(...) unname(lumen::binomCI(..., conf.level = 0.9)[2:3])
+  expect_equal(unname(ci["sens", ]), b(80, 100))
+  expect_equal(unname(ci["spec", ]), b(185, 200))
+  expect_equal(unname(ci["ppv", ]),  b(80, 95))
+  expect_equal(unname(ci["npv", ]),  b(185, 205))
+  expect_equal(unname(ci["prev", ]), b(100, 300))
+  expect_true(all(is.na(ci[c("bacc", "fval", "mcc"), ])))
+
+  expect_equal(r$byclass["lrPos", 1], 0.8 / 0.075, ignore_attr = TRUE)
+  expect_equal(r$byclass["lrNeg", 1], 0.2 / 0.925, ignore_attr = TRUE)
+  expect_true(ci["lrPos", "lci"] < r$byclass["lrPos", 1] &&
+              ci["lrPos", "uci"] > r$byclass["lrPos", 1])
+  expect_output(print(r), "Sensitivity : 0\\.8.*\\(0\\.")
+  expect_output(print(r), "Pos Likelihood Ratio")
+})
+
+test_that("confusion copes with zero cells and several classes", {
+
+  x <- factor(c("A", "A", "B", "B"))
+  r <- confusion(x, x, pos = "A")
+  expect_identical(unname(r$byclass["lrPos", ]), Inf)
+  expect_identical(unname(r$byclass["lrNeg", ]), 0)
+  expect_output(print(r))
+
+  # the positive class never occurs in the reference
+  r <- confusion(factor(c("A", "B", "B"), levels = c("A", "B")),
+                 factor(c("B", "B", "B"), levels = c("A", "B")), pos = "A")
+  expect_true(all(is.na(r$byclassCI["sens", , ])))
+  expect_output(print(r))
+
+  z <- factor(rep(letters[1:3], 5))
+  y <- factor(rep(letters[c(1, 2, 3, 1, 1)], 3))
+  r <- confusion(z, y)
+  expect_identical(dim(r$byclassCI), c(12L, 2L, 3L))
+  expect_output(print(r), "Pos Likelihood Ratio")
+
+  r <- confusion(factor(c("A", "B", NA)), factor(c("A", "B", "A")), pos = "A")
+  expect_true(all(is.na(r$byclassCI)))
+  expect_output(print(r))
 })

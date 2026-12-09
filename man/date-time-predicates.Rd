@@ -101,6 +101,7 @@ Other date.time:
 \code{\link[=addMonths]{addMonths()}},
 \code{\link[=countWorkDays]{countWorkDays()}},
 \code{\link{date_functions}},
+\code{\link[=episodes]{episodes()}},
 \code{\link[=generation]{generation()}},
 \code{\link{time-conversions}},
 \code{\link[=zodiac]{zodiac()}}

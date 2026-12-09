@@ -133,6 +133,7 @@
     b$R <- sum(keep)
   }
 
-  ci <- boot::boot.ci(b, conf = conf, type = args$type)
+  ci <- boot::boot.ci(b, conf = conf, type = args$type,
+                      L = .bootInfluence(b, args$type))
   .bootCIBounds(ci, args$type)
 }

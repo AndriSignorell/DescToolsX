@@ -89,7 +89,8 @@ against this approach, pointing out that the normal assumptions would
 virtually always be violated.  They suggest using the bootstrap method.
 That's why the default method for the confidence interval type is set to
 \code{"boot"}. If not further specified the boot ci type will be chosen as
-\code{"bca"}. If some bootstrap replicates are undefined (a constant
+\code{"bca"}, or \code{"perc"} if there are more observations than replicates \code{R}.
+If some bootstrap replicates are undefined (a constant
 resample) or \code{\link[boot:boot.ci]{boot::boot.ci()}} cannot compute the interval, the bounds
 are \code{NA} with a warning. \cr
 

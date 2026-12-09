@@ -136,6 +136,7 @@ export(detachAliases)
 export(diffDays360)
 export(divCoef)
 export(entropy)
+export(episodes)
 export(etaSq)
 export(expFreq)
 export(findCor)
@@ -210,6 +211,7 @@ export(percAgreement)
 export(percBendCor)
 export(percTable)
 export(phiCoef)
+export(plotFunnel)
 export(polychorCor)
 export(priceIndex)
 export(quantileX)
@@ -222,6 +224,7 @@ export(relRisk)
 export(rmse)
 export(rosenbluth)
 export(scaleX)
+export(scv)
 export(sdX)
 export(secToHms)
 export(second)
@@ -231,6 +234,7 @@ export(simpson)
 export(skew)
 export(small)
 export(smape)
+export(smd)
 export(somersDelta)
 export(spearmanCor)
 export(specificity)
@@ -347,6 +351,13 @@ importFrom(lumen,
 )
 importFrom(mvtnorm,pmvnorm)
 importFrom(pharos,
+  .applyParFromDots,
+  .drawBox,
+  .drawGrid,
+  .marTop,
+  .resolveTitle,
+  .useTheme,
+  .withGraphicsState,
   addOpacity,
   band,
   canvas,

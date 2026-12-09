@@ -24,8 +24,8 @@
 #' @param pos optional character specifying the positive class (binary
 #'   classification only). If `NULL`, the second level is used and
 #'   a message is issued.
-#' @param conf.level confidence level for the accuracy interval; defaults
-#'   to 0.95.
+#' @param conf.level confidence level for the intervals of the accuracy and
+#'   of the class-wise statistics; defaults to 0.95.
 #' @param na.rm logical; if `TRUE`, pairs with a missing prediction or
 #'   reference are removed before computation. With the default `FALSE`
 #'   such pairs make all statistics `NA`; the table of the complete pairs
@@ -58,7 +58,16 @@
 #'   \item Balanced Accuracy
 #'   \item F-value (harmonic mean of Precision and Recall)
 #'   \item Matthews Correlation Coefficient (MCC)
+#'   \item Positive and negative likelihood ratio
 #' }
+#'
+#' The proportions are given with the Wilson interval of [lumen::binomCI()],
+#' the likelihood ratios with the Koopman interval of
+#' [lumen::binomRatioCI()]. There is no interval for balanced accuracy, F-value
+#' and MCC. Note that predictive values, prevalence and detection rates
+#' refer to the share of positives in the data at hand. If this was set by
+#' the design, as in a case-control study, neither they nor their
+#' intervals apply to the population.
 #'
 #' @return `confusion()` returns an object of class `"Confusion"` containing:
 #' \describe{
@@ -74,6 +83,8 @@
 #'   \item{`kappa`}{Cohen's kappa.}
 #'   \item{`mcnemarPValue`}{McNemar test p-value.}
 #'   \item{`byclass`}{matrix of class-wise metrics.}
+#'   \item{`byclassCI`}{array of their confidence bounds, with the dimensions
+#'     metric, bound (`"lci"`, `"uci"`) and class.}
 #' }
 #'
 #' `sensitivity()` and `specificity()` return a named numeric vector containing
@@ -152,7 +163,7 @@ confusion.table <- function(x, pos = NULL, conf.level = 0.95, ...) {
   )
 
   # -- class-wise statistics -----------------------------------------------------------
-  lst <- vector("list", nrow(x))
+  lst <- lstCI <- vector("list", nrow(x))
 
   for (i in seq_len(nrow(x))) {
     z <- .collapseConfTab(x = x, pos = rownames(x)[i])
@@ -177,18 +188,33 @@ confusion.table <- function(x, pos = NULL, conf.level = 0.95, ...) {
                         .safeDiv(A, A + C)),
                       conf.level = NA),
       mcc     = if (!is.finite(den_mcc) || den_mcc == 0) NA_real_
-                else (A * D - B * C) / den_mcc
+                else (A * D - B * C) / den_mcc,
+      lrPos   = .safeDiv(.safeDiv(A, A + C), .safeDiv(B, B + D)),
+      lrNeg   = .safeDiv(.safeDiv(C, A + C), .safeDiv(D, B + D))
     )
+
+    # a perfect specificity (sensitivity) leaves an infinite ratio, not an
+    # undefined one, as long as there is something in the numerator
+    if (isTRUE(B == 0 && B + D > 0 && A > 0)) lst[[i]]["lrPos"] <- Inf
+    if (isTRUE(D == 0 && B + D > 0 && C > 0)) lst[[i]]["lrNeg"] <- Inf
+
+    lstCI[[i]] <- .classCI(A, B, C, D, conf.level)
   }
 
   byclass           <- do.call(cbind, lst)
   colnames(byclass) <- rownames(x)
 
-  # for binary: only show the positive class column
-  if (nrow(x) == 2L)
-    byclass <- byclass[, pos, drop = FALSE]
+  byclassCI <- array(unlist(lstCI), c(dim(lstCI[[1L]]), nrow(x)),
+                     c(dimnames(lstCI[[1L]]), list(rownames(x))))
 
-  res$byclass <- byclass
+  # for binary: only show the positive class column
+  if (nrow(x) == 2L) {
+    byclass   <- byclass[, pos, drop = FALSE]
+    byclassCI <- byclassCI[, , pos, drop = FALSE]
+  }
+
+  res$byclass   <- byclass
+  res$byclassCI <- byclassCI
   class(res)  <- "Confusion"
   res
 }
@@ -235,7 +261,8 @@ confusion.default <- function(x, ref, pos = NULL, na.rm = FALSE, ...) {
                "mcnemarPValue"))
     x[[nm]] <- NA_real_
 
-  x$byclass[] <- NA_real_
+  x$byclass[]   <- NA_real_
+  x$byclassCI[] <- NA_real_
 
   x
 }
@@ -289,12 +316,18 @@ print.Confusion <- function(x, digits = max(3L, getOption("digits") - 3L), ...) 
                            "Pos Pred Value", "Neg Pred Value",
                            "Prevalence", "Detection Rate",
                            "Detection Prevalence", "Balanced Accuracy",
-                           "F-Value", "Matthews Cor.-Coef.")
+                           "F-Value", "Matthews Cor.-Coef.",
+                           "Pos Likelihood Ratio", "Neg Likelihood Ratio")
 
   if (nrow(x$table) == 2L) {
-    cat(paste(strPad(paste0(rownames(x$byclass), " :"),
-                     width = 25L, align = "right"),
-              fm(x$byclass, digits = digits)),
+    ci  <- x$byclassCI[, , 1L]
+    txt <- ifelse(is.na(ci[, "lci"]) | is.na(ci[, "uci"]), "",
+                  sprintf("  (%s, %s)",
+                          fm(ci[, "lci"], digits = digits),
+                          fm(ci[, "uci"], digits = digits)))
+    cat(paste0(strPad(paste0(rownames(x$byclass), " :"),
+                      width = 25L, align = "right"), " ",
+               fm(x$byclass, digits = digits, naForm = "NA"), txt),
         sep = "\n")
     cat(gettextf("\n       'Positive' Class : %s\n\n", x$pos))
 
@@ -334,6 +367,42 @@ specificity <- function(x, ...) confusion(x, ...)[["byclass"]]["spec", ]
 
 # Safe division - returns NA instead of NaN/Inf when denominator is 0
 .safeDiv <- function(a, b) ifelse(b == 0, NA_real_, a / b)
+
+
+# Confidence bounds of the class-wise statistics, in the order of 'byclass'.
+# NA where there is none: no interval is defined, or nothing to divide by.
+#' @noRd
+.classCI <- function(A, B, C, D, conf.level) {
+
+  n  <- A + B + C + D
+  na <- c(NA_real_, NA_real_)
+
+  prop <- function(x, n)
+    if (n == 0) na
+    else unname(lumen::binomCI(x, n, conf.level = conf.level)[c("lci", "uci")])
+
+  ratio <- function(x1, n1, x2, n2)
+    if (n1 == 0 || n2 == 0 || x1 + x2 == 0) na
+    else unname(unlist(lumen::binomRatioCI(x1, n1, x2, n2,
+                                           conf.level = conf.level))[c("lci", "uci")])
+
+  res <- rbind(
+    sens    = prop(A, A + C),
+    spec    = prop(D, B + D),
+    ppv     = prop(A, A + B),
+    npv     = prop(D, C + D),
+    prev    = prop(A + C, n),
+    detrate = prop(A, n),
+    detprev = prop(A + B, n),
+    bacc    = na,
+    fval    = na,
+    mcc     = na,
+    lrPos   = ratio(A, A + C, B, B + D),
+    lrNeg   = ratio(C, A + C, D, B + D)
+  )
+  colnames(res) <- c("lci", "uci")
+  res
+}
 
 
 # Reorder class labels so that 'pos' comes first.

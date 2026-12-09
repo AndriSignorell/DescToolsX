@@ -365,7 +365,8 @@ cohenD <- function(x, y = NULL,
     } else {
       b$t <- b$t[ok, , drop = FALSE]
       b$R <- sum(ok)
-      ci  <- .bootCIBounds(boot::boot.ci(b, conf = confAdj, type = args$type),
+      ci  <- .bootCIBounds(boot::boot.ci(b, conf = confAdj, type = args$type,
+                                        L = .bootInfluence(b, args$type)),
                            args$type)
     }
 

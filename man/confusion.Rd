@@ -41,8 +41,8 @@ specificity(x, ...)
 classification only). If \code{NULL}, the second level is used and
 a message is issued.}
 
-\item{conf.level}{confidence level for the accuracy interval; defaults
-to 0.95.}
+\item{conf.level}{confidence level for the intervals of the accuracy and
+of the class-wise statistics; defaults to 0.95.}
 
 \item{ref}{optional reference (true labels). Required for the default
 method.}
@@ -71,6 +71,8 @@ no-information rate.}
 \item{\code{kappa}}{Cohen's kappa.}
 \item{\code{mcnemarPValue}}{McNemar test p-value.}
 \item{\code{byclass}}{matrix of class-wise metrics.}
+\item{\code{byclassCI}}{array of their confidence bounds, with the dimensions
+metric, bound (\code{"lci"}, \code{"uci"}) and class.}
 }
 
 \code{sensitivity()} and \code{specificity()} return a named numeric vector containing
@@ -110,7 +112,16 @@ column margin. \code{confusion.default()} builds the table accordingly.
 \item Balanced Accuracy
 \item F-value (harmonic mean of Precision and Recall)
 \item Matthews Correlation Coefficient (MCC)
+\item Positive and negative likelihood ratio
 }
+
+The proportions are given with the Wilson interval of \code{\link[lumen:binomCI]{lumen::binomCI()}},
+the likelihood ratios with the Koopman interval of
+\code{\link[lumen:binomRatioCI]{lumen::binomRatioCI()}}. There is no interval for balanced accuracy, F-value
+and MCC. Note that predictive values, prevalence and detection rates
+refer to the share of positives in the data at hand. If this was set by
+the design, as in a case-control study, neither they nor their
+intervals apply to the population.
 }
 \examples{
 # vectors

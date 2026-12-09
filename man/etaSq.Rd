@@ -134,7 +134,8 @@ Other effect.size:
 \code{\link[=cohenH]{cohenH()}},
 \code{\link[=glassDelta]{glassDelta()}},
 \code{\link[=oddsRatio]{oddsRatio()}},
-\code{\link[=relRisk]{relRisk()}}
+\code{\link[=relRisk]{relRisk()}},
+\code{\link[=smd]{smd()}}
 }
 \concept{anova-effect-size}
 \concept{effect-size}

@@ -25,7 +25,7 @@
 #' an `"LcList"`.
 #'
 #' Bootstrap confidence intervals in `predict.Lc()` are based on
-#' resampling with replacement from the (weighted) empirical distribution,
+#' resampling with replacement (for weighted data see `weightType`),
 #' followed by interpolation of each replicate at the requested population
 #' shares and pointwise quantiles across bootstrap replicates.  The number
 #' of replications is controlled by `R` passed via `...` and
@@ -33,12 +33,9 @@
 #'
 #' @param x numeric vector of non-negative values.
 #' @param weights numeric vector of non-negative weights of the same length as
-#'   `x`. Defaults to equal weights. Bootstrap intervals draw
-#'   `floor(sum(weights))` observations with probabilities proportional to
-#'   `weights`;
-#'   the sum must be finite and at least one. Thus rescaling the weights
-#'   changes the bootstrap sample size; frequency weights are appropriate
-#'   when the weights represent replicated observations.
+#'   `x`. Defaults to equal weights. See `weightType` for their meaning. In the
+#'   formula interface they are first looked up in `data`, and have one element
+#'   for each of its rows, i.e. before `subset` is applied.
 #' @param na.rm logical. If `TRUE`, observations with `NA` in
 #'   `x` or `weights` are removed before computation.  Default is
 #'   `FALSE`.
@@ -61,6 +58,17 @@
 #'   finite replicates remain, the corresponding limits are `NA`.
 #' @param general logical. If `TRUE`, the generalized Lorenz curve
 #'   is used.  Default is `FALSE`.
+#' @param weightType the meaning of the weights, which affects the Gini
+#'   coefficient and the bootstrap interval, but not the curve. `predict()`
+#'   takes it from the object by default.
+#'   With `"frequency"` (default of `lc()`) a weight of 3 stands for three
+#'   observations of the same value. Such weights must be whole numbers, and
+#'   the bootstrap draws `sum(weights)` units. With
+#'   `"sampling"` it is a sampling weight: the observation represents three
+#'   units of the population, e.g. in an extrapolation. Here the observations
+#'   are drawn together with their weights, and the scale of these has no
+#'   influence. Taking sampling weights for frequencies yields far too narrow
+#'   intervals. Without weights the two are the same.
 #' @param ... further arguments passed to `lc.default()` from
 #'   `lc.formula()`. In `predict.Lc()`, the argument `R`
 #'   (positive integer, default `999`) controls the number of bootstrap
@@ -78,9 +86,10 @@
 #'         starting at 0.}
 #'       \item{`L`}{numeric vector of Lorenz curve values at `p`.}
 #'       \item{`L.general`}{generalized Lorenz curve values.}
-#'       \item{`Gini`}{estimated Gini coefficient.}
+#'       \item{`Gini`}{estimated Gini coefficient, see [gini()].}
 #'       \item{`x`}{unsorted data used after missing-value removal.}
 #'       \item{`n`}{corresponding weights after missing-value removal.}
+#'       \item{`weightType`}{the meaning of the weights.}
 #'     }
 #'   }
 #'   \item{`lc.formula()`}{a single `"Lc"` object if the formula
@@ -102,7 +111,7 @@
 #'
 #' # with weights
 #' w <- runif(100, 0.5, 2)
-#' lc(x, weights = w)
+#' lc(x, weights = w, weightType = "sampling")
 #'
 #' # formula interface: grouped Lorenz curves
 #' g <- sample(letters[1:3], 100, replace = TRUE)
@@ -169,7 +178,8 @@ lc <- function(x, ...)
 
 #' @rdname lc
 #' @export
-lc.formula <- function(formula, data, subset, na.action = na.pass, ...) {
+lc.formula <- function(formula, data, subset, na.action = na.pass,
+                       weights = NULL, ...) {
   
   # formula, data and subset are forwarded unevaluated, so that 'subset' is
   # evaluated in 'data'
@@ -178,17 +188,31 @@ lc.formula <- function(formula, data, subset, na.action = na.pass, ...) {
     na.action = na.action
   )
   
+  # The weights, looked up in 'data' first as in lm(), belong to the original
+  # rows: the ones used are those that subset and na.action have left
+  envir   <- if (missing(data)) NULL else data
+  weights <- eval(substitute(weights), envir, parent.frame())
+  if (!is.null(weights)) {
+    n <- NROW(eval(formula[[2L]], envir, environment(formula)))
+    if (length(weights) != n)
+      stop("'weights' must have the same length as the response")
+    if (is.null(rf$rows) && length(rf$x) != n)
+      stop("the rows used by the formula could not be matched with 'weights'")
+    if (!is.null(rf$rows))
+      weights <- weights[rf$rows]
+  }
+
   # --- one sample ---
   if (rf$type == "one-sample") {
-    return(lc(rf$x, ...))
+    return(lc(rf$x, weights = weights, ...))
   }
   
   # --- grouped ---
   if (rf$type == "n-sample-independent") {
     
-    split_data <- split(rf$x, rf$group)
+    idx <- split(seq_along(rf$x), rf$group)
     
-    res <- lapply(split_data, function(x) lc(x, ...))
+    res <- lapply(idx, function(i) lc(rf$x[i], weights = weights[i], ...))
     
     class(res) <- c("LcList", "list")
     
@@ -206,7 +230,10 @@ lc.formula <- function(formula, data, subset, na.action = na.pass, ...) {
 
 #' @rdname lc
 #' @export
-lc.default <- function(x, weights = NULL, na.rm = FALSE, ...) {
+lc.default <- function(x, weights = NULL, na.rm = FALSE, ...,
+                       weightType = c("frequency", "sampling")) {
+
+  weightType <- match.arg(weightType)
 
   if (is.null(weights))
     weights <- rep(1, length(x))
@@ -223,11 +250,16 @@ lc.default <- function(x, weights = NULL, na.rm = FALSE, ...) {
   if (any(is.na(x)) || any(x < 0))
     stop("x must be non-negative and not contain NA values")
   
+  # as in gini()
+  if (weightType == "frequency" && is.numeric(weights) && .isWhole(weights))
+    weights <- round(weights)
+
   # Retain the effective unsorted sample for subsequent bootstrap prediction.
   xx <- x
   nn <- weights
 
-  g <- gini(x, weights = weights, na.rm = FALSE)
+  # validates the weights as well
+  g <- gini(x, weights = weights, na.rm = FALSE, weightType = weightType)
   
   o <- order(x)
   x <- x[o]
@@ -243,7 +275,8 @@ lc.default <- function(x, weights = NULL, na.rm = FALSE, ...) {
   
   L2 <- L * sum(wx) / sum(weights)
   
-  lc <- list(p = p, L = L, L.general = L2, Gini = g, x = xx, n = nn)
+  lc <- list(p = p, L = L, L.general = L2, Gini = g, x = xx, n = nn,
+             weightType = weightType)
   class(lc) <- "Lc"
   
   lc
@@ -253,10 +286,15 @@ lc.default <- function(x, weights = NULL, na.rm = FALSE, ...) {
 
 #' @rdname lc
 #' @export
-predict.Lc <- function(object, newdata, conf.level = NA, general = FALSE, ...) {
+predict.Lc <- function(object, newdata, conf.level = NA, general = FALSE,
+                       weightType = object$weightType, ...) {
+
   
   if (!inherits(object, "Lc"))
     stop("object must be of class 'Lc'")
+
+  # NULL in objects made before lc() stored it
+  weightType <- match.arg(weightType, c("frequency", "sampling"))
   
   # --- newdata validation ---
   if (!missing(newdata)) {
@@ -317,27 +355,44 @@ predict.Lc <- function(object, newdata, conf.level = NA, general = FALSE, ...) {
       return(data.frame(res, lci = rep(NA_real_, length(newdata)),
                        uci = rep(NA_real_, length(newdata))))
     }
-    if (!is.finite(wsum) || wsum < 1)
-      stop("the sum of weights must be finite and at least 1 for bootstrap intervals")
 
-    # Preserve the existing frequency-weight resampling convention: the
-    # draw size is sum(weights), truncated by sample.int() when fractional.
-    # Sampling indices avoids sample(5, ...) interpreting one value as 1:5.
+    if (weightType == "frequency") {
+      if (wsum < 1)
+        stop("the sum of weights must be at least 1 for bootstrap intervals")
+      if (wsum > .Machine$integer.max)
+        stop("the sum of weights is too large for frequency weights; ",
+             "use weightType = \"sampling\" for sampling weights")
+      if (!.isWhole(bw))
+        warning("non-integer weights are used as frequencies; ",
+                "use weightType = \"sampling\" for sampling weights",
+                call. = FALSE)
+    }
+
+    o  <- order(bx)
+    bx <- bx[o]
+    bw <- bw[o]
+    nb <- length(bx)
+
+    # A replicate is a reweighting of the sorted data, so that neither the
+    # sort nor the size of the population is paid for again.
+    #   frequency: sum(weights) units, of which weights[i] have the value x[i]
+    #   sampling:  the n observations are drawn, and bring their weights along
+    draw <- switch(weightType,
+      frequency = function() as.vector(stats::rmultinom(1L, floor(wsum), bw)),
+      sampling  = function() bw * tabulate(sample.int(nb, nb, TRUE), nb))
+
     curves <- lapply(seq_len(R), function(i) {
-      idx <- sample.int(length(bx), size = wsum, replace = TRUE, prob = bw)
-      sampleX <- sort(bx[idx])
-      nSample <- length(sampleX)
-      p <- c(0, seq_len(nSample) / nSample)
-      income <- c(0, cumsum(sampleX))
-      if (general) {
-        values <- income / nSample
-      } else {
-        total <- income[length(income)]
-        if (total == 0)
-          return(rep(NA_real_, length(newdata)))
-        values <- income / total
-      }
-      interp_safe(p, values, newdata)
+      w <- draw()
+      k <- w > 0
+      if (!any(k))
+        return(rep(NA_real_, length(newdata)))
+      w <- w[k]
+      p <- c(0, cumsum(w) / sum(w))
+      income <- c(0, cumsum(w * bx[k]))
+      total  <- if (general) sum(w) else income[length(income)]
+      if (total == 0)
+        return(rep(NA_real_, length(newdata)))
+      interp_safe(p, income / total, newdata)
     })
 
     # Quantiles are taken AT newdata, not interpolated after taking quantiles.

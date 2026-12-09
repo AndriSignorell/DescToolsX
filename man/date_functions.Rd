@@ -282,6 +282,7 @@ Other date.time:
 \code{\link[=addMonths]{addMonths()}},
 \code{\link[=countWorkDays]{countWorkDays()}},
 \code{\link{date-time-predicates}},
+\code{\link[=episodes]{episodes()}},
 \code{\link[=generation]{generation()}},
 \code{\link{time-conversions}},
 \code{\link[=zodiac]{zodiac()}}

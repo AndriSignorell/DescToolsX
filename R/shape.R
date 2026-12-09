@@ -196,7 +196,8 @@
          paste(if (length(bad)) bad else "<unnamed>", collapse = ", "),
          ". Supported: ", paste(.shapeBootArgs, collapse = ", "))
 
-  args <- .extractBootArgs(dots)
+  args <- .extractBootArgs(dots,
+                           n = if (is.null(d$w)) length(d$x) else sum(d$w))
 
   # "stud" needs a variance estimate for every replicate, and no suitable
   # one is implemented: the normal-theory variance would smuggle back the
@@ -232,7 +233,8 @@
   # errors become NA with a warning; boot.ci()'s own warnings (e.g. extreme
   # order statistics used as endpoints) pass through untouched
   ci <- tryCatch(
-    boot::boot.ci(b, conf = conf.level, type = args$type),
+    boot::boot.ci(b, conf = conf.level, type = args$type,
+                  L = .bootInfluence(b, args$type)),
     error = function(e) {
       warning("bootstrap interval could not be computed: ",
               conditionMessage(e), call. = FALSE)

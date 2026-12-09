@@ -7,11 +7,24 @@
 \alias{predict.Lc}
 \title{Lorenz Curve}
 \usage{
-\method{lc}{formula}(formula, data, subset, na.action = na.pass, ...)
+\method{lc}{formula}(formula, data, subset, na.action = na.pass, weights = NULL, ...)
 
-\method{lc}{default}(x, weights = NULL, na.rm = FALSE, ...)
+\method{lc}{default}(
+  x,
+  weights = NULL,
+  na.rm = FALSE,
+  ...,
+  weightType = c("frequency", "sampling")
+)
 
-\method{predict}{Lc}(object, newdata, conf.level = NA, general = FALSE, ...)
+\method{predict}{Lc}(
+  object,
+  newdata,
+  conf.level = NA,
+  general = FALSE,
+  weightType = object$weightType,
+  ...
+)
 }
 \arguments{
 \item{formula}{a formula of the form \code{y ~ group} specifying the
@@ -25,6 +38,11 @@ to use, evaluated in \code{data} (\code{subset = x > 0.5}).}
 \item{na.action}{function for handling missing values in the model frame.
 Default is \code{\link[stats:na.pass]{stats::na.pass()}}.}
 
+\item{weights}{numeric vector of non-negative weights of the same length as
+\code{x}. Defaults to equal weights. See \code{weightType} for their meaning. In the
+formula interface they are first looked up in \code{data}, and have one element
+for each of its rows, i.e. before \code{subset} is applied.}
+
 \item{...}{further arguments passed to \code{lc.default()} from
 \code{lc.formula()}. In \code{predict.Lc()}, the argument \code{R}
 (positive integer, default \code{999}) controls the number of bootstrap
@@ -35,17 +53,21 @@ interval types are rejected.}
 
 \item{x}{numeric vector of non-negative values.}
 
-\item{weights}{numeric vector of non-negative weights of the same length as
-\code{x}. Defaults to equal weights. Bootstrap intervals draw
-\code{floor(sum(weights))} observations with probabilities proportional to
-\code{weights};
-the sum must be finite and at least one. Thus rescaling the weights
-changes the bootstrap sample size; frequency weights are appropriate
-when the weights represent replicated observations.}
-
 \item{na.rm}{logical. If \code{TRUE}, observations with \code{NA} in
 \code{x} or \code{weights} are removed before computation.  Default is
 \code{FALSE}.}
+
+\item{weightType}{the meaning of the weights, which affects the Gini
+coefficient and the bootstrap interval, but not the curve. \code{predict()}
+takes it from the object by default.
+With \code{"frequency"} (default of \code{lc()}) a weight of 3 stands for three
+observations of the same value. Such weights must be whole numbers, and
+the bootstrap draws \code{sum(weights)} units. With
+\code{"sampling"} it is a sampling weight: the observation represents three
+units of the population, e.g. in an extrapolation. Here the observations
+are drawn together with their weights, and the scale of these has no
+influence. Taking sampling weights for frequencies yields far too narrow
+intervals. Without weights the two are the same.}
 
 \item{object}{object of class \code{"Lc"} as returned by \code{lc()}.}
 
@@ -72,9 +94,10 @@ with components:
 starting at 0.}
 \item{\code{L}}{numeric vector of Lorenz curve values at \code{p}.}
 \item{\code{L.general}}{generalized Lorenz curve values.}
-\item{\code{Gini}}{estimated Gini coefficient.}
+\item{\code{Gini}}{estimated Gini coefficient, see \code{\link[=gini]{gini()}}.}
 \item{\code{x}}{unsorted data used after missing-value removal.}
 \item{\code{n}}{corresponding weights after missing-value removal.}
+\item{\code{weightType}}{the meaning of the weights.}
 }
 }
 \item{\code{lc.formula()}}{a single \code{"Lc"} object if the formula
@@ -112,7 +135,7 @@ group and a separate Lorenz curve is computed for each level.  A single
 an \code{"LcList"}.
 
 Bootstrap confidence intervals in \code{predict.Lc()} are based on
-resampling with replacement from the (weighted) empirical distribution,
+resampling with replacement (for weighted data see \code{weightType}),
 followed by interpolation of each replicate at the requested population
 shares and pointwise quantiles across bootstrap replicates.  The number
 of replications is controlled by \code{R} passed via \code{...} and
@@ -128,7 +151,7 @@ lc_obj$Gini
 
 # with weights
 w <- runif(100, 0.5, 2)
-lc(x, weights = w)
+lc(x, weights = w, weightType = "sampling")
 
 # formula interface: grouped Lorenz curves
 g <- sample(letters[1:3], 100, replace = TRUE)

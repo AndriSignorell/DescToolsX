@@ -103,7 +103,8 @@ arguments are passed through \code{...} and extracted via
 \describe{
 \item{\code{R}}{number of bootstrap replicates (default \code{999})}
 \item{\code{type}}{confidence interval type: \code{"perc"}, \code{"basic"},
-\code{"norm"} or \code{"bca"} (default)}
+\code{"norm"} or \code{"bca"}. Default is \code{"bca"}, or \code{"perc"} if there are more
+observations than replicates}
 \item{\code{parallel}}{parallelization mode: \code{"no"},
 \code{"multicore"}, or \code{"snow"} (default \code{"no"})}
 \item{\code{ncpus}}{number of CPUs for parallel bootstrap (default

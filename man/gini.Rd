@@ -11,7 +11,8 @@ gini(
   unbiased = TRUE,
   weights = NULL,
   na.rm = FALSE,
-  ...
+  ...,
+  weightType = c("frequency", "sampling")
 )
 }
 \arguments{
@@ -25,23 +26,30 @@ interval (one of \code{"two.sided"} (default), \code{"left"} or
 \code{"right"}). See \code{\link[=ConfidenceIntervals]{ConfidenceIntervals()}}.}
 
 \item{unbiased}{logical; whether to apply the small-sample bias
-correction factor \eqn{n/(n-1)}, with \eqn{n} the effective sample size
-(the sum of the weights). For unweighted data this is the usual
+correction factor \eqn{n/(n-1)}, with \eqn{n} the sum of the frequency
+weights, or the effective sample size
+\eqn{(\sum w)^2/\sum w^2} for sampling weights. For unweighted data this is the usual
 \eqn{1/(1 - \sum w_i^2)}.}
 
 \item{weights}{optional non-negative numeric vector with the same length as
 \code{x}.}
 
-\item{na.rm}{logical; whether to remove missing values before computation.}
+\item{na.rm}{logical; whether to remove missing values before computation.
+Defaults to \code{FALSE}, in which case a missing value gives \code{NA}.}
 
 \item{\dots}{additional arguments passed to the bootstrap procedure:
 \describe{
-\item{\code{type}}{confidence interval type (default \code{"bca"})}
+\item{\code{type}}{confidence interval type, see Details}
 \item{\code{R}}{number of bootstrap replications (default 999)}
 \item{\code{parallel}}{parallelization mode (\code{"no"},
 \code{"multicore"}, or \code{"snow"})}
 \item{\code{ncpus}}{number of CPUs}
 }}
+
+\item{weightType}{the meaning of the weights, one of \code{"frequency"} (default)
+or \code{"sampling"}. Without weights it is irrelevant. Frequencies must be
+whole numbers, unless \code{unbiased = FALSE}; the interval is then of type
+\code{"perc"} by default, and \code{"bca"} is not available.}
 }
 \value{
 if \code{conf.level = NA}, a numeric scalar. Otherwise a named
@@ -61,13 +69,19 @@ The Gini coefficient ranges from 0 (perfect equality) to 1 (maximal
 inequality). For finite samples, the uncorrected estimator is biased;
 setting \code{unbiased = TRUE} applies a standard correction factor.
 
-Weights are interpreted as frequency (replication) weights, meaning that
-each observation contributes proportionally to its weight in the empirical
-distribution.
+Weights are interpreted as frequency weights by default: a weight of 3 stands
+for three observations of the same value, and estimate and interval are
+those of the expanded data. With \code{weightType = "sampling"} they are sampling
+weights, as in an extrapolation: the observation represents three units of
+the population. Then only the proportions of the weights matter. For the
+interval the observations are resampled together with their weights, and
+the sample size in the bias correction is Kish's effective one. Taking
+sampling weights for frequencies yields far too narrow intervals.
 
 Confidence intervals are obtained via bootstrap resampling using the
 \pkg{boot} package. The default interval type is bias-corrected and
-accelerated ("bca").
+accelerated ("bca"), or the percentile interval ("perc") if there are more
+observations than replicates.
 
 The implementation uses a numerically stable formulation based on the Lorenz
 curve:

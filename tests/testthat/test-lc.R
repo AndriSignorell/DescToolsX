@@ -4,7 +4,7 @@ test_that("lc returns an object of class 'Lc'", {
 
 test_that("lc object has required components", {
   obj <- lc(c(1,2,3,4,5))
-  expect_named(obj, c("p","L","L.general","Gini","x","n"))
+  expect_named(obj, c("p","L","L.general","Gini","x","n", "weightType"))
 })
 
 test_that("lc p starts at 0 and ends at 1", {
@@ -150,7 +150,7 @@ test_that("Lorenz pointwise bootstrap agrees with a direct income-share referenc
     actual <- predict(obj, p, conf.level = 0.9, general = general, R = 199)
     set.seed(9002)
     draws <- vapply(seq_len(199), function(i) {
-      z <- x[sample.int(length(x), size = n, replace = TRUE, prob = w)]
+      z <- rep(x, rmultinom(1, n, w))
       income_at(z, p) / if (general) n else sum(z)
     }, numeric(length(p)))
     expect_equal(actual$lci, unname(apply(draws, 1, quantile, probs = 0.05)))
@@ -244,4 +244,110 @@ test_that("lc formula interface builds the cells of y ~ a:b", {
   expect_s3_class(res, "LcList")
   expect_setequal(names(res), c("u:s", "u:t", "v:s", "v:t"))
   expect_equal(res[["u:s"]]$L, lc(c(1, 4))$L)
+})
+
+
+test_that("sampling weights: their scale does not affect the interval", {
+  set.seed(1)
+  x <- rlnorm(300)
+  w <- rgamma(300, 2)
+  ci <- function(w, type) {
+    set.seed(2)
+    unlist(predict(lc(x, weights = w, weightType = "sampling"), 0.95, conf.level = 0.95, R = 399,
+                   weightType = type)[c("lci", "uci")])
+  }
+  a <- ci(w, "sampling")
+  expect_equal(ci(w * 30000, "sampling"), a)
+  # taken as frequencies, the population is much too sure of itself
+  b <- ci(round(w * 30000), "frequency")
+  expect_lt(diff(b), diff(a) / 20)
+  # non-integer frequencies are suspicious
+  expect_warning(ci(w, "frequency"), "sampling")
+  expect_no_warning(ci(rep(1, 300), "frequency"))
+  expect_error(suppressWarnings(ci(w * 1e8, "frequency")), "too large")
+})
+
+test_that("without weights the two weight types have the same distribution", {
+  set.seed(3)
+  obj <- lc(rlnorm(200))
+  f <- function(type) unlist(predict(obj, 0.9, conf.level = 0.9, R = 4999,
+                                     weightType = type))
+  expect_equal(f("frequency"), f("sampling"), tolerance = 0.02)
+})
+
+test_that("a population of millions is no obstacle", {
+  set.seed(4)
+  obj <- lc(rlnorm(2000), weights = rep(4500, 2000))
+  expect_lt(system.time(predict(obj, 0.95, conf.level = 0.95))[["elapsed"]], 20)
+})
+
+test_that("weightType rules the Gini coefficient, not the look of the weights", {
+  x <- c(1, 4, 9, 30); w <- c(0.5, 0.2, 0.2, 0.1)
+  g <- function(w) lc(x, weights = w, weightType = "sampling")$Gini
+  expect_equal(g(w), gini(x, weights = w, weightType = "sampling"))
+  # scaled from fractions to whole numbers
+  expect_equal(g(w * 10), g(w))
+  z <- function(w) lc(c(0, 1), weights = w, weightType = "sampling")$Gini
+  expect_equal(z(c(0.5, 0.5)), 1)
+  expect_equal(z(c(5, 5)), 1)
+  # frequencies are counts
+  expect_equal(lc(c(0, 1), weights = c(5, 5))$Gini, gini(rep(0:1, each = 5)))
+  expect_error(lc(x, weights = w), "whole numbers")
+  # through the formula
+  d <- data.frame(x = c(x, x), g = rep(c("a", "b"), each = 4))
+  expect_identical(lc(x ~ g, data = d, weightType = "sampling")$b$weightType,
+                   "sampling")
+})
+
+test_that("predict() takes weightType from the object", {
+  set.seed(1)
+  x <- rlnorm(100); w <- sample(500:2000, 100)
+  p <- function(obj, ...) {
+    set.seed(2)
+    predict(obj, 0.9, conf.level = 0.95, R = 199, ...)
+  }
+  s <- lc(x, weights = w, weightType = "sampling")
+  f <- lc(x, weights = w)
+  expect_identical(p(s), p(f, weightType = "sampling"))
+  expect_identical(p(f), p(s, weightType = "frequency"))
+  expect_gt(with(p(s), uci - lci), 5 * with(p(f), uci - lci))
+  f$weightType <- NULL                       # an older object
+  expect_identical(p(f), p(s, weightType = "frequency"))
+  expect_error(p(f, weightType = "other"))
+})
+
+test_that("the formula interface splits the weights along with the data", {
+  d <- data.frame(x = c(1, 3, 2, 8), g = c("A", "B", "A", "B"),
+                  w = c(1, 2, 3, 4))
+  A <- lc(c(1, 2), weights = c(1, 3), weightType = "sampling")
+  B <- lc(c(3, 8), weights = c(2, 4), weightType = "sampling")
+
+  r <- lc(x ~ g, data = d, weights = c(1, 2, 3, 4), weightType = "sampling")
+  expect_identical(r$A, A)
+  expect_identical(r$B, B)
+
+  # a column of data, a variable of the caller, no data at all
+  expect_identical(lc(x ~ g, data = d, weights = w, weightType = "sampling"), r)
+  f <- function(v) lc(x ~ g, data = d, weights = v, weightType = "sampling")
+  expect_identical(f(d$w), r)
+  x <- d$x; g <- d$g; w <- d$w
+  expect_identical(lc(x ~ g, weights = w, weightType = "sampling")$B, B)
+
+  # rows left out by subset and na.action; a group may be missing
+  dd <- rbind(data.frame(x = c(99, NA), g = c("A", NA), w = c(50, 60)), d)
+  s <- lc(x ~ g, data = dd, subset = x < 50, weights = w,
+          weightType = "sampling", na.action = na.omit)
+  expect_identical(s$A, A)
+  expect_identical(s$B, B)
+
+  # missing values and weights go together
+  dn <- rbind(d, data.frame(x = c(NA, 7), g = "A", w = c(9, NA)))
+  n <- lc(x ~ g, data = dn, weights = w, weightType = "sampling", na.rm = TRUE)
+  expect_identical(n$A, A)
+
+  # frequencies, and no weights as before
+  expect_identical(lc(x ~ g, data = d, weights = w)$A,
+                   lc(c(1, 2), weights = c(1, 3)))
+  expect_identical(lc(x ~ g, data = d)$B, lc(c(3, 8)))
+  expect_error(lc(x ~ g, data = d, weights = 1:2), "same length")
 })

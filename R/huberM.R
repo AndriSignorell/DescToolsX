@@ -37,7 +37,8 @@
 #' \describe{
 #'   \item{`R`}{number of bootstrap replicates (default `999`)}
 #'   \item{`type`}{confidence interval type: `"perc"`, `"basic"`,
-#'     `"norm"` or `"bca"` (default)}
+#'     `"norm"` or `"bca"`. Default is `"bca"`, or `"perc"` if there are more
+#'     observations than replicates}
 #'   \item{`parallel`}{parallelization mode: `"no"`,
 #'     `"multicore"`, or `"snow"` (default `"no"`)}
 #'   \item{`ncpus`}{number of CPUs for parallel bootstrap (default
@@ -224,7 +225,7 @@ huberM <- function(x,
                 
                 boot = {
                   dots      <- list(...)
-                  boot_args <- .extractBootArgs(dots)
+                  boot_args <- .extractBootArgs(dots, n = length(x))
                   
                   # freeze mu/s/k - not re-estimated per resample (see
                   # @details); weights are resampled with their
@@ -248,7 +249,9 @@ huberM <- function(x,
                   
                   ci_obj <- boot::boot.ci(boot_obj,
                                           conf = confAdj,
-                                          type = boot_args$type)
+                                          type = boot_args$type,
+                                          L = .bootInfluence(boot_obj,
+                                                             boot_args$type))
                   
                   # boot.ci slot names by type:
                   #   "norm"  -> $normal  (cols: level, lci, uci)

@@ -94,6 +94,7 @@ reference:
   - tukeyBiweight
   # dispersion -- Measures of spread and uncertainty
   - coefVar
+  - scv
   - iqrX
   - madX
   - meanAbsDev
@@ -166,6 +167,7 @@ reference:
   - etaSq
   - glassDelta
   - cliffDelta
+  - smd
   # binary.outcome -- Binary effect measures
   - cohenH
   - oddsRatio
@@ -240,6 +242,7 @@ reference:
   - date-time-predicates
   # date.arithmetic -- Calendar arithmetic and work days
   - addMonths
+  - episodes
   - countWorkDays
   # date.components -- Date-time components and conversions
   - date_functions

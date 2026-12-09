@@ -32,7 +32,8 @@
 #' virtually always be violated.  They suggest using the bootstrap method.
 #' That's why the default method for the confidence interval type is set to
 #' `"boot"`. If not further specified the boot ci type will be chosen as
-#' `"bca"`. If some bootstrap replicates are undefined (a constant
+#' `"bca"`, or `"perc"` if there are more observations than replicates `R`.
+#' If some bootstrap replicates are undefined (a constant
 #' resample) or [boot::boot.ci()] cannot compute the interval, the bounds
 #' are `NA` with a warning. \cr
 #'

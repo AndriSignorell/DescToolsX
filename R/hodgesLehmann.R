@@ -214,7 +214,7 @@ hodgesLehmann <- function(x,
 
       # validated here as well, so that a bad R or type is reported even
       # when the data turn out to be missing
-      args <- .extractBootArgs(list(...))
+      args <- .extractBootArgs(list(...), n = sum(!is.na(x)))
 
       if (identical(args$type, "stud"))
         stop("type = \"stud\" is not available: the bootstrap statistic ",
@@ -440,7 +440,8 @@ hodgesLehmann <- function(x,
 
   } else {
 
-    ci <- boot::boot.ci(boot.fun, conf = conf.level, type = args$type)
+    ci <- boot::boot.ci(boot.fun, conf = conf.level, type = args$type,
+                        L = .bootInfluence(boot.fun, args$type))
 
     # by name, not by position: ci[[4]] happens to be the first interval
     # component only because exactly one type is requested

@@ -71,6 +71,7 @@ Other dispersion:
 \code{\link[=madX]{madX()}},
 \code{\link[=meanSE]{meanSE()}},
 \code{\link[=rangeX]{rangeX()}},
+\code{\link[=scv]{scv()}},
 \code{\link[=varX]{varX()}}
 }
 \concept{dispersion}

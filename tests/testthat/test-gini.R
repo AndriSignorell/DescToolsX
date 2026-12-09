@@ -35,8 +35,21 @@ test_that("gini stops for negative values", {
   expect_error(gini(c(1, -2, 3)))
 })
 
-test_that("gini stops for NA without na.rm", {
-  expect_error(gini(c(1, NA, 3)))
+test_that("missing values give NA of the requested shape", {
+  na3 <- c(est = NA_real_, lci = NA_real_, uci = NA_real_)
+  expect_identical(gini(c(1, NA, 3)), NA_real_)
+  expect_identical(gini(c(1, NaN, 3)), NA_real_)
+  expect_identical(gini(1:3, weights = c(1, NA, 1)), NA_real_)
+  expect_identical(gini(c(1, NA, 3), conf.level = 0.95), na3)
+  # nothing left
+  expect_identical(gini(NA), NA_real_)
+  expect_identical(gini(c(NA, NA), na.rm = TRUE, conf.level = 0.95), na3)
+  expect_identical(gini(numeric()), NA_real_)
+  # invalid arguments are still errors, missing values or not
+  expect_error(gini(c(-1, NA)), "non-negative")
+  expect_error(gini(c(Inf, NA)), "finite")
+  expect_error(gini(c(1, NA), weights = c(-1, 1)), "non-negative")
+  expect_error(gini(c(1, NA), conf.level = 0.4, sides = "left"), "exceed 0.5")
 })
 
 test_that("gini conf.level returns named vector est/lci/uci", {
@@ -137,6 +150,104 @@ test_that("gini validates its arguments", {
   for (cl in list(NULL, NaN, c(0.9, 0.95)))
     expect_error(gini(1:3, conf.level = cl), "conf.level")
   expect_error(gini(1:3, sides = "up"))
-  expect_error(gini(c(1, 2), weights = c(0.5, 0.5)), "effective sample size")
+  expect_error(gini(c(1, 2), weights = c(0.5, 0.5)), "whole numbers")
+  expect_error(gini(1, weights = 1), "effective sample size")
   expect_equal(gini(c(1, NA, 3), na.rm = TRUE), gini(c(1, 3)))
+})
+
+
+test_that("frequency weights give the interval of the expanded data", {
+  x <- c(0, 1); w <- c(100, 100)
+  ci <- function(..., type = "perc") {
+    set.seed(11)
+    gini(..., conf.level = 0.95, R = 1999, type = type)
+  }
+  expect_equal(ci(x, weights = w), ci(rep(x, w)), tolerance = 0.02)
+  expect_identical(ci(x, weights = w, type = "bca"), ci(rep(x, w), type = "bca"))
+  x <- c(1, 4, 9, 30); w <- c(50, 30, 15, 5)
+  expect_equal(ci(x, weights = w), ci(rep(x, w)), tolerance = 0.03)
+  # the default is the same, too
+  set.seed(1); a <- gini(x, 0.95, weights = w)
+  set.seed(1); b <- gini(rep(x, w), 0.95)
+  expect_identical(a, b)
+})
+
+test_that("sampling weights: scale is irrelevant for estimate and interval", {
+  set.seed(1)
+  x <- rlnorm(200); w <- rgamma(200, 3)
+  f <- function(w) {
+    set.seed(2)
+    gini(x, 0.95, weights = w, weightType = "sampling", R = 499)
+  }
+  expect_equal(f(w), f(w * 1e6))
+  expect_equal(f(w), f(w / sum(w)))
+  # equal weights: as without
+  a <- f(rep(7, 200))
+  set.seed(2)
+  expect_equal(a, gini(x, 0.95, R = 499))
+  expect_lte(gini(c(10, 0), weights = c(2, 3), weightType = "sampling"), 1)
+})
+
+test_that("non-integer frequencies", {
+  x <- c(1, 4, 9, 30); w <- c(50, 30, 15, 5) + 0.5
+  f <- function(...) gini(x, ..., weights = w, unbiased = FALSE)
+  expect_warning(r <- f(0.95), "sampling")
+  expect_true(r[["lci"]] < r[["est"]] && r[["est"]] < r[["uci"]])
+  expect_error(suppressWarnings(f(0.95, type = "bca")),
+               "integer")
+  expect_error(gini(x, 0.95, weights = round(w) * 1e9), "too large")
+  expect_no_warning(f())
+
+  # the sum of fractions is no sample size: this was 3
+  expect_error(gini(c(0, 1), weights = c(0.6, 0.6)), "whole numbers")
+  expect_error(gini(c(0, 1), 0.95, weights = c(0.6, 0.6)), "whole numbers")
+  expect_equal(gini(c(0, 1), weights = c(0.6, 0.6), unbiased = FALSE), 0.5)
+  expect_equal(gini(c(0, 1), weights = c(0.6, 0.6), weightType = "sampling"), 1)
+  expect_error(gini(c(0, 1), 0.95, weights = c(0.4, 0.4), unbiased = FALSE),
+               "at least 1")
+  # an error also in company of a missing value; 0.1 * 30 is whole enough
+  expect_error(gini(c(0, NA), weights = c(0.6, 0.6)), "whole numbers")
+  expect_equal(gini(c(0, 1), weights = c(0.1 * 30, 2)),
+               gini(c(0, 1), weights = 3:2))
+})
+
+test_that("positional na.rm, weights of zero, no spread", {
+  expect_equal(gini(c(1:3, NA), NA, "two.sided", TRUE, rep(1, 4), TRUE),
+               gini(1:3))
+  for (type in c("frequency", "sampling")) {
+    set.seed(1)
+    a <- gini(1:3, 0.95, weights = c(0, 1, 1), weightType = type, R = 499,
+              type = "perc")
+    set.seed(1)
+    b <- gini(2:3, 0.95, weights = c(1, 1), weightType = type, R = 499,
+              type = "perc")
+    expect_identical(a, b)
+    expect_identical(gini(1:3, weights = c(0, 5, 0), weightType = type), 0)
+  }
+  z <- c(est = 0, lci = 0, uci = 0)
+  expect_identical(gini(rep(5, 10), 0.95), z)
+  expect_identical(gini(rep(0, 10), 0.95), z)
+  expect_identical(gini(c(2, 2), 0.95, weights = c(3, 9)), z)
+  expect_identical(gini(rep(0.1, 7), 0.95, sides = "left"),
+                   c(est = 0, lci = 0, uci = 1))
+})
+
+test_that("almost whole frequencies are rounded", {
+  # one observation is left
+  expect_identical(gini(c(0, 1), weights = c(1, 1e-9)), gini(0))
+  expect_error(gini(c(5, 9), weights = c(1, 1e-9)), "effective sample size")
+  expect_error(gini(c(5, 9), 0.95, weights = c(1, 1e-9)), "effective")
+  expect_identical(gini(c(0, 1, 2), weights = c(2, 3, 1e-9)),
+                   gini(c(0, 1), weights = c(2, 3)))
+  expect_identical(gini(c(0, 1), weights = c(1e-9, 1e-9)), NA_real_)
+  # never above 1
+  set.seed(1)
+  for (i in 1:50) {
+    w <- rpois(4, 1) + sample(c(0, 1e-9, -1e-9), 4, TRUE)
+    w <- pmax(w, 0)
+    if (sum(round(w)) > 1)
+      expect_lte(gini(rexp(4) * rbinom(4, 1, 0.5), weights = w), 1 + 1e-12)
+  }
+  # sampling weights are left alone
+  expect_gt(gini(c(0, 1, 2), weights = c(1, 1e-9, 1), weightType = "sampling"), 0)
 })

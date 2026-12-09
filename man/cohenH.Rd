@@ -108,7 +108,8 @@ Other effect.size:
 \code{\link[=etaSq]{etaSq()}},
 \code{\link[=glassDelta]{glassDelta()}},
 \code{\link[=oddsRatio]{oddsRatio()}},
-\code{\link[=relRisk]{relRisk()}}
+\code{\link[=relRisk]{relRisk()}},
+\code{\link[=smd]{smd()}}
 }
 \concept{binary-outcome}
 \concept{effect-size}

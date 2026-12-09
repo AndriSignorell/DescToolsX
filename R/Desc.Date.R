@@ -408,39 +408,7 @@ plot.Desc.Date <- function(x, main = x$meta$main, which = 1, ...) {
 }
 
 
-# .printMatrix <- function(m, justify = "left", padding = 2) {
-# 
-#   m      <- as.matrix(m)
-#   mChar  <- apply(m, 2, as.character)
-#   ncols  <- ncol(mChar)
-# 
-#   if (length(justify) == 1)
-#     justify <- rep(justify, ncols)
-#   if (length(justify) != ncols)
-#     stop("Length of 'justify' must be 1 or equal to number of columns.")
-# 
-#   colWidths <- sapply(seq_len(ncols), function(j) {
-#     max(nchar(c(colnames(mChar)[j], mChar[, j])))
-#   })
-# 
-#   if (ncols > 1)
-#     colWidths[1:ncols] <- colWidths[1:ncols] + padding
-# 
-#   header <- mapply(function(x, w, j) format(x, width = w, justify = j),
-#                    colnames(mChar), colWidths, justify)
-#   cat(cli::style_bold(paste(header, collapse = ""), "\n"))
-# 
-#   for (i in seq_len(nrow(mChar))) {
-#     row <- mapply(function(x, w, j) format(x, width = w, justify = j),
-#                   mChar[i, ], colWidths, justify)
-#     cat(paste(row, collapse = ""), "\n")
-#   }
-# 
-#   invisible(NULL)
-# }
-
-
-
 .printFootnote <- function(x, len = 20) {
   cat(gettextf("\n%s\n%s \n\n", strrep("\u2500", len), x))
 }
+

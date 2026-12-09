@@ -125,7 +125,8 @@ Other effect.size:
 \code{\link[=cohenH]{cohenH()}},
 \code{\link[=etaSq]{etaSq()}},
 \code{\link[=oddsRatio]{oddsRatio()}},
-\code{\link[=relRisk]{relRisk()}}
+\code{\link[=relRisk]{relRisk()}},
+\code{\link[=smd]{smd()}}
 }
 \concept{effect-size}
 \concept{effect.size}

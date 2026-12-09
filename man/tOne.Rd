@@ -12,7 +12,8 @@ tOne(
   align = "\\\\l", FUN = NULL, tests = NULL,
   intRef = "high",
   fmt = list(abs = "abs.sty", num = "num.sty", per = "per.sty",
-             pval = style(fmt = "*", naForm = "   "))
+             pval = style(fmt = "*", naForm = "   ")),
+  smd = FALSE
 )
 
 \method{print}{TOne}(x, ...)
@@ -61,7 +62,12 @@ levels. Dichotomous factors are treated the same way, \code{"high"}
 reporting the last and \code{"low"} the first level.}
 
 \item{fmt}{fm codes for absolute, numeric and percentage values, and for
-the p-values of the tests.}
+the p-values of the tests. An additional element \code{smd} sets the format of
+the standardized mean differences.}
+
+\item{smd}{logical, should a column with the absolute standardized mean
+differences between the groups be added, see \code{\link[=smd]{smd()}}? Missing values are
+removed. Defaults to \code{FALSE}. Without groups it has no effect.}
 
 \item{...}{further parameters (not used here).}
 
@@ -175,6 +181,10 @@ tOne(iris[, -5], iris[, 5],
       fm(IQR(x, na.rm = TRUE), digits = 3))
   }
 )
+
+# balance of the covariates: standardized mean differences instead of tests
+tOne(x = Pizza[, c("temperature", "driver", "wine_ordered")],
+     groups = Pizza$weekday > 5, total = FALSE, tests = NA, smd = TRUE)
 
 # replace kruskal.test by ANOVA and report the p.value
 # Change tests for all the types

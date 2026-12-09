@@ -1,5 +1,35 @@
 # DescToolsX (development version)
 
+## New functions for epidemiology and claims data
+
+- `smd()` gives standardized mean differences for numeric and categorical
+  variables, optionally weighted. `tOne(smd = TRUE)` adds them to the table.
+- `confusion()` reports confidence intervals for sensitivity, specificity,
+  predictive values, prevalence and detection rates (`byclassCI`), as well as
+  the likelihood ratios with their intervals.
+- `scv()` gives the systematic component of variation between regions,
+  `plotFunnel()` the corresponding funnel plot.
+- `episodes()` merges intervals per person to episodes, with a permissible
+  gap.
+
+## Changes
+
+- The bootstrap intervals of `gini()`, `huberM()`, `skew()`, `kurt()` and
+  `hodgesLehmann()` no longer fail if there are more observations than
+  replicates. The default type is then `"perc"` instead of `"bca"`.
+- `lc()` and `predict.Lc()` gain `weightType`. With `"sampling"` the bootstrap interval
+  is appropriate for sampling weights. Frequency weights with a large sum are
+  no longer slow; intervals for a given seed change.
+- The formula interface of `lc()` supports `weights`, also for grouped data.
+- `gini()` gains `weightType`. The interval for frequency weights is now that
+  of the expanded data. It used to resample rows, as is appropriate for
+  `weightType = "sampling"`.
+- `gini()` requires whole numbers as frequency weights, unless
+  `unbiased = FALSE`, and so does `lc()`. For other weights both have
+  `weightType = "sampling"`.
+- `gini()` returns `NA` in case of missing values or empty data, instead of an
+  error.
+
 ## Amount of output
 
 - The amount of output is now requested with `output` throughout, replacing

@@ -37,12 +37,27 @@
 .extractBootArgs <- function(dots,
                              types    = .bootCITypes,
                              default  = "bca",
-                             parallel = TRUE) {
+                             parallel = TRUE,
+                             n        = NULL) {
 
   # internal contract, not user input: a caller that offers a default it
   # does not accept is a bug in the caller
   if (length(default) != 1L || !default %in% types)
     stop("internal: 'default' must be one of the offered 'types'")
+
+  # boot.ci() estimates the acceleration of BCa by a regression of the
+  # replicates on the n observations, which needs at least n replicates.
+  # A caller passes n if its interval comes from boot.ci(): where the user
+  # has not chosen a type, large samples get the percentile interval. There
+  # the correction is negligible anyway. A type named explicitly is
+  # respected, see .bootInfluence(). Resolved before the validation, as the
+  # minimum of R depends on the type.
+  if (!is.null(n) && default == "bca" && "perc" %in% types &&
+      is.null(dots$type)) {
+    R <- if (is.null(dots$R)) 999 else dots$R
+    if (is.numeric(R) && length(R) == 1L && isTRUE(R < n))
+      default <- "perc"
+  }
 
   defaults <- list(type = default, R = 999)
 
@@ -146,6 +161,25 @@
       out$R), call. = FALSE)
 
   out
+}
+
+
+# The argument 'L' for boot.ci(): influence values by jackknife, if BCa was
+# requested with fewer replicates than observations. Otherwise NULL, and
+# boot.ci() finds them itself. The cost are n evaluations of the statistic,
+# which must therefore get everything it needs by closure, not by the dots
+# of boot(), and must cope with n - 1 observations.
+#' @noRd
+.bootInfluence <- function(b, type, index = 1L) {
+
+  if (type != "bca" || b$R >= NROW(b$data))
+    return(NULL)
+
+  L <- boot::empinf(boot.out = b, index = index, type = "jack")
+
+  # an observation counts by the inverse of the size of its stratum
+  # (Davison & Hinkley 1997, sec. 5.3.2)
+  L / as.vector(table(b$strata)[as.character(b$strata)])
 }
 
 

@@ -173,7 +173,8 @@ Other effect.size:
 \code{\link[=cohenH]{cohenH()}},
 \code{\link[=etaSq]{etaSq()}},
 \code{\link[=glassDelta]{glassDelta()}},
-\code{\link[=oddsRatio]{oddsRatio()}}
+\code{\link[=oddsRatio]{oddsRatio()}},
+\code{\link[=smd]{smd()}}
 }
 \concept{binary-outcome}
 \concept{effect-size}

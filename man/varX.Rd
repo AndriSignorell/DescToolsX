@@ -168,7 +168,8 @@ Other dispersion:
 \code{\link[=madX]{madX()}},
 \code{\link[=meanAbsDev]{meanAbsDev()}},
 \code{\link[=meanSE]{meanSE()}},
-\code{\link[=rangeX]{rangeX()}}
+\code{\link[=rangeX]{rangeX()}},
+\code{\link[=scv]{scv()}}
 }
 \concept{dispersion}
 \concept{robust-statistics}
