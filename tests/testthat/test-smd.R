@@ -87,12 +87,17 @@ test_that("no variation", {
 })
 
 test_that("tOne appends the column", {
+  # cyl x am has small cells: mute only chisq.test()'s approximation warning
+  tOne_q <- function(...)
+    withCallingHandlers(tOne(...), warning = function(w)
+      if (grepl("Chi-squared approximation", conditionMessage(w)))
+        invokeRestart("muffleWarning"))
   fmt <- list(abs = style(digits = 0), num = style(digits = 1),
               per = style(fmt = "%", digits = 1),
               pval = style(fmt = "*", naForm = "   "))
   d <- data.frame(num = mtcars$mpg, dich = mtcars$vs, cat = factor(mtcars$cyl))
-  a <- unclass(tOne(d, mtcars$am, fmt = fmt))
-  b <- tOne(d, mtcars$am, fmt = fmt, smd = TRUE)
+  a <- unclass(tOne_q(d, mtcars$am, fmt = fmt))
+  b <- tOne_q(d, mtcars$am, fmt = fmt, smd = TRUE)
   expect_s3_class(b, "TOne")
   expect_false(is.null(attr(b, "legend")))
   b <- unclass(b)
@@ -106,12 +111,12 @@ test_that("tOne appends the column", {
   # n, num, dich, cat and its three levels
   expect_identical(unname(v == ""), c(TRUE, FALSE, FALSE, FALSE, rep(TRUE, 3)))
   # other layouts
-  expect_identical(ncol(unclass(tOne(d, mtcars$am, fmt = fmt, smd = TRUE,
+  expect_identical(ncol(unclass(tOne_q(d, mtcars$am, fmt = fmt, smd = TRUE,
                                      tests = NA, total = FALSE))), 4L)
   expect_identical(dim(tOne(d, fmt = fmt, smd = TRUE)), dim(tOne(d, fmt = fmt)))
-  expect_identical(nrow(tOne(d, mtcars$am, fmt = fmt, smd = TRUE,
+  expect_identical(nrow(tOne_q(d, mtcars$am, fmt = fmt, smd = TRUE,
                              addLength = FALSE)), 6L)
   expect_identical(ncol(tOne(NA, mtcars$am, fmt = fmt, smd = TRUE,
                              varNames = "Title", tests = NA)),
-                   ncol(tOne(d, mtcars$am, fmt = fmt, smd = TRUE, tests = NA)))
+                   ncol(tOne_q(d, mtcars$am, fmt = fmt, smd = TRUE, tests = NA)))
 })

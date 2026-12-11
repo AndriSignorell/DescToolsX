@@ -5,9 +5,9 @@
 \alias{yeoJohnsonInv}
 \title{Yeo-Johnson Transformation}
 \usage{
-yeoJohnson(x, lambda, tol = 0.000001)
+yeoJohnson(x, lambda, tol = 1e-06)
 
-yeoJohnsonInv(x, lambda, tol = 0.000001)
+yeoJohnsonInv(x, lambda, tol = 1e-06)
 }
 \arguments{
 \item{x}{a numeric vector.}

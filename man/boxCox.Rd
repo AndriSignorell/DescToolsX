@@ -5,9 +5,9 @@
 \alias{boxCoxInv}
 \title{Box-Cox Transformation}
 \usage{
-boxCox(x, lambda, tol = 0.000001)
+boxCox(x, lambda, tol = 1e-06)
 
-boxCoxInv(x, lambda, tol = 0.000001)
+boxCoxInv(x, lambda, tol = 1e-06)
 }
 \arguments{
 \item{x}{a numeric vector. Must contain strictly positive values

@@ -2,7 +2,7 @@
 # Package Suite — Design Rules & Architecture
 
 Scope: DescToolsX · lumen · pharos · bedrock · alloy · pons · swissValet · helvetia  
-Version: 0.7.5  
+Version: 0.7.8  
 Maintainer: Andri Signorell
 
 ---
@@ -668,8 +668,23 @@ designed so it never bites.
 
 **Development setting**
 
-Run tests with `options(warnPartialMatchArgs = TRUE)` to surface any
-partial matches the API still permits.
+Every package sets in its test helper (`tests/testthat/helper.R`)
+
+```r
+options(warnPartialMatchArgs = TRUE, warnPartialMatchAttr = TRUE,
+        warnPartialMatchDollar = TRUE)
+```
+
+so that partial matches of arguments, attributes and list elements
+surface as warnings in the tests.
+
+**Attributes are read with `exact = TRUE`.** `attr()` matches partially
+by default: in helvetia, `attr(map, "themakart")` returned the attribute
+`themakartBase` of a derived map and undid the distinction between a map
+and the map it was derived from. Every `attr(x, name)` that reads an
+attribute the package sets itself is written
+`attr(x, name, exact = TRUE)`. The same holds for `$` on lists whose
+names are not fixed: use `[[`, which does not match partially.
 
 
 ## 3.4 Inherited Argument Names — Exemption List
@@ -859,6 +874,11 @@ contract that outlives any single function.
 
 Consequences:
 
+- Every column of such a table carries a suffix, coordinates included
+  (`x_n`, `y_n`); a unit belongs into the name before the suffix
+  (`area_ha_n`).
+- Administrative tables of the same package that are not part of the data
+  model, such as `cacheList()`, follow the general rule (`sizeMb`).
 - Arguments stay lowerCamelCase (§3.3) and may differ from the column
   they select: `popGemeinde(year = 2021)` returns `jahr_n`.
 - Attributes and list components of the same functions are not data
@@ -1566,6 +1586,14 @@ Example:
 - Internally, they are immediately mapped to canonical names
 - No breaking changes without an alias layer
 
+**Scope: from the first CRAN release of a package on.** Before it, renames
+are made hard, without an alias layer (decided 2026-10-04): an alias of a
+name nobody outside the maintainer has used only lengthens the API that
+then has to be carried. NEWS still lists every such change as breaking.
+After the release, argument values get aliases mapped to the canonical
+value; renamed output columns get a documented transition instead,
+because a second column would change the data contract itself.
+
 
 ## 5.6 Confidence Interval Output Convention
 
@@ -1721,9 +1749,39 @@ Arguments such as `xax`, `yax`, `grid`, and `legend` follow a unified flexible p
 | Value | Meaning |
 |---|---|
 | `TRUE` | Draw element with package defaults |
-| `FALSE` | Suppress element |
-| `NULL` / `NA` | Use package option |
+| `FALSE` / `NA` | Suppress element |
+| `NULL` / `.useTheme` | Use package option / theme (§9.3) |
 | `list(...)` | Draw element with custom parameters |
+
+`NA` means "nothing", as it does for `main` (§9.4) and `stamp` (§9.5),
+where the inner leg of a delegation passes `stamp = NA` to suppress its
+own stamp. An earlier version of this table read `NA` as "use package
+option", which contradicted both.
+
+**Elements with a selection.** Where an element is drawn in categories or
+parts (`addGewaesser(lakes = , rivers = )`), the same values apply, and a
+vector selects:
+
+| Value | Meaning |
+|---|---|
+| `TRUE` | Draw the default selection |
+| `FALSE` / `NA` | Draw nothing |
+| a vector | Draw exactly these categories |
+
+The default is written into the signature as `TRUE` or `FALSE`, not
+hidden behind `NULL`, so the reader sees what is drawn:
+
+```r
+addGewaesser(lakes = TRUE, rivers = FALSE, ...)
+```
+
+The test for "nothing" is `bedrock::isNone()`, not a local copy:
+
+```r
+isNone <- function(x) isFALSE(x) || (length(x) == 1L && is.atomic(x) && is.na(x))
+```
+
+*Decided 2026-12-11.*
 
 Implementation via `.callIf()`:
 
@@ -2328,6 +2386,14 @@ plotHeatmap(tab, ..., stamp = NA)   # inside plot.Desc.table()
 Functions that are always called directly by the end user (never
 delegated to) do not need this - only the inner leg of a
 delegation chain does.
+
+**Source notes are not stamps.** A note that a data source prescribes for
+published maps, such as "Kartengrundlage: © BFS, ThemaKart" (helvetia's
+`stampBfs()`), states the provenance of the geometry and is a licence
+condition, not the suite's corner stamp. It follows the data, not the
+theme: it is drawn by default wherever the geometry comes from that source,
+also for maps derived from it, it is never switched off by the theme, and
+it carries no year rather than an invented one.
 
 **Functions that own the page.** A function that sets up its own layout
 and outer margins (`plotFacet()`) wraps its drawing part in
@@ -3268,15 +3334,21 @@ Superseded a flat, pre-redesign taxonomy (`data.manipulation`, `data.inspection`
 | Family | Contents |
 |---|---|
 | `swiss.register` | gemeinde, gemeindeMutationen, raumgliederung, praemienregion, kanton |
-| `swiss.statistics` | popGemeinde, arealGemeinde, noas |
+| `swiss.statistics` | popGemeinde, popKanton, popBalance, stdPop, stdPopCH, arealGemeinde, noas |
 | `swiss.geometry` | geoGemeinde, geoBezirk, geoKanton, geoThemakart, geoGewaesser, themakartSets |
 | `swiss.map` | plotMap, addGewaesser, stampBfs |
 | `swiss.spatial` | combineRegions, neighbours, locate, geocode |
 | `swiss.source` | sourceInfo, cacheList, cacheClear |
 
 The package-level help page `helvetia-package` serves as the overview of
-all six families (§11.1d); the families stay, since each has at most six
-topics.
+all six families (§11.1d). `swiss.statistics` has seven topics and thus
+passes the threshold of §11.1d; it keeps its family because the package
+page already is its overview.
+
+helvetia does not depend on bedrock. It mirrors `isNone()` and
+`checkFlag()` as internal `.isNone()` and `.checkFlag()`; these follow
+the bedrock versions and are replaced by imports once helvetia takes
+bedrock as a dependency.
 
 
 ## 12.3 `@concept`

@@ -486,9 +486,9 @@ tOne <- function(x, groups = NA, addLength=TRUE,
       }
     }
   } else {
-    # x = NA: insert a title row only
-    m <- cat_mat(groups, groups, vname = varNames[1L])
-    lst <- list(c(varNames[1L], rep("", ncol(m)-1)))
+    # x = NA: insert a title row only, as wide as any other block:
+    # var + total + groups + test
+    lst <- list(c(varNames[1L], rep("", ngrp + 2L)))
   }
 
   res <- do.call(rbind, lst)

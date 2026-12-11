@@ -4,7 +4,7 @@
 \alias{divCoef}
 \title{Compute a diversity coefficient}
 \usage{
-divCoef(x, dis = NULL, normalize = FALSE, tol = 0.00000001, na.rm = FALSE)
+divCoef(x, dis = NULL, normalize = FALSE, tol = 1e-08, na.rm = FALSE)
 }
 \arguments{
 \item{x}{a data frame or matrix of non-negative values (e.g. abundances).

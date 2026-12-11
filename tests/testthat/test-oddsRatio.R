@@ -118,7 +118,8 @@ test_that("exact and mid-p match independent high-precision references", {
 
 test_that("exact agrees with fisher.test() up to fisher.test()'s tolerance", {
 
-  # fisher.test() roots with uniroot()'s absolute default tolerance (~1e-4)
+  # fisher.test() rooted with uniroot()'s absolute default tolerance (~1e-4)
+  # up to R 4.6; R-devel (4.7) uses tol = 0, eps = 1e-12
   for (v in list(c(12, 7, 5, 9), c(10, 5, 20, 30), c(3, 9, 8, 2))) {
     m <- byRow(v)
     f <- fisher.test(m)
@@ -127,9 +128,11 @@ test_that("exact agrees with fisher.test() up to fisher.test()'s tolerance", {
                  tolerance = 1e-3, info = paste(v, collapse = ","))
   }
 
-  # ... which costs fisher.test() 4% at a lower bound of 1.6e-4
+  # oddsRatio() roots on the log scale: relative accuracy also at a lower
+  # bound of 1.6e-4, where fisher.test() before R 4.7 was off by 4%
   m <- byRow(c(1, 200, 30, 40))
-  expect_gt(abs(fisher.test(m)$conf.int[1] / 0.000162652663239799 - 1), 0.01)
+  expect_equal(oddsRatio(m, conf.level = 0.95, method = "exact")[["lci"]],
+               0.000162652663239799, tolerance = 1e-9)
 })
 
 
