@@ -6,7 +6,7 @@ frame, optionally using a provided distance matrix.
 ## Usage
 
 ``` r
-divCoef(x, dis = NULL, normalize = FALSE, tol = 0.00000001, na.rm = FALSE)
+divCoef(x, dis = NULL, normalize = FALSE, tol = 1e-08, na.rm = FALSE)
 ```
 
 ## Arguments

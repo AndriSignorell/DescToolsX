@@ -251,11 +251,11 @@ month(x, fmt = "mmm", lang = "local")
 week(x)
 #> [1] 50
 week(x, method = "us")
-#> [1] 49
+#> [1] 50
 
 # day is both readable and writable
 day(x)
-#> [1] 9
+#> [1] 11
 day(x) <- 20
 x
 #> [1] "2026-12-20"
@@ -286,7 +286,7 @@ isLeapYear(2000L)
 
 # month names for a weekly time sequence
 month(seq(Sys.Date(), Sys.Date() + 150, by = "weeks"), fmt = "mm")
-#>  [1] Dec Dec Dec Dec Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Mar Apr Apr
+#>  [1] Dec Dec Dec Jan Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Apr Apr Apr
 #> [20] Apr Apr May
 #> 12 Levels: Jan < Feb < Mar < Apr < May < Jun < Jul < Aug < Sep < ... < Dec
 

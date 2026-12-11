@@ -218,7 +218,7 @@ confusion(pred, ref)
 #>       Balanced Accuracy : 0.5833
 #>                 F-Value : 0.5000
 #>     Matthews Cor.-Coef. : 0.1667
-#>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1854)
+#>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1857)
 #>    Neg Likelihood Ratio : 0.7500  (0.1295, 3.2159)
 #> 
 #>        'Positive' Class : B
@@ -253,7 +253,7 @@ confusion(table(pred, ref))
 #>       Balanced Accuracy : 0.5833
 #>                 F-Value : 0.5000
 #>     Matthews Cor.-Coef. : 0.1667
-#>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1854)
+#>    Pos Likelihood Ratio : 1.5000  (0.2056, 10.1857)
 #>    Neg Likelihood Ratio : 0.7500  (0.1295, 3.2159)
 #> 
 #>        'Positive' Class : B

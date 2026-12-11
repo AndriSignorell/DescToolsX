@@ -5,7 +5,7 @@ Computes the Atkinson inequality index.
 ## Usage
 
 ``` r
-atkinson(x, weights = NULL, epsilon = 0.5, tol = 0.00000001, na.rm = FALSE)
+atkinson(x, weights = NULL, epsilon = 0.5, tol = 1e-08, na.rm = FALSE)
 ```
 
 ## Arguments

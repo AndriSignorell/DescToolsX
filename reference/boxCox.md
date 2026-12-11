@@ -6,9 +6,9 @@
 ## Usage
 
 ``` r
-boxCox(x, lambda, tol = 0.000001)
+boxCox(x, lambda, tol = 1e-06)
 
-boxCoxInv(x, lambda, tol = 0.000001)
+boxCoxInv(x, lambda, tol = 1e-06)
 ```
 
 ## Arguments
