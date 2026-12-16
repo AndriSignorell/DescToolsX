@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.973</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.975</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,27 @@
 <code><a href="../reference/scv.html">scv()</a></code> gives the systematic component of variation between regions, <code><a href="../reference/scv.html">plotFunnel()</a></code> the corresponding funnel plot.</li>
 <li>
 <code><a href="../reference/episodes.html">episodes()</a></code> merges intervals per person to episodes, with a permissible gap.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-review-development-version">Bug fixes (review 0.0.0.973)<a class="anchor" aria-label="anchor" href="#bug-fixes-review-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/priceIndex.html">priceIndex()</a></code> (Sato–Vartia) no longer returns wrong weights or <code>NA</code> when expenditure shares are unchanged; the logarithmic mean uses <code><a href="https://rdrr.io/r/base/Log.html" class="external-link">log1p()</a></code> for nearby values.</li>
+<li>
+<code><a href="../reference/priceIndex.html">priceIndex()</a></code>, <code><a href="../reference/priceIndex.html">quantityIndex()</a></code> and <code><a href="../reference/chainedIndex.html">chainedIndex()</a></code> promote integer prices and quantities to double before multiplying (no overflow to <code>NA</code>).</li>
+<li>
+<code><a href="../reference/varX.html">sdX()</a></code> forwards <code>estimator</code> for grouped data (<code>Freq</code>); the ML estimator was ignored.</li>
+<li>
+<code><a href="../reference/varX.html">varX()</a></code> for grouped data sums squared deviations instead of subtracting raw moments, so shifted class limits no longer lose the variance.</li>
+<li>
+<code><a href="../reference/quantileX.html">quantileX()</a></code>/<code><a href="../reference/medianX.html">medianX()</a></code> type 2: the tie tolerance is now relative to <code>p</code> (8 machine epsilons), so a strict majority is no longer taken for a tie; cumulative weights and midpoints are computed in double.</li>
+<li>
+<code><a href="../reference/Lc.html">lc()</a></code> checks the length of <code>weights</code> before removing missing pairs and validates <code>na.rm</code>; the generalized Lorenz curve of zero income is zero instead of <code>NaN</code>.</li>
+<li>
+<code><a href="../reference/averagePrecision.html">averagePrecision()</a></code> compares neighbouring scores directly instead of <code><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff()</a></code>, which overflowed for large integer scores.</li>
+<li>
+<code><a href="../reference/logLoss.html">logLoss()</a></code> clips on the log scale, so a tiny <code>eps</code> no longer yields <code>Inf</code> or <code>NaN</code>.</li>
+<li>
+<code><a href="../reference/smd.html">smd()</a></code> for categorical variables uses the closed form D² = Σ d²/m / Σ p₁p₂/m, stable for very small overlap.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-development-version">Changes<a class="anchor" aria-label="anchor" href="#changes-development-version"></a></h3>

@@ -17,7 +17,7 @@ table."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.973</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.975</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -192,7 +192,7 @@ frequencies are nested into one flat table by means of <code>ftable</code>.
 of the table. <code>row.vars</code> can either be the names of the dimensions
 (included percentages are named <code>"idx"</code>) or numbers (1:3, where 1 is
 the first dimension of the table, 2 the second and 3 the percentages). <br>
-Use <code><a href="https://andrisignorell.github.io/bedrock/reference/sortX.html" class="external-link">sortX()</a></code> if you want to have your table sorted by rows.<br><br> The
+Use <code><a href="https://andrisignorell.github.io/pharos/reference/sortX.html" class="external-link">sortX()</a></code> if you want to have your table sorted by rows.<br><br> The
 style in which numbers are formatted is selected by <code><a href="https://andrisignorell.github.io/pharos/reference/style.html" class="external-link">pharos::style()</a></code> from
 the DescToolsX options. Absolute frequencies will use <code>style("abs.sty")</code> and
 <code>style("per.sty")</code> will do it for the percentages. The options can be changed
@@ -471,7 +471,7 @@ the flexibility we needed here.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           p.col     8.4%   41.3%        5.8% </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># sort the table by rows, order first column (Zurich), then third, then row.names (0)</span></span></span>
-<span class="r-in"><span><span class="fu">percTable</span><span class="op">(</span><span class="fu"><a href="https://andrisignorell.github.io/bedrock/reference/sortX.html" class="external-link">sortX</a></span><span class="op">(</span><span class="va">tab</span>, by<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span>,<span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">percTable</span><span class="op">(</span><span class="fu"><a href="https://andrisignorell.github.io/pharos/reference/sortX.html" class="external-link">sortX</a></span><span class="op">(</span><span class="va">tab</span>, by<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span>,<span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                Brown    Blue   Hazel   Green</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                             </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Blond freq         7      94      10      16</span>

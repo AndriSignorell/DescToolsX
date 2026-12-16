@@ -60,7 +60,7 @@ omitted.
 
 ## See also
 
-[bedrock::resolveFormula](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html)
+[bedrock::resolveFormula](https://andrisignorell.github.io/pharos/reference/resolveFormula.html)
 
 Other agreement: [`blandAltmanData()`](blandAltmanData.md),
 [`normalizeToConfusion()`](normalizeToConfusion.md)

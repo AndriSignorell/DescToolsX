@@ -185,7 +185,7 @@ several different implementations.
                  ) 
 
 Several tables can be appended using
-[`bedrock::appendX()`](https://andrisignorell.github.io/bedrock/reference/appendX.html).
+[`bedrock::appendX()`](https://andrisignorell.github.io/pharos/reference/appendX.html).
 This can be useful, if e.g. the `mean/sd` AND `median/IQR` should be
 displayed together. Another use case is to introduce a delimiter row.
 
@@ -196,7 +196,7 @@ and alignment are freely selectable in the Word table.
 
 ## See also
 
-[`bedrock::appendX()`](https://andrisignorell.github.io/bedrock/reference/appendX.html)
+[`bedrock::appendX()`](https://andrisignorell.github.io/pharos/reference/appendX.html)
 
 Other frequency: [`expFreq()`](expFreq.md), [`freq()`](freq.md),
 [`freq2D()`](freq2D.md), [`percTable()`](percTable.md)

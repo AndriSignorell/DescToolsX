@@ -140,7 +140,7 @@ table. `row.vars` can either be the names of the dimensions (included
 percentages are named `"idx"`) or numbers (1:3, where 1 is the first
 dimension of the table, 2 the second and 3 the percentages).  
 Use
-[`sortX()`](https://andrisignorell.github.io/bedrock/reference/sortX.html)
+[`sortX()`](https://andrisignorell.github.io/pharos/reference/sortX.html)
 if you want to have your table sorted by rows.  
   
 The style in which numbers are formatted is selected by

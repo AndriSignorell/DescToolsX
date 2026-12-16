@@ -98,7 +98,7 @@ When printing, the `Label` column is hidden if no labels are set.
 ## Details
 
 The levels of a factor and describing variable labels (as created by
-[`bedrock::label()`](https://andrisignorell.github.io/bedrock/reference/label.html))
+[`bedrock::label()`](https://andrisignorell.github.io/pharos/reference/label.html))
 will be wrapped within the columns.
 
 The first 4 columns are printed with the needed fix width, the last 2
@@ -112,7 +112,7 @@ calculated depending on the width of the screen as given by
 
 [`utils::str()`](https://rdrr.io/r/utils/str.html),
 [`base::summary()`](https://rdrr.io/r/base/summary.html),
-[`columnWrap()`](https://andrisignorell.github.io/bedrock/reference/columnWrap.html),
+[`columnWrap()`](https://andrisignorell.github.io/pharos/reference/columnWrap.html),
 [`desc()`](Desc.md)
 
 Other data.inspection: [`outlier()`](outlier.md)

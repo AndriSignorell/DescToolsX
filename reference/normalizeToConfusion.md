@@ -95,7 +95,7 @@ column levels may differ and the table may be rectangular.
 
 [`isConfusionTable()`](isConfusionTable.md),
 [`raterFrame()`](raterFrame.md),
-[`pairApply()`](https://andrisignorell.github.io/bedrock/reference/pairApply.html)
+[`pairApply()`](https://andrisignorell.github.io/pharos/reference/pairApply.html)
 
 Other agreement: [`blandAltmanData()`](blandAltmanData.md),
 [`raterFrame()`](raterFrame.md)

@@ -114,7 +114,7 @@ Chapman & Hall, chapter 14.
 
 ## See also
 
-[bedrock::pairApply](https://andrisignorell.github.io/bedrock/reference/pairApply.html)
+[bedrock::pairApply](https://andrisignorell.github.io/pharos/reference/pairApply.html)
 
 Other assoc.nominal: [`cramerV()`](cramerV.md),
 [`gkLambda()`](gkLambda.md), [`gkTau()`](gkTau.md),

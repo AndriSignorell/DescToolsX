@@ -45,7 +45,7 @@ example, adding one month to `as.Date("2013-01-31")` returns
 
 The arguments `x` and `n` are recycled to their common maximum length
 using
-[`bedrock::recycle()`](https://andrisignorell.github.io/bedrock/reference/recycle.html).
+[`bedrock::recycle()`](https://andrisignorell.github.io/pharos/reference/recycle.html).
 Partial recycling does not produce a warning.
 
 If either argument has length zero, an empty `Date` vector is returned.

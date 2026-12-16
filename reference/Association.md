@@ -29,7 +29,7 @@ typically processed by forming a contingency table with
 function does, so `NAs` omitted.
 
 If the measure should be calculated pairwise for a set of variables
-[`bedrock::pairApply()`](https://andrisignorell.github.io/bedrock/reference/pairApply.html)
+[`bedrock::pairApply()`](https://andrisignorell.github.io/pharos/reference/pairApply.html)
 can be used. This easily allows to create matrices of association
 measures (the same way as the `cor` does). `NAs` again are by default
 omitted pairwise, which corresponds to the `pairwise.complete` option of

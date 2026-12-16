@@ -124,7 +124,7 @@ Technology*, *11*(3), 101–109.
 
 ## See also
 
-[`bedrock::pairApply()`](https://andrisignorell.github.io/bedrock/reference/pairApply.html)
+[`bedrock::pairApply()`](https://andrisignorell.github.io/pharos/reference/pairApply.html)
 
 Other assoc.agreement: [`ccc()`](ccc.md),
 [`cronbachAlpha()`](cronbachAlpha.md), [`icc()`](icc.md),

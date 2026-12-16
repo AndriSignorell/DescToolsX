@@ -133,7 +133,7 @@ infinite OR bound is mapped to its limit `1 / p2`.
 For unavailable intervals, one-sided output still uses the natural open
 endpoint (0 or `Inf`); the estimated endpoint remains `NA`. Rows or
 columns can be reversed with
-[`bedrock::revX()`](https://andrisignorell.github.io/bedrock/reference/revX.html),
+[`bedrock::revX()`](https://andrisignorell.github.io/pharos/reference/revX.html),
 or the table transposed with [`t()`](https://rdrr.io/r/base/t.html), to
 obtain the required orientation.
 

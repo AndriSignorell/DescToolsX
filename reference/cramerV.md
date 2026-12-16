@@ -129,7 +129,7 @@ Bergsma, W. (2013) A bias-correction for Cramer's V and Tschuprow's T
 
 [base::table](https://rdrr.io/r/base/table.html),
 [pharos::plotCor](https://andrisignorell.github.io/pharos/reference/plotCor.html),
-[bedrock::pairApply](https://andrisignorell.github.io/bedrock/reference/pairApply.html),
+[bedrock::pairApply](https://andrisignorell.github.io/pharos/reference/pairApply.html),
 [Association](Association.md)
 
 Other assoc.nominal: [`contCoef()`](contCoef.md),

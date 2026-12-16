@@ -26,7 +26,7 @@ Common arguments and conventions for formula interfaces in DescToolsX.
 - na.action:
 
   function specifying how missing values are handled, passed to
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
   The resolver's default
   [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html) keeps
   incomplete cases in the model frame, so the function itself can count
@@ -37,7 +37,7 @@ Common arguments and conventions for formula interfaces in DescToolsX.
 ## Details
 
 Formula interfaces in DescToolsX are resolved consistently by
-[`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
+[`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
 The resolver builds the
 [`stats::model.frame()`](https://rdrr.io/r/stats/model.frame.html) once,
 applying `data`, `subset` and `na.action`, and classifies the design as
@@ -88,7 +88,7 @@ of the model frame:
 
 ## See also
 
-[`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html),
+[`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html),
 [`stats::formula()`](https://rdrr.io/r/stats/formula.html),
 [`stats::model.frame()`](https://rdrr.io/r/stats/model.frame.html),
 [`stats::Pair()`](https://rdrr.io/r/stats/Pair.html),

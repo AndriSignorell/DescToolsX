@@ -107,7 +107,7 @@ plot(x, main = x$meta$main, ...)
 - na.action:
 
   function specifying how missing values are handled, passed to
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
   The resolver's default
   [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html) keeps
   incomplete cases in the model frame, so the function itself can count

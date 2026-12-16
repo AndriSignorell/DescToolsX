@@ -135,7 +135,7 @@ Testing*, 5th ed. Academic Press.
 
 [`pearsonCor()`](pearsonCor.md), [`spearmanCor()`](spearmanCor.md),
 [`varX()`](varX.md) for the winsorized covariance matrix,
-[`bedrock::winsorize()`](https://andrisignorell.github.io/bedrock/reference/winsorize.html)
+[`bedrock::winsorize()`](https://andrisignorell.github.io/pharos/reference/winsorize.html)
 
 Other assoc.continuous: [`findCor()`](findCor.md),
 [`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),

@@ -37,7 +37,7 @@ plot(x, main = x$meta$main, which = 1, ...)
 
   further arguments. In `.descNQ()` unused, in
   [`print()`](https://rdrr.io/r/base/print.html) passed to
-  [`bedrock::printCharMatrix()`](https://andrisignorell.github.io/bedrock/reference/printCharMatrix.html).
+  [`bedrock::printCharMatrix()`](https://andrisignorell.github.io/pharos/reference/printCharMatrix.html).
   In [`plot()`](https://rdrr.io/r/graphics/plot.default.html) they are
   passed on to the plot function selected by `which` (see section
   **Plots**, where each function is linked) and go unchanged to *every*

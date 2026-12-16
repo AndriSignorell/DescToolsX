@@ -90,7 +90,7 @@ are subsequently dropped.
 [`base::sweep()`](https://rdrr.io/r/base/sweep.html),
 [`stats::mad()`](https://rdrr.io/r/stats/mad.html),
 [`rangeX()`](rangeX.md),
-[`bedrock::linScale()`](https://andrisignorell.github.io/bedrock/reference/linScale.html)
+[`bedrock::linScale()`](https://andrisignorell.github.io/pharos/reference/linScale.html)
 
 Other transform: [`boxCox()`](boxCox.md),
 [`boxCoxLambda()`](boxCoxLambda.md), [`logSt()`](logSt.md),

@@ -17,6 +17,38 @@
 - [`episodes()`](../reference/episodes.md) merges intervals per person
   to episodes, with a permissible gap.
 
+### Bug fixes (review 0.0.0.973)
+
+- [`priceIndex()`](../reference/priceIndex.md) (Sato–Vartia) no longer
+  returns wrong weights or `NA` when expenditure shares are unchanged;
+  the logarithmic mean uses [`log1p()`](https://rdrr.io/r/base/Log.html)
+  for nearby values.
+- [`priceIndex()`](../reference/priceIndex.md),
+  [`quantityIndex()`](../reference/priceIndex.md) and
+  [`chainedIndex()`](../reference/chainedIndex.md) promote integer
+  prices and quantities to double before multiplying (no overflow to
+  `NA`).
+- [`sdX()`](../reference/varX.md) forwards `estimator` for grouped data
+  (`Freq`); the ML estimator was ignored.
+- [`varX()`](../reference/varX.md) for grouped data sums squared
+  deviations instead of subtracting raw moments, so shifted class limits
+  no longer lose the variance.
+- [`quantileX()`](../reference/quantileX.md)/[`medianX()`](../reference/medianX.md)
+  type 2: the tie tolerance is now relative to `p` (8 machine epsilons),
+  so a strict majority is no longer taken for a tie; cumulative weights
+  and midpoints are computed in double.
+- [`lc()`](../reference/Lc.md) checks the length of `weights` before
+  removing missing pairs and validates `na.rm`; the generalized Lorenz
+  curve of zero income is zero instead of `NaN`.
+- [`averagePrecision()`](../reference/averagePrecision.md) compares
+  neighbouring scores directly instead of
+  [`diff()`](https://rdrr.io/r/base/diff.html), which overflowed for
+  large integer scores.
+- [`logLoss()`](../reference/logLoss.md) clips on the log scale, so a
+  tiny `eps` no longer yields `Inf` or `NaN`.
+- [`smd()`](../reference/smd.md) for categorical variables uses the
+  closed form D² = Σ d²/m / Σ p₁p₂/m, stable for very small overlap.
+
 ### Changes
 
 - The bootstrap intervals of [`gini()`](../reference/gini.md),

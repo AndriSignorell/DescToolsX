@@ -55,7 +55,7 @@ either are called without it.
 ## See also
 
 For direct value replacement see
-[`bedrock::naReplace()`](https://andrisignorell.github.io/bedrock/reference/naReplace.html).
+[`bedrock::naReplace()`](https://andrisignorell.github.io/pharos/reference/naReplace.html).
 
 Other impute: [`imputeKnn()`](imputeKnn.md)
 

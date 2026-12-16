@@ -92,7 +92,7 @@ The calculation is vectorized and suitable for millions of intervals.
 
 ## See also
 
-[`bedrock::overlaps()`](https://andrisignorell.github.io/bedrock/reference/intervals.html)
+[`bedrock::overlaps()`](https://andrisignorell.github.io/pharos/reference/intervals.html)
 
 Other date.time: [`addMonths()`](AddMonths.md),
 [`countWorkDays()`](countWorkDays.md),
