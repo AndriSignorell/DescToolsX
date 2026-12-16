@@ -188,22 +188,12 @@ smd <- function(x, groups, weights = NULL, na.rm = FALSE) {
   if (nrow(p) == 2L)
     return(.smdRatio(d[[2L]], mean(p[2L, ] * (1 - p[2L, ]))))
 
-  if (all(abs(d) < 1e-14))
-    return(0)
-
-  # All levels are kept: the covariance is singular, but d lies in its range,
-  # and the generalized inverse gives the same as dropping any one level
-  covP <- function(q) diag(q) - tcrossprod(q)
-  S <- (covP(p[, 1L]) + covP(p[, 2L])) / 2
-
-  e   <- eigen(S, symmetric = TRUE)
-  pos <- e$values > 1e-10
-  z   <- drop(crossprod(e$vectors, d))
-
-  # besides the constant vector there is another direction without variance
-  # in which the groups differ: complete separation
-  if (any(abs(z[!pos]) > 1e-7))
-    return(Inf)
-
-  sqrt(sum(z[pos]^2 / e$values[pos]))
+  # S = diag(m) - m m' - d d'/4. On the contrast space the
+  # rank-one update gives D^2 = sum(d^2/m) / sum(p1*p2/m).
+  # Direct overlap avoids cancellation near complete separation.
+  m <- rowMeans(p)
+  i <- m > 0
+  overlap <- sum((p[i, 1L] / m[i]) * p[i, 2L])
+  if (overlap == 0) return(Inf)
+  sqrt(sum((d[i] / m[i]) * d[i]) / overlap)
 }

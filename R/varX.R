@@ -136,7 +136,7 @@ sdX <- function (x, estimator = c("unbiased", "ml"),
   # classified data: everything is handled by the Freq method, the
   # arguments of which are passed through the dots (breaks= in particular)
   if (inherits(x, "Freq"))
-    return(sqrt(varX(x, ...)))
+    return(sqrt(varX(x, estimator = match.arg(estimator), ...)))
 
   sqrt(varX(if (is.vector(x) || is.factor(x)) x else as.double(x),
             estimator = estimator, weights = weights, trim = trim,
@@ -277,7 +277,7 @@ varX.Freq <- function(x, breaks, estimator = c("unbiased", "ml"), ...)  {
   mid <- head(moveAvg(breaks, order = 2, align = "left"), -1)
 
   mu  <- sum(mid * x$perc)
-  ss  <- sum(mid^2 * x$freq) - n * mu^2
+  ss  <- sum((mid - mu)^2 * x$freq)
 
   if (estimator == "ml") ss / n else ss / (n - 1)
 

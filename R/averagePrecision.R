@@ -71,7 +71,7 @@ averagePrecision.default <- function(x, ref, ...) {
 
   # Tied scores form one threshold. Evaluating only after the final
   # observation in each tie group makes AP independent of tie ordering.
-  idx <- c(which(diff(pred) != 0), length(pred))
+  idx <- c(which(pred[-1L] != pred[-length(pred)]), length(pred))
 
   tp <- cumsum(resp)[idx]
   fp <- idx - tp

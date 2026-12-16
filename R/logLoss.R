@@ -98,7 +98,7 @@ logLoss.default <- function(x, ref, eps = .Machine$double.eps, ...) {
     stop("'eps' must be a single numeric value in (0, 0.5).")
 
   # --- log loss ---------------------------------------------------------
-  pred <- pmin(pmax(pred, eps), 1 - eps)
-
-  -mean(resp * log(pred) + (1 - resp) * log1p(-pred))
+  # Work on the log scale so 1 - eps need not be representable.
+  ll <- ifelse(resp == 1, log(pred), log1p(-pred))
+  -mean(pmin(pmax(ll, log(eps)), log1p(-eps)))
 }

@@ -244,7 +244,8 @@ quantileX <- function(x, probs = seq(0, 1, 0.25), weights = NULL,
 
   o <- order(x)
   x <- x[o]
-  weights <- weights[o]
+  weights <- as.double(weights[o])
+  x <- as.double(x)
 
   if (type == 2) {
 
@@ -254,15 +255,15 @@ quantileX <- function(x, probs = seq(0, 1, 0.25), weights = NULL,
     # accumulate rounding error in cumsum(), and whether the averaging case
     # was hit then depended on the scale of the weights - exactly the
     # invariance this type promises.
-    tol <- sqrt(.Machine$double.eps)
+    tol <- 8 * .Machine$double.eps
 
     qs <- vapply(probs, function(p) {
       if (is.na(p)) return(NA_real_)
       if (p <= 0)   return(x[1L])
       if (p >= 1)   return(x[n])
-      select <- which.max(rw >= p - tol)    # first hit; rw[n] == 1
-      if (abs(rw[select] - p) < tol && select < n)
-        (x[select] + x[select + 1L]) / 2
+      select <- which.max(rw >= p - tol * p)    # first hit; rw[n] == 1
+      if (abs(rw[select] - p) <= tol * p && select < n)
+        mean(c(x[select], x[select + 1L]))
       else
         x[select]
     }, numeric(1))

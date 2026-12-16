@@ -353,7 +353,9 @@ chainedIndex <- function(p, id, period, q = NULL,
   }
   if (length(x0) == 0L) return(NA_real_)
 
-  res <- .bilateralIndex(x0, x1, w0, w1, estimator)
+  # Promote before multiplying integer prices and quantities.
+  res <- .bilateralIndex(as.double(x0), as.double(x1),
+                         as.double(w0), as.double(w1), estimator)
   if (is.finite(res)) res else NA_real_
 
 }
@@ -397,7 +399,12 @@ chainedIndex <- function(p, id, period, q = NULL,
 .logMean <- function(a, b) {
 
   res <- (b - a) / (log(b) - log(a))
-  res[a == b] <- a[a == b]
+  # Nearby shares can have identical rounded logarithms.
+  i <- which(a > 0 & b > 0 & abs(b - a) < a / 2 & a != b)
+  delta <- b[i] - a[i]
+  res[i] <- delta / log1p(delta / a[i])
+  same <- which(a == b)
+  res[same] <- a[same]
   res
 
 }

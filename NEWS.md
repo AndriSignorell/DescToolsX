@@ -12,6 +12,30 @@
 - `episodes()` merges intervals per person to episodes, with a permissible
   gap.
 
+## Bug fixes (review 0.0.0.973)
+
+- `priceIndex()` (Sato–Vartia) no longer returns wrong weights or `NA` when
+  expenditure shares are unchanged; the logarithmic mean uses `log1p()` for
+  nearby values.
+- `priceIndex()`, `quantityIndex()` and `chainedIndex()` promote integer
+  prices and quantities to double before multiplying (no overflow to `NA`).
+- `sdX()` forwards `estimator` for grouped data (`Freq`); the ML estimator
+  was ignored.
+- `varX()` for grouped data sums squared deviations instead of subtracting
+  raw moments, so shifted class limits no longer lose the variance.
+- `quantileX()`/`medianX()` type 2: the tie tolerance is now relative to `p`
+  (8 machine epsilons), so a strict majority is no longer taken for a tie;
+  cumulative weights and midpoints are computed in double.
+- `lc()` checks the length of `weights` before removing missing pairs and
+  validates `na.rm`; the generalized Lorenz curve of zero income is zero
+  instead of `NaN`.
+- `averagePrecision()` compares neighbouring scores directly instead of
+  `diff()`, which overflowed for large integer scores.
+- `logLoss()` clips on the log scale, so a tiny `eps` no longer yields `Inf`
+  or `NaN`.
+- `smd()` for categorical variables uses the closed form
+  D² = Σ d²/m / Σ p₁p₂/m, stable for very small overlap.
+
 ## Changes
 
 - The bootstrap intervals of `gini()`, `huberM()`, `skew()`, `kurt()` and

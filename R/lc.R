@@ -238,6 +238,10 @@ lc.default <- function(x, weights = NULL, na.rm = FALSE, ...,
   if (is.null(weights))
     weights <- rep(1, length(x))
   
+  checkFlag(na.rm)
+  if (length(weights) != length(x))
+    stop("'weights' must have the same length as 'x'")
+
   if (na.rm) {
     keep <- !is.na(x) & !is.na(weights)
     x <- x[keep]
@@ -263,7 +267,7 @@ lc.default <- function(x, weights = NULL, na.rm = FALSE, ...,
   
   o <- order(x)
   x <- x[o]
-  weights <- weights[o]
+  weights <- as.double(weights[o])
   
   wx <- weights * x
   
@@ -273,7 +277,7 @@ lc.default <- function(x, weights = NULL, na.rm = FALSE, ...,
   p <- c(0, p)
   L <- c(0, L)
   
-  L2 <- L * sum(wx) / sum(weights)
+  L2 <- c(0, cumsum(wx) / sum(weights))
   
   lc <- list(p = p, L = L, L.general = L2, Gini = g, x = xx, n = nn,
              weightType = weightType)
@@ -382,7 +386,7 @@ predict.Lc <- function(object, newdata, conf.level = NA, general = FALSE,
       sampling  = function() bw * tabulate(sample.int(nb, nb, TRUE), nb))
 
     curves <- lapply(seq_len(R), function(i) {
-      w <- draw()
+      w <- as.double(draw())
       k <- w > 0
       if (!any(k))
         return(rep(NA_real_, length(newdata)))
