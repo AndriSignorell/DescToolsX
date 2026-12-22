@@ -62,6 +62,7 @@ Other date.time:
 \code{\link{date-time-predicates}},
 \code{\link{date_functions}},
 \code{\link[=episodes]{episodes()}},
+\code{\link[=gapTimes]{gapTimes()}},
 \code{\link[=generation]{generation()}},
 \code{\link[=zodiac]{zodiac()}}
 }

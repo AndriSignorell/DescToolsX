@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Formula Interfaces - Common Arguments — Formulas"><meta name="description" content="Common arguments and conventions for formula interfaces in DescToolsX."><meta property="og:description" content="Common arguments and conventions for formula interfaces in DescToolsX."><meta property="og:image" content="/logo.png"></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Formula Interfaces - Common Arguments — Formulas"><meta name="description" content="Common arguments and conventions for formula interfaces in DescToolsX."><meta property="og:description" content="Common arguments and conventions for formula interfaces in DescToolsX."><meta property="og:image" content="https://andrisignorell.github.io/DescToolsX/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.972</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.975</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,8 +24,8 @@
       <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-book"></span></button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-"><li><h6 class="dropdown-header" data-toc-skip>Documentation for version of package:</h6></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/DescToolsX/">Released</a></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/DescToolsX/dev/">In-development</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/DescToolsX/">Released</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/DescToolsX/dev/">In-development</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
@@ -78,7 +78,7 @@ handled.</p></dd>
 
 <dt id="arg-na-action">na.action<a class="anchor" aria-label="anchor" href="#arg-na-action"></a></dt>
 <dd><p>function specifying how missing values are handled,
-passed to <code><a href="https://andrisignorell.github.io/bedrock/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>. The resolver's default
+passed to <code><a href="https://andrisignorell.github.io/pharos/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>. The resolver's default
 <code><a href="https://rdrr.io/r/stats/na.fail.html" class="external-link">stats::na.pass()</a></code> keeps incomplete cases in the model frame, so the
 function itself can count and report them (as <code><a href="desc.html">desc()</a></code> does) before
 removing them. <code><a href="https://rdrr.io/r/stats/na.fail.html" class="external-link">stats::na.omit()</a></code> drops them beforehand.</p></dd>
@@ -87,7 +87,7 @@ removing them. <code><a href="https://rdrr.io/r/stats/na.fail.html" class="exter
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Formula interfaces in DescToolsX are resolved consistently by
-<code><a href="https://andrisignorell.github.io/bedrock/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>. The resolver builds the
+<code><a href="https://andrisignorell.github.io/pharos/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>. The resolver builds the
 <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">stats::model.frame()</a></code> once, applying <code>data</code>, <code>subset</code> and
 <code>na.action</code>, and classifies the design as one-sample, two-sample
 independent, two-sample dependent, n-sample independent, n-sample
@@ -127,7 +127,7 @@ categorical variables and dispatches on the types of the two columns
 of the model frame:</p><table class="table table"><tr><td><strong>y</strong></td><td><strong>x</strong></td><td><strong>method</strong></td></tr><tr><td>numeric</td><td>numeric</td><td><code><a href="desc.nn.html">desc.nn()</a></code></td></tr><tr><td>numeric</td><td>categorical</td><td><code><a href="desc.nq.html">desc.nq()</a></code></td></tr><tr><td>categorical</td><td>numeric</td><td><code><a href="desc.qn.html">desc.qn()</a></code></td></tr><tr><td>categorical</td><td>categorical</td><td><code><a href="desc.qq.html">desc.qq()</a></code></td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="https://andrisignorell.github.io/bedrock/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>,
+    <div class="dont-index"><p><code><a href="https://andrisignorell.github.io/pharos/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>,
 <code><a href="https://rdrr.io/r/stats/formula.html" class="external-link">stats::formula()</a></code>,
 <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">stats::model.frame()</a></code>,
 <code><a href="https://rdrr.io/r/stats/Pair.html" class="external-link">stats::Pair()</a></code>,

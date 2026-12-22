@@ -88,6 +88,7 @@ Other date.time:
 \code{\link[=countWorkDays]{countWorkDays()}},
 \code{\link{date-time-predicates}},
 \code{\link{date_functions}},
+\code{\link[=gapTimes]{gapTimes()}},
 \code{\link[=generation]{generation()}},
 \code{\link{time-conversions}},
 \code{\link[=zodiac]{zodiac()}}

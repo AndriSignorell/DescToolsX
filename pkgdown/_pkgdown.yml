@@ -1,3 +1,5 @@
+url: https://andrisignorell.github.io/DescToolsX/
+
 home:
   title: DescToolsX
   description: Descriptive statistics and exploratory data analysis for the DescToolsX ecosystem
@@ -90,6 +92,7 @@ reference:
   - huberM
   - meanX
   - medianX
+  - pooledMedian
   - modeX
   - tukeyBiweight
   # dispersion -- Measures of spread and uncertainty
@@ -105,6 +108,7 @@ reference:
   - extremes
   - kurt
   - quantileX
+  - pooledQuantile
   - skew
 
 - title: Association & Correlation
@@ -243,6 +247,7 @@ reference:
   # date.arithmetic -- Calendar arithmetic and work days
   - addMonths
   - episodes
+  - gapTimes
   - countWorkDays
   # date.components -- Date-time components and conversions
   - date_functions
