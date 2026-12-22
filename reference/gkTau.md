@@ -38,7 +38,7 @@ gkTau(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - direction:
 
@@ -85,7 +85,8 @@ category assignment with probabilities specified by marginal or
 conditional proportion.
 
 Goodman Kruskal tau reduces to \\\phi^2\\ (see:
-[`phiCoef()`](phiCoef.md)) in the 2x2-table case.  
+[`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md))
+in the 2x2-table case.  
 
 The measure lies in \\\[0, 1\]\\ by construction. Both ends are reached
 by cancellation, so an estimate within a few machine epsilons of a bound
@@ -125,14 +126,19 @@ Papers Series on Quantitative Applications in the Social Sciences,
 
 ## See also
 
-[`gkLambda()`](gkLambda.md), [`cramerV()`](cramerV.md),
-[`Association()`](Association.md)
+[`gkLambda()`](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md),
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+[`Association()`](https://andrisignorell.github.io/DescToolsX/reference/Association.md)
 
-Other assoc.nominal: [`contCoef()`](contCoef.md),
-[`cramerV()`](cramerV.md), [`gkLambda()`](gkLambda.md),
-[`mutInf()`](mutInf.md), [`phiCoef()`](phiCoef.md),
-[`tschuprowT()`](tschuprowT.md), [`uncertCoef()`](uncertCoef.md),
-[`yule`](yule.md)
+Other assoc.nominal:
+[`contCoef()`](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md),
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+[`gkLambda()`](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md),
+[`mutInf()`](https://andrisignorell.github.io/DescToolsX/reference/mutInf.md),
+[`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md),
+[`tschuprowT()`](https://andrisignorell.github.io/DescToolsX/reference/tschuprowT.md),
+[`uncertCoef()`](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md),
+[`yule`](https://andrisignorell.github.io/DescToolsX/reference/yule.md)
 
 ## Examples
 

@@ -90,12 +90,13 @@ print(x, digits = NULL, ...)
   character string controlling the amount of printed output, one of
   `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
   option `output` (see
-  [`setDescToolsXOption()`](setDescToolsXOption.md)), and `"default"` if
-  that is not set. Everything is computed in any case, so the level can
-  also be chosen when printing: `print(x, output = "extended")`. The
-  levels differ for dates, tables and the variable pairs numeric ~
-  numeric, categorical ~ numeric and categorical ~ categorical; the
-  other descriptions accept the argument but have a single level.
+  [`setDescToolsXOption()`](https://andrisignorell.github.io/DescToolsX/reference/setDescToolsXOption.md)),
+  and `"default"` if that is not set. Everything is computed in any
+  case, so the level can also be chosen when printing:
+  `print(x, output = "extended")`. The levels differ for dates, tables
+  and the variable pairs numeric ~ numeric, categorical ~ numeric and
+  categorical ~ categorical; the other descriptions accept the argument
+  but have a single level.
 
 - plotit:
 
@@ -133,8 +134,13 @@ rather than descending frequency order.
 [`pharos::plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.html)
 for graphical display
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.nn`](Desc.nn.md), [`desc.nq`](desc.nq.md),
-[`desc.numeric()`](desc.numeric.md), [`desc.qn`](desc.qn.md),
-[`desc.qq`](desc.qq.md), [`desc.table()`](desc.table.md),
-[`desc.ts()`](desc.ts.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.nn`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.nq`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md),
+[`desc.qn`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.qq`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+[`desc.ts()`](https://andrisignorell.github.io/DescToolsX/reference/desc.ts.md)

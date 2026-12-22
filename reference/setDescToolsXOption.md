@@ -31,7 +31,8 @@ Options used by descriptive methods include:
 - `output`:
 
   amount of output printed by descriptive functions, one of `"default"`,
-  `"reduced"` or `"extended"`, see [`desc()`](Desc.md)
+  `"reduced"` or `"extended"`, see
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
 
 - `footnote`:
 

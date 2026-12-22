@@ -42,9 +42,11 @@ the proportion of agreeing rater *pairs*, \$\$P_o = \frac{1}{N}
 \sum\_{i=1}^{N} \frac{\sum\_{j} n\_{ij}(n\_{ij}-1)}{m(m-1)}.\$\$ Here,
 \\n\_{ij}\\ denotes the number of raters who assigned subject \\i\\ to
 category \\j\\. This is the same observed agreement as in Fleiss' kappa
-(and as computed by [`percAgreement()`](percAgreement.md)); Randolph's
-coefficient differs from Fleiss' only in the chance agreement \\P_e\\,
-which is fixed at \\1/k\\ instead of being estimated from the marginals.
+(and as computed by
+[`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md));
+Randolph's coefficient differs from Fleiss' only in the chance agreement
+\\P_e\\, which is fixed at \\1/k\\ instead of being estimated from the
+marginals.
 
 \\P_e = 1/k\\ refers to the categories a rater could have *chosen*, not
 to those that happen to occur in the data. If a category was available
@@ -53,7 +55,7 @@ overstates chance agreement, which biases \\\kappa\\ downwards. Supply
 `levels` whenever the coding scheme is known.
 
 Long-format ratings can first be reshaped with
-[`raterFrame()`](raterFrame.md).
+[`raterFrame()`](https://andrisignorell.github.io/DescToolsX/reference/raterFrame.md).
 
 ## References
 
@@ -63,11 +65,15 @@ Multirater Kappa. Online submission.
 
 ## See also
 
-Other assoc.agreement: [`ccc()`](ccc.md),
-[`cohenKappa()`](cohenKappa.md), [`cronbachAlpha()`](cronbachAlpha.md),
-[`icc()`](icc.md), [`kappaM()`](kappaM.md),
-[`krippAlpha()`](krippAlpha.md), [`pabak()`](pabak.md),
-[`percAgreement()`](percAgreement.md)
+Other assoc.agreement:
+[`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md),
+[`cohenKappa()`](https://andrisignorell.github.io/DescToolsX/reference/cohenKappa.md),
+[`cronbachAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md),
+[`icc()`](https://andrisignorell.github.io/DescToolsX/reference/icc.md),
+[`kappaM()`](https://andrisignorell.github.io/DescToolsX/reference/kappaM.md),
+[`krippAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/krippAlpha.md),
+[`pabak()`](https://andrisignorell.github.io/DescToolsX/reference/pabak.md),
+[`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md)
 
 ## Examples
 

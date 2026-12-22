@@ -60,10 +60,13 @@ Infinite outer breaks are rendered as `".."`, so
 
 ## See also
 
-[`cut()`](https://rdrr.io/r/base/cut.html), [`cutAge()`](cutAge.md),
-[`cutQ()`](cutQ.md)
+[`cut()`](https://rdrr.io/r/base/cut.html),
+[`cutAge()`](https://andrisignorell.github.io/DescToolsX/reference/cutAge.md),
+[`cutQ()`](https://andrisignorell.github.io/DescToolsX/reference/cutQ.md)
 
-Other cut: [`cutAge()`](cutAge.md), [`cutQ()`](cutQ.md)
+Other cut:
+[`cutAge()`](https://andrisignorell.github.io/DescToolsX/reference/cutAge.md),
+[`cutQ()`](https://andrisignorell.github.io/DescToolsX/reference/cutQ.md)
 
 ## Examples
 

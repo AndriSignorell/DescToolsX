@@ -43,7 +43,8 @@ the result is infinite.
 
 For a **numeric** variable \$\$d = \frac{\bar{x}\_2 -
 \bar{x}\_1}{\sqrt{(s_1^2 + s_2^2)/2}}\$\$ where 1 is the first level of
-`groups`, taken as the reference. Other than in [`cohenD()`](cohenD.md)
+`groups`, taken as the reference. Other than in
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md)
 the variances are averaged without regard to the group sizes, so that
 the result does not depend on how many controls there are.
 
@@ -80,12 +81,18 @@ effect size between two groups using SAS. *SAS Global Forum 2012*, Paper
 
 ## See also
 
-[`cohenD()`](cohenD.md), [`tOne()`](tOne.md) with the argument `smd`
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`tOne()`](https://andrisignorell.github.io/DescToolsX/reference/tOne.md)
+with the argument `smd`
 
-Other effect.size: [`cliffDelta()`](cliffDelta.md),
-[`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
-[`relRisk()`](relRisk.md)
+Other effect.size:
+[`cliffDelta()`](https://andrisignorell.github.io/DescToolsX/reference/cliffDelta.md),
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`cohenH()`](https://andrisignorell.github.io/DescToolsX/reference/cohenH.md),
+[`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md),
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+[`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md)
 
 ## Examples
 

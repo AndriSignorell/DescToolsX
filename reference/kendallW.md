@@ -107,8 +107,10 @@ in the presence of a blocking variable. *Biometrics*, 43, 409-416.
 [stats::cor](https://rdrr.io/r/stats/cor.html),
 [stats::friedman.test](https://rdrr.io/r/stats/friedman.test.html)
 
-Other assoc.ordinal: [`cStat()`](cStat.md),
-[`conDisPairs()`](conDisPairs.md), [`ordAssocs()`](ordAssocs.md)
+Other assoc.ordinal:
+[`cStat()`](https://andrisignorell.github.io/DescToolsX/reference/cStat.md),
+[`conDisPairs()`](https://andrisignorell.github.io/DescToolsX/reference/conDisPairs.md),
+[`ordAssocs()`](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md)
 
 ## Examples
 

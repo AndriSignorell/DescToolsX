@@ -172,14 +172,17 @@ John Wiley and Sons, Section 2.4.5
 [ftable](https://rdrr.io/r/stats/ftable.html),
 [proportions](https://rdrr.io/r/base/proportions.html),
 [addmargins](https://rdrr.io/r/stats/addmargins.html),
-[setDescToolsXOption](setDescToolsXOption.md),
+[setDescToolsXOption](https://andrisignorell.github.io/DescToolsX/reference/setDescToolsXOption.md),
 [pharos::style](https://andrisignorell.github.io/pharos/reference/style.html)  
 There are similar functions in sfsmisc::printTable2 and package vcd
 vcd::table2d_summary, both lacking some of the flexibility we needed
 here.
 
-Other frequency: [`expFreq()`](expFreq.md), [`freq()`](freq.md),
-[`freq2D()`](freq2D.md), [`tOne()`](tOne.md)
+Other frequency:
+[`expFreq()`](https://andrisignorell.github.io/DescToolsX/reference/expFreq.md),
+[`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md),
+[`freq2D()`](https://andrisignorell.github.io/DescToolsX/reference/freq2D.md),
+[`tOne()`](https://andrisignorell.github.io/DescToolsX/reference/tOne.md)
 
 ## Examples
 

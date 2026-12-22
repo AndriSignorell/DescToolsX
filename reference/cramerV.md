@@ -2,7 +2,8 @@
 
 Measures the strength of association between two categorical variables.
 These can be provided as two data vectors `x` and `y`, or as a
-contingency table (see [Association](Association.md)).
+contingency table (see
+[Association](https://andrisignorell.github.io/DescToolsX/reference/Association.md)).
 
 ## Usage
 
@@ -38,7 +39,7 @@ cramerV(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - method:
 
@@ -56,8 +57,8 @@ cramerV(
 - ...:
 
   further arguments, passed on to
-  [`normalizeToConfusion()`](normalizeToConfusion.md) and
-  [`table()`](https://rdrr.io/r/base/table.html) for building the
+  [`normalizeToConfusion()`](https://andrisignorell.github.io/DescToolsX/reference/normalizeToConfusion.md)
+  and [`table()`](https://rdrr.io/r/base/table.html) for building the
   table - `useNA` is the usual one.
 
 ## Value
@@ -93,8 +94,9 @@ fewer than two rows or columns remain, the association is not defined
 and the result is `NA`.
 
 All four methods are analytical; there is no bootstrap here, and none is
-needed - unlike [contCoef](contCoef.md), where no generally accepted
-analytical interval exists.
+needed - unlike
+[contCoef](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md),
+where no generally accepted analytical interval exists.
 
 For a one-sided interval the bound is computed at the adjusted level
 \\2\gamma - 1\\ and the open side is closed at the boundary of the
@@ -130,13 +132,17 @@ Bergsma, W. (2013) A bias-correction for Cramer's V and Tschuprow's T
 [base::table](https://rdrr.io/r/base/table.html),
 [pharos::plotCor](https://andrisignorell.github.io/pharos/reference/plotCor.html),
 [bedrock::pairApply](https://andrisignorell.github.io/pharos/reference/pairApply.html),
-[Association](Association.md)
+[Association](https://andrisignorell.github.io/DescToolsX/reference/Association.md)
 
-Other assoc.nominal: [`contCoef()`](contCoef.md),
-[`gkLambda()`](gkLambda.md), [`gkTau()`](gkTau.md),
-[`mutInf()`](mutInf.md), [`phiCoef()`](phiCoef.md),
-[`tschuprowT()`](tschuprowT.md), [`uncertCoef()`](uncertCoef.md),
-[`yule`](yule.md)
+Other assoc.nominal:
+[`contCoef()`](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md),
+[`gkLambda()`](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md),
+[`gkTau()`](https://andrisignorell.github.io/DescToolsX/reference/gkTau.md),
+[`mutInf()`](https://andrisignorell.github.io/DescToolsX/reference/mutInf.md),
+[`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md),
+[`tschuprowT()`](https://andrisignorell.github.io/DescToolsX/reference/tschuprowT.md),
+[`uncertCoef()`](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md),
+[`yule`](https://andrisignorell.github.io/DescToolsX/reference/yule.md)
 
 ## Examples
 

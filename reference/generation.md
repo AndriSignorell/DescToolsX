@@ -41,13 +41,17 @@ generation is not settled enough to hard-code an upper bound.
 
 ## See also
 
-[`cutAge()`](cutAge.md)
+[`cutAge()`](https://andrisignorell.github.io/DescToolsX/reference/cutAge.md)
 
-Other date.time: [`addMonths()`](AddMonths.md),
-[`countWorkDays()`](countWorkDays.md),
-[`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
-[`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
+Other date.time:
+[`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md),
+[`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md),
+[`date-time-predicates`](https://andrisignorell.github.io/DescToolsX/reference/date-time-predicates.md),
+[`date_functions`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+[`episodes()`](https://andrisignorell.github.io/DescToolsX/reference/episodes.md),
+[`gapTimes()`](https://andrisignorell.github.io/DescToolsX/reference/gapTimes.md),
+[`time-conversions`](https://andrisignorell.github.io/DescToolsX/reference/time-conversions.md),
+[`zodiac()`](https://andrisignorell.github.io/DescToolsX/reference/zodiac.md)
 
 ## Examples
 

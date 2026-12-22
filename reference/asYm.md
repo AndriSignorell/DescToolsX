@@ -3,7 +3,8 @@
 Representing year and month information as an integer in YYYYMM format
 is compact and efficient. Calendar arithmetic must nevertheless preserve
 the date structure: for example, subtracting two months from 201201
-should return 201111 rather than 201199. [`addMonths()`](AddMonths.md)
+should return 201111 rather than 201199.
+[`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md)
 provides this arithmetic for objects of class `"ym"`.
 
 ## Usage
@@ -48,7 +49,7 @@ print(x, ...)
 
   a vector of class `"Date"`.
 
-- [`addMonths.ym()`](AddMonths.md):
+- [`addMonths.ym()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md):
 
   an integer vector of class `"ym"`.
 

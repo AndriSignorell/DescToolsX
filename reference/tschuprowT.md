@@ -72,13 +72,17 @@ https://doi.org/10.1016/j.jkss.2012.10.002
 ## See also
 
 [`stats::chisq.test()`](https://rdrr.io/r/stats/chisq.test.html),
-[`cramerV()`](cramerV.md)
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md)
 
-Other assoc.nominal: [`contCoef()`](contCoef.md),
-[`cramerV()`](cramerV.md), [`gkLambda()`](gkLambda.md),
-[`gkTau()`](gkTau.md), [`mutInf()`](mutInf.md),
-[`phiCoef()`](phiCoef.md), [`uncertCoef()`](uncertCoef.md),
-[`yule`](yule.md)
+Other assoc.nominal:
+[`contCoef()`](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md),
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+[`gkLambda()`](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md),
+[`gkTau()`](https://andrisignorell.github.io/DescToolsX/reference/gkTau.md),
+[`mutInf()`](https://andrisignorell.github.io/DescToolsX/reference/mutInf.md),
+[`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md),
+[`uncertCoef()`](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md),
+[`yule`](https://andrisignorell.github.io/DescToolsX/reference/yule.md)
 
 ## Examples
 

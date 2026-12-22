@@ -36,7 +36,7 @@ plot(x, main = x$meta$main, which = 1, ...)
 
 ## See also
 
-[`desc.Date()`](Desc.Date.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
 [`pharos::plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.html)
 
 ## Examples

@@ -36,7 +36,7 @@ pearsonCor(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - scoresType:
 
@@ -82,10 +82,14 @@ standards.
 [lumen::fisherZ](https://andrisignorell.github.io/lumen/reference/fisherZ.html),
 [lumen::fisherZInv](https://andrisignorell.github.io/lumen/reference/fisherZ.html)
 
-Other assoc.continuous: [`findCor()`](findCor.md),
-[`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),
-[`partialCor()`](partialCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
+Other assoc.continuous:
+[`findCor()`](https://andrisignorell.github.io/DescToolsX/reference/findCor.md),
+[`hoeffdingD()`](https://andrisignorell.github.io/DescToolsX/reference/hoeffdingD.md),
+[`keepSig()`](https://andrisignorell.github.io/DescToolsX/reference/keepSig.md),
+[`partialCor()`](https://andrisignorell.github.io/DescToolsX/reference/partialCor.md),
+[`polychorCor()`](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md),
+[`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md),
+[`winsorCor()`](https://andrisignorell.github.io/DescToolsX/reference/winsorCor.md)
 
 ## Examples
 

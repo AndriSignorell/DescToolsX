@@ -94,8 +94,11 @@ transformations. *Journal of Forecasting*, **12**, 37–48.
 
 ## See also
 
-Other transform: [`boxCox()`](boxCox.md), [`logSt()`](logSt.md),
-[`scaleX()`](scaleX.md), [`yeoJohnson()`](yeoJohnson.md)
+Other transform:
+[`boxCox()`](https://andrisignorell.github.io/DescToolsX/reference/boxCox.md),
+[`logSt()`](https://andrisignorell.github.io/DescToolsX/reference/logSt.md),
+[`scaleX()`](https://andrisignorell.github.io/DescToolsX/reference/scaleX.md),
+[`yeoJohnson()`](https://andrisignorell.github.io/DescToolsX/reference/yeoJohnson.md)
 
 ## Examples
 

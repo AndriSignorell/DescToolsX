@@ -44,11 +44,17 @@ The mean squared error is defined as: \$\$ \frac{1}{n} \sum (ref - x)^2
 
 [`mean()`](https://rdrr.io/r/base/mean.html)
 
-Other model.metrics: [`auc()`](auc.md),
-[`averagePrecision()`](averagePrecision.md),
-[`brierScore()`](brierScore.md), [`logLoss()`](logLoss.md),
-[`mae()`](mae.md), [`mape()`](mape.md), [`nmae()`](nmae.md),
-[`nmse()`](nmse.md), [`rmse()`](rmse.md), [`smape()`](smape.md)
+Other model.metrics:
+[`auc()`](https://andrisignorell.github.io/DescToolsX/reference/auc.md),
+[`averagePrecision()`](https://andrisignorell.github.io/DescToolsX/reference/averagePrecision.md),
+[`brierScore()`](https://andrisignorell.github.io/DescToolsX/reference/brierScore.md),
+[`logLoss()`](https://andrisignorell.github.io/DescToolsX/reference/logLoss.md),
+[`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md),
+[`mape()`](https://andrisignorell.github.io/DescToolsX/reference/mape.md),
+[`nmae()`](https://andrisignorell.github.io/DescToolsX/reference/nmae.md),
+[`nmse()`](https://andrisignorell.github.io/DescToolsX/reference/nmse.md),
+[`rmse()`](https://andrisignorell.github.io/DescToolsX/reference/rmse.md),
+[`smape()`](https://andrisignorell.github.io/DescToolsX/reference/smape.md)
 
 ## Examples
 

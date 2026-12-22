@@ -27,7 +27,8 @@ plot(x, main = x$meta$main, which = 1, ...)
 
   character string controlling the amount of printed output, one of
   `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
-  level given to [`desc()`](Desc.md).
+  level given to
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md).
 
 - ...:
 
@@ -165,10 +166,14 @@ heteroscedasticity and random coefficient variation. *Econometrica*, 47,
 
 ## See also
 
-[`desc()`](Desc.md) for the generic entry point,
-[`desc.nq()`](desc.nq.md) for numeric ~ categorical,
-[`desc.qn()`](desc.qn.md) for categorical ~ numeric,
-[`desc.qq()`](desc.qq.md) for categorical ~ categorical,
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+for the generic entry point,
+[`desc.nq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md)
+for numeric ~ categorical,
+[`desc.qn()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md)
+for categorical ~ numeric,
+[`desc.qq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md)
+for categorical ~ categorical,
 [`lumen::corCI()`](https://andrisignorell.github.io/lumen/reference/corCI.html),
 [`lumen::breuschPaganTest()`](https://andrisignorell.github.io/lumen/reference/breuschPaganTest.html),
 [`stats::lm()`](https://rdrr.io/r/stats/lm.html),
@@ -180,11 +185,16 @@ Plot functions:
 [`pharos::plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.html),
 [`pharos::plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.html)
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.factor()`](Desc.factor.md), [`desc.nq`](desc.nq.md),
-[`desc.numeric()`](desc.numeric.md), [`desc.qn`](desc.qn.md),
-[`desc.qq`](desc.qq.md), [`desc.table()`](desc.table.md),
-[`desc.ts()`](desc.ts.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md),
+[`desc.nq`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md),
+[`desc.qn`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.qq`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+[`desc.ts()`](https://andrisignorell.github.io/DescToolsX/reference/desc.ts.md)
 
 ## Examples
 

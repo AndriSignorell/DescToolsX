@@ -1,8 +1,9 @@
 # Print method for `"Desc.Date"` objects
 
 Prints a structured summary of a `"Desc.Date"` object as created by
-[`desc()`](Desc.md). The output includes core time-axis statistics such
-as range, span, coverage and fundamental quantiles.
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md).
+The output includes core time-axis statistics such as range, span,
+coverage and fundamental quantiles.
 
 ## Usage
 
@@ -20,7 +21,9 @@ print(x, output = NULL, ...)
 - output:
 
   character string controlling the amount of printed output. If `NULL`
-  (default), the level given to [`desc()`](Desc.md) is used.
+  (default), the level given to
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+  is used.
 
   `"reduced"`
 
@@ -57,7 +60,8 @@ magnitude and direction of deviation from expectation but do not
 represent separate hypothesis tests.
 
 Weekday and month distributions are compared to their expected
-probabilities as defined in [`desc()`](Desc.md).
+probabilities as defined in
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md).
 
 Standardized residuals are computed as \$\$(Observed - Expected) /
 sqrt(Expected)\$\$. Larger absolute values indicate stronger deviations

@@ -64,7 +64,8 @@ basket without any expenditure.
 
 All vectors are matched by position: element `i` of `p0`, `p1`, `q0` and
 `q1` must refer to the same item. For panels in long format, with items
-entering and leaving over time, see [`chainedIndex()`](chainedIndex.md).
+entering and leaving over time, see
+[`chainedIndex()`](https://andrisignorell.github.io/DescToolsX/reference/chainedIndex.md).
 
 Writing \\r_i = p\_{i1}/p\_{i0}\\ for the price relatives and \\s\_{it}
 = p\_{it} q\_{it} / \sum_j p\_{jt} q\_{jt}\\ for the expenditure shares,
@@ -159,10 +160,11 @@ Index Manual: Theory and Practice*. International Labour Office, Geneva.
 
 ## See also
 
-[`chainedIndex()`](chainedIndex.md) for chained indices over several
-periods
+[`chainedIndex()`](https://andrisignorell.github.io/DescToolsX/reference/chainedIndex.md)
+for chained indices over several periods
 
-Other index.price: [`chainedIndex()`](chainedIndex.md)
+Other index.price:
+[`chainedIndex()`](https://andrisignorell.github.io/DescToolsX/reference/chainedIndex.md)
 
 ## Examples
 

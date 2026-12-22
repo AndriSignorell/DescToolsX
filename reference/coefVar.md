@@ -64,7 +64,7 @@ coefVarCI(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - method:
 
@@ -182,11 +182,18 @@ in Statistics Theory and Methods*, Volume 36, No. 12, pp 2187-2206.
 
 ## See also
 
-[`meanX()`](meanX.md), [`sdX()`](varX.md), (both supporting weights)
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`sdX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md),
+(both supporting weights)
 
-Other dispersion: [`iqrX()`](iqrX.md), [`madX()`](madX.md),
-[`meanAbsDev()`](meanAbsDev.md), [`meanSE()`](meanSE.md),
-[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
+Other dispersion:
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
+[`scv()`](https://andrisignorell.github.io/DescToolsX/reference/scv.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
 ## Examples
 

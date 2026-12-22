@@ -54,12 +54,13 @@ desc(
   character string controlling the amount of printed output, one of
   `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
   option `output` (see
-  [`setDescToolsXOption()`](setDescToolsXOption.md)), and `"default"` if
-  that is not set. Everything is computed in any case, so the level can
-  also be chosen when printing: `print(x, output = "extended")`. The
-  levels differ for dates, tables and the variable pairs numeric ~
-  numeric, categorical ~ numeric and categorical ~ categorical; the
-  other descriptions accept the argument but have a single level.
+  [`setDescToolsXOption()`](https://andrisignorell.github.io/DescToolsX/reference/setDescToolsXOption.md)),
+  and `"default"` if that is not set. Everything is computed in any
+  case, so the level can also be chosen when printing:
+  `print(x, output = "extended")`. The levels differ for dates, tables
+  and the variable pairs numeric ~ numeric, categorical ~ numeric and
+  categorical ~ categorical; the other descriptions accept the argument
+  but have a single level.
 
 - plotit:
 
@@ -110,13 +111,19 @@ used directly.
 [`base::summary()`](https://rdrr.io/r/base/summary.html),
 [`base::plot()`](https://rdrr.io/r/base/plot.html)
 
-Other Statistical summary functions: [`abstract()`](abstract.md)
+Other Statistical summary functions:
+[`abstract()`](https://andrisignorell.github.io/DescToolsX/reference/abstract.md)
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.factor()`](Desc.factor.md), [`desc.nn`](Desc.nn.md),
-[`desc.nq`](desc.nq.md), [`desc.qn`](desc.qn.md),
-[`desc.qq`](desc.qq.md), [`desc.table()`](desc.table.md),
-[`desc.ts()`](desc.ts.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md),
+[`desc.nn`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.nq`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.qn`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.qq`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+[`desc.ts()`](https://andrisignorell.github.io/DescToolsX/reference/desc.ts.md)
 
 ## Examples
 

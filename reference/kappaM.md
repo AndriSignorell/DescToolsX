@@ -31,7 +31,7 @@ kappaM(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - estimator:
 
@@ -101,7 +101,7 @@ interval is preferable when the assumption is doubtful.
 Kappa lies in \\\[-1, 1\]\\, so the interval is restricted to that range
 and the open side of a one-sided interval is reported at the boundary
 rather than at \\\pm\infty\\. See
-[`ConfidenceIntervals()`](ConfidenceIntervals.md).
+[`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 ## Note
 
@@ -129,11 +129,15 @@ nominal scale coding. *Public Opinion Quarterly*, *19*(3), 321-325.
 
 ## See also
 
-Other assoc.agreement: [`ccc()`](ccc.md),
-[`cohenKappa()`](cohenKappa.md), [`cronbachAlpha()`](cronbachAlpha.md),
-[`icc()`](icc.md), [`krippAlpha()`](krippAlpha.md),
-[`pabak()`](pabak.md), [`percAgreement()`](percAgreement.md),
-[`randolphKappa()`](randolphKappa.md)
+Other assoc.agreement:
+[`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md),
+[`cohenKappa()`](https://andrisignorell.github.io/DescToolsX/reference/cohenKappa.md),
+[`cronbachAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md),
+[`icc()`](https://andrisignorell.github.io/DescToolsX/reference/icc.md),
+[`krippAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/krippAlpha.md),
+[`pabak()`](https://andrisignorell.github.io/DescToolsX/reference/pabak.md),
+[`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md),
+[`randolphKappa()`](https://andrisignorell.github.io/DescToolsX/reference/randolphKappa.md)
 
 ## Examples
 

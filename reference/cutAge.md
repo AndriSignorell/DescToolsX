@@ -71,7 +71,9 @@ Values which fall outside the range of breaks are coded as `NA`, as are
 [`cut()`](https://rdrr.io/r/base/cut.html),
 [`seq()`](https://rdrr.io/r/base/seq.html)
 
-Other cut: [`cut.integer()`](cut.integer.md), [`cutQ()`](cutQ.md)
+Other cut:
+[`cut.integer()`](https://andrisignorell.github.io/DescToolsX/reference/cut.integer.md),
+[`cutQ()`](https://andrisignorell.github.io/DescToolsX/reference/cutQ.md)
 
 ## Examples
 

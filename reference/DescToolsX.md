@@ -11,11 +11,13 @@ strong emphasis on naming consistency, predictability, and avoidance of
 name clashes with base R and other packages.
 
 Statistical summary functions that would otherwise mask base R functions
-are suffixed with `X` (e.g. [`meanX()`](meanX.md), [`sdX()`](varX.md),
-[`medianX()`](medianX.md)). So functions ending in X are extended
-versions (typically supporting weights or implementing confidence
-intervals) provided by DescToolsX and are designed to coexist with base
-R functions without masking them.
+are suffixed with `X` (e.g.
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`sdX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md)).
+So functions ending in X are extended versions (typically supporting
+weights or implementing confidence intervals) provided by DescToolsX and
+are designed to coexist with base R functions without masking them.
 
 DescToolsX follows a strict and consistent naming scheme to ensure
 predictability and to avoid name clashes with base R and other packages.
@@ -34,14 +36,14 @@ consistency, usability, and performance across the entire package.
 Following section explain further principles valid throughout
 **DescToolsX**:
 
-|                                                     |                      |
-|-----------------------------------------------------|----------------------|
-| ` `[Formulas](Formulas.md)                          | Handling formulas    |
-| ` `[Association](Association.md)` `                 | Association          |
-| ` `[Agreement](Agreement.md)` `                     | Interrater agreement |
-| ` `[ConfidenceIntervals](ConfidenceIntervals.md)` ` | Confidence intervals |
-| ` `[Association](Association.md)` `                 | Measures             |
-| ` `[Association](Association.md)` `                 | Plots                |
+|  |  |
+|----|----|
+| ` `[Formulas](https://andrisignorell.github.io/DescToolsX/reference/Formulas.md) | Handling formulas |
+| ` `[Association](https://andrisignorell.github.io/DescToolsX/reference/Association.md)` ` | Association |
+| ` `[Agreement](https://andrisignorell.github.io/DescToolsX/reference/Agreement.md)` ` | Interrater agreement |
+| ` `[ConfidenceIntervals](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md)` ` | Confidence intervals |
+| ` `[Association](https://andrisignorell.github.io/DescToolsX/reference/Association.md)` ` | Measures |
+| ` `[Association](https://andrisignorell.github.io/DescToolsX/reference/Association.md)` ` | Plots |
 
 ## Function names
 
@@ -53,10 +55,16 @@ Statistical functions that would otherwise mask base R functions are
 suffixed with `X`. This explicitly signals an extended or modified
 implementation.
 
-Examples: [`meanX()`](meanX.md), [`medianX()`](medianX.md),
-[`sdX()`](varX.md), [`madX()`](madX.md), [`iqrX()`](iqrX.md),
-[`varX()`](varX.md), [`quantileX()`](quantileX.md), [`skew()`](skew.md),
-[`kurt()`](kurt.md)
+Examples:
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`sdX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md),
+[`quantileX()`](https://andrisignorell.github.io/DescToolsX/reference/quantileX.md),
+[`skew()`](https://andrisignorell.github.io/DescToolsX/reference/skew.md),
+[`kurt()`](https://andrisignorell.github.io/DescToolsX/reference/kurt.md)
 
 ## Confidence interval functions
 

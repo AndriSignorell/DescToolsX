@@ -45,7 +45,7 @@ chainedIndex(
 - estimator:
 
   the index formula used for the links, see
-  [`priceIndex()`](priceIndex.md).
+  [`priceIndex()`](https://andrisignorell.github.io/DescToolsX/reference/priceIndex.md).
 
 - base:
 
@@ -106,10 +106,11 @@ Index Manual: Theory and Practice*. International Labour Office, Geneva.
 
 ## See also
 
-[`priceIndex()`](priceIndex.md) for the bilateral indices and their
-formulas
+[`priceIndex()`](https://andrisignorell.github.io/DescToolsX/reference/priceIndex.md)
+for the bilateral indices and their formulas
 
-Other index.price: [`priceIndex()`](priceIndex.md)
+Other index.price:
+[`priceIndex()`](https://andrisignorell.github.io/DescToolsX/reference/priceIndex.md)
 
 ## Examples
 

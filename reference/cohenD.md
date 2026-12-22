@@ -36,7 +36,7 @@ cohenD(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - correct:
 
@@ -139,13 +139,19 @@ Methods*, 10, 317-328.
 
 ## See also
 
-[`glassDelta()`](glassDelta.md), [`cliffDelta()`](cliffDelta.md),
-[`meanX()`](meanX.md), [`varX()`](varX.md)
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+[`cliffDelta()`](https://andrisignorell.github.io/DescToolsX/reference/cliffDelta.md),
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
-Other effect.size: [`cliffDelta()`](cliffDelta.md),
-[`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
-[`relRisk()`](relRisk.md), [`smd()`](smd.md)
+Other effect.size:
+[`cliffDelta()`](https://andrisignorell.github.io/DescToolsX/reference/cliffDelta.md),
+[`cohenH()`](https://andrisignorell.github.io/DescToolsX/reference/cohenH.md),
+[`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md),
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+[`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md),
+[`smd()`](https://andrisignorell.github.io/DescToolsX/reference/smd.md)
 
 ## Examples
 

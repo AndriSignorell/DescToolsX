@@ -43,11 +43,11 @@ function, are left untouched.
 
 The following aliases are created:
 
-|           |                               |
-|-----------|-------------------------------|
-| **Alias** | **Function**                  |
-| `or`      | [`oddsRatio()`](oddsRatio.md) |
-| `rr`      | [`relRisk()`](relRisk.md)     |
+|  |  |
+|----|----|
+| **Alias** | **Function** |
+| `or` | [`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md) |
+| `rr` | [`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md) |
 
 Aliases are plain function objects assigned with
 [`assign()`](https://rdrr.io/r/base/assign.html); they are
@@ -60,8 +60,9 @@ clobbered by accident.
 
 ## See also
 
-`detachAliases()`, [`oddsRatio()`](oddsRatio.md),
-[`relRisk()`](relRisk.md)
+`detachAliases()`,
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+[`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md)
 
 ## Examples
 

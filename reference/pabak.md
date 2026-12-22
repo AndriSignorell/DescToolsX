@@ -37,7 +37,7 @@ pabak(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - ...:
 
@@ -138,11 +138,15 @@ Epidemiology*, *53*(5), 499-503.
 
 ## See also
 
-Other assoc.agreement: [`ccc()`](ccc.md),
-[`cohenKappa()`](cohenKappa.md), [`cronbachAlpha()`](cronbachAlpha.md),
-[`icc()`](icc.md), [`kappaM()`](kappaM.md),
-[`krippAlpha()`](krippAlpha.md), [`percAgreement()`](percAgreement.md),
-[`randolphKappa()`](randolphKappa.md)
+Other assoc.agreement:
+[`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md),
+[`cohenKappa()`](https://andrisignorell.github.io/DescToolsX/reference/cohenKappa.md),
+[`cronbachAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md),
+[`icc()`](https://andrisignorell.github.io/DescToolsX/reference/icc.md),
+[`kappaM()`](https://andrisignorell.github.io/DescToolsX/reference/kappaM.md),
+[`krippAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/krippAlpha.md),
+[`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md),
+[`randolphKappa()`](https://andrisignorell.github.io/DescToolsX/reference/randolphKappa.md)
 
 ## Examples
 

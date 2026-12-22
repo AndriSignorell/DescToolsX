@@ -207,13 +207,17 @@ is absent, `"local"` is used as default.
 [`strptime()`](https://rdrr.io/r/base/strptime.html),
 [`DateTimeClasses()`](https://rdrr.io/r/base/DateTimeClasses.html),
 [`as.POSIXlt()`](https://rdrr.io/r/base/as.POSIXlt.html),
-[`countWorkDays()`](countWorkDays.md)
+[`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md)
 
-Other date.time: [`addMonths()`](AddMonths.md),
-[`countWorkDays()`](countWorkDays.md),
-[`date-time-predicates`](date-time-predicates.md),
-[`episodes()`](episodes.md), [`generation()`](generation.md),
-[`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
+Other date.time:
+[`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md),
+[`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md),
+[`date-time-predicates`](https://andrisignorell.github.io/DescToolsX/reference/date-time-predicates.md),
+[`episodes()`](https://andrisignorell.github.io/DescToolsX/reference/episodes.md),
+[`gapTimes()`](https://andrisignorell.github.io/DescToolsX/reference/gapTimes.md),
+[`generation()`](https://andrisignorell.github.io/DescToolsX/reference/generation.md),
+[`time-conversions`](https://andrisignorell.github.io/DescToolsX/reference/time-conversions.md),
+[`zodiac()`](https://andrisignorell.github.io/DescToolsX/reference/zodiac.md)
 
 ## Examples
 
@@ -249,13 +253,13 @@ month(x, fmt = "mmm", lang = "local")
 #> 12 Levels: January < February < March < April < May < June < ... < December
 
 week(x)
-#> [1] 51
+#> [1] 52
 week(x, method = "us")
-#> [1] 50
+#> [1] 51
 
 # day is both readable and writable
 day(x)
-#> [1] 16
+#> [1] 22
 day(x) <- 20
 x
 #> [1] "2026-12-20"
@@ -286,8 +290,8 @@ isLeapYear(2000L)
 
 # month names for a weekly time sequence
 month(seq(Sys.Date(), Sys.Date() + 150, by = "weeks"), fmt = "mm")
-#>  [1] Dec Dec Dec Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Mar Apr Apr Apr
-#> [20] Apr May May
+#>  [1] Dec Dec Jan Jan Jan Jan Feb Feb Feb Feb Mar Mar Mar Mar Mar Apr Apr Apr Apr
+#> [20] May May May
 #> 12 Levels: Jan < Feb < Mar < Apr < May < Jun < Jul < Aug < Sep < ... < Dec
 
 # last day of month for several dates

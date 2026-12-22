@@ -93,7 +93,8 @@ x[i, j, ..., drop = FALSE]
 - smd:
 
   logical, should a column with the absolute standardized mean
-  differences between the groups be added, see [`smd()`](smd.md)?
+  differences between the groups be added, see
+  [`smd()`](https://andrisignorell.github.io/DescToolsX/reference/smd.md)?
   Missing values are removed. Defaults to `FALSE`. Without groups it has
   no effect.
 
@@ -198,8 +199,11 @@ and alignment are freely selectable in the Word table.
 
 [`bedrock::appendX()`](https://andrisignorell.github.io/pharos/reference/appendX.html)
 
-Other frequency: [`expFreq()`](expFreq.md), [`freq()`](freq.md),
-[`freq2D()`](freq2D.md), [`percTable()`](percTable.md)
+Other frequency:
+[`expFreq()`](https://andrisignorell.github.io/DescToolsX/reference/expFreq.md),
+[`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md),
+[`freq2D()`](https://andrisignorell.github.io/DescToolsX/reference/freq2D.md),
+[`percTable()`](https://andrisignorell.github.io/DescToolsX/reference/percTable.md)
 
 ## Examples
 

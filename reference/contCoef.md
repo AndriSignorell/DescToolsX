@@ -2,7 +2,7 @@
 
 Computes Pearson's contingency coefficient for a contingency table. If
 `x` and `y` are supplied, the table is constructed first; see
-[`Association()`](Association.md).
+[`Association()`](https://andrisignorell.github.io/DescToolsX/reference/Association.md).
 
 ## Usage
 
@@ -37,7 +37,7 @@ contCoef(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - correct:
 
@@ -47,10 +47,10 @@ contCoef(
 - ...:
 
   further arguments. Named arguments known to
-  [`normalizeToConfusion()`](normalizeToConfusion.md) or
-  [`table()`](https://rdrr.io/r/base/table.html) are used to build the
-  table; `R` and `type` configure the bootstrap and are described under
-  Details. Anything else is an error rather than a silent no-op.
+  [`normalizeToConfusion()`](https://andrisignorell.github.io/DescToolsX/reference/normalizeToConfusion.md)
+  or [`table()`](https://rdrr.io/r/base/table.html) are used to build
+  the table; `R` and `type` configure the bootstrap and are described
+  under Details. Anything else is an error rather than a silent no-op.
 
 ## Value
 
@@ -97,11 +97,12 @@ choice for tables with a clearly non-zero association and a reasonable
 number of observations.
 
 Confidence intervals are restricted to the attainable range. Measures
-such as [cramerV](cramerV.md) may be preferable when inference is
-central.
+such as
+[cramerV](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md)
+may be preferable when inference is central.
 
 For further information see
-[`ConfidenceIntervals()`](ConfidenceIntervals.md).
+[`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 ## References
 
@@ -116,11 +117,15 @@ Chapman & Hall, chapter 14.
 
 [bedrock::pairApply](https://andrisignorell.github.io/pharos/reference/pairApply.html)
 
-Other assoc.nominal: [`cramerV()`](cramerV.md),
-[`gkLambda()`](gkLambda.md), [`gkTau()`](gkTau.md),
-[`mutInf()`](mutInf.md), [`phiCoef()`](phiCoef.md),
-[`tschuprowT()`](tschuprowT.md), [`uncertCoef()`](uncertCoef.md),
-[`yule`](yule.md)
+Other assoc.nominal:
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+[`gkLambda()`](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md),
+[`gkTau()`](https://andrisignorell.github.io/DescToolsX/reference/gkTau.md),
+[`mutInf()`](https://andrisignorell.github.io/DescToolsX/reference/mutInf.md),
+[`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md),
+[`tschuprowT()`](https://andrisignorell.github.io/DescToolsX/reference/tschuprowT.md),
+[`uncertCoef()`](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md),
+[`yule`](https://andrisignorell.github.io/DescToolsX/reference/yule.md)
 
 ## Examples
 

@@ -48,11 +48,15 @@ non-work day; duplicated holiday dates are counted once.
 
 ## See also
 
-Other date.time: [`addMonths()`](AddMonths.md),
-[`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
-[`generation()`](generation.md),
-[`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
+Other date.time:
+[`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md),
+[`date-time-predicates`](https://andrisignorell.github.io/DescToolsX/reference/date-time-predicates.md),
+[`date_functions`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+[`episodes()`](https://andrisignorell.github.io/DescToolsX/reference/episodes.md),
+[`gapTimes()`](https://andrisignorell.github.io/DescToolsX/reference/gapTimes.md),
+[`generation()`](https://andrisignorell.github.io/DescToolsX/reference/generation.md),
+[`time-conversions`](https://andrisignorell.github.io/DescToolsX/reference/time-conversions.md),
+[`zodiac()`](https://andrisignorell.github.io/DescToolsX/reference/zodiac.md)
 
 ## Examples
 

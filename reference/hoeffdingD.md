@@ -174,12 +174,17 @@ statistics. *Annals of Statistics* **20**, 655-674.
 
 ## See also
 
-[`spearmanCor()`](spearmanCor.md), [`kendallTauB()`](ordAssocs.md)
+[`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md),
+[`kendallTauB()`](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md)
 
-Other assoc.continuous: [`findCor()`](findCor.md),
-[`keepSig()`](keepSig.md), [`partialCor()`](partialCor.md),
-[`pearsonCor()`](pearsonCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
+Other assoc.continuous:
+[`findCor()`](https://andrisignorell.github.io/DescToolsX/reference/findCor.md),
+[`keepSig()`](https://andrisignorell.github.io/DescToolsX/reference/keepSig.md),
+[`partialCor()`](https://andrisignorell.github.io/DescToolsX/reference/partialCor.md),
+[`pearsonCor()`](https://andrisignorell.github.io/DescToolsX/reference/pearsonCor.md),
+[`polychorCor()`](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md),
+[`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md),
+[`winsorCor()`](https://andrisignorell.github.io/DescToolsX/reference/winsorCor.md)
 
 ## Examples
 

@@ -1,8 +1,8 @@
 # (Weighted) Median Value
 
 Compute the sample median. The function basically wraps the function
-[`quantileX()`](quantileX.md), which offers the option to define
-weights.  
+[`quantileX()`](https://andrisignorell.github.io/DescToolsX/reference/quantileX.md),
+which offers the option to define weights.  
 For grouped data the median can be estimated by linear interpolation
 within the class containing the median, which is implemented in the
 interface for `Freq`-objects.
@@ -50,9 +50,10 @@ medianX(x, breaks, ...)
 - breaks:
 
   breaks for calculating the median for classified data as composed by
-  [`freq()`](freq.md); strictly increasing, one more than there are
-  classes. If the median falls into an open-ended class (`-Inf` or `Inf`
-  as a bound), `NA` is returned with a warning.
+  [`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md);
+  strictly increasing, one more than there are classes. If the median
+  falls into an open-ended class (`-Inf` or `Inf` as a bound), `NA` is
+  returned with a warning.
 
 ## Value
 
@@ -100,10 +101,14 @@ quantiles,
 [StackOverflow discussion on
 median](https://stackoverflow.com/questions/7925102/idiomatic-method-of-finding-the-median-of-an-ordinal)
 
-Other location: [`gmean()`](gmean.md), [`hmean()`](hmean.md),
-[`hodgesLehmann()`](hodgesLehmann.md), [`huberM()`](huberM.md),
-[`meanX()`](meanX.md), [`modeX()`](modeX.md),
-[`tukeyBiweight()`](tukeyBiweight.md)
+Other location:
+[`gmean()`](https://andrisignorell.github.io/DescToolsX/reference/gmean.md),
+[`hmean()`](https://andrisignorell.github.io/DescToolsX/reference/hmean.md),
+[`hodgesLehmann()`](https://andrisignorell.github.io/DescToolsX/reference/hodgesLehmann.md),
+[`huberM()`](https://andrisignorell.github.io/DescToolsX/reference/huberM.md),
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`modeX()`](https://andrisignorell.github.io/DescToolsX/reference/modeX.md),
+[`tukeyBiweight()`](https://andrisignorell.github.io/DescToolsX/reference/tukeyBiweight.md)
 
 ## Examples
 

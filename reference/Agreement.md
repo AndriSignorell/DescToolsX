@@ -23,8 +23,9 @@ All agreement measures in this package share a common interface.
   character string specifying the side of the confidence interval, one
   of `"two.sided"` (default), `"left"` or `"right"`. It names the side
   on which the *finite* bound lies, not the direction of an alternative
-  hypothesis - see [ConfidenceIntervals](ConfidenceIntervals.md) for the
-  full definition and for the difference to DescTools.
+  hypothesis - see
+  [ConfidenceIntervals](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md)
+  for the full definition and for the difference to DescTools.
 
 - method:
 
@@ -83,7 +84,8 @@ For ordinal data, weighted approaches are available.
 Most functions support confidence intervals via `conf.level`. If
 `conf.level = NA`, no interval is computed. One-sided intervals can be
 requested via `sides`, which names the side carrying the finite bound;
-see [ConfidenceIntervals](ConfidenceIntervals.md).
+see
+[ConfidenceIntervals](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 Inference methods may include classical large-sample approaches or
 bootstrap methods ("boot"). Specific measures may provide additional
@@ -103,18 +105,18 @@ Some agreement measures define additional parameters such as:
 
 Following agreement measures are implemented in **DescToolsX**:
 
-|                                      |                               |
-|--------------------------------------|-------------------------------|
-| ` `**function**                      | **description**               |
-| ` `[cohenKappa](cohenKappa.md)       | Cohen's Kappa                 |
-| ` ``scottsPi`                        | Scott's Pi                    |
-| ` ``gwetAC1`                         | Gwet's AC1 / AC2              |
-| ` `[cronbachAlpha](cronbachAlpha.md) | Cronbach's Alpha              |
-| ` `[kappaM](kappaM.md)               | Fleiss' and Light's Kappa     |
-| ` `[krippAlpha](krippAlpha.md)       | Krippendorff's Alpha          |
-| ` `[kendallW](kendallW.md)           | Kendall's W                   |
-| ` `[icc](icc.md)                     | Intraclass Correlation (ICC)  |
-| ` `[ccc](ccc.md)                     | Lin's Concordance Correlation |
+|  |  |
+|----|----|
+| ` `**function** | **description** |
+| ` `[cohenKappa](https://andrisignorell.github.io/DescToolsX/reference/cohenKappa.md) | Cohen's Kappa |
+| ` ``scottsPi` | Scott's Pi |
+| ` ``gwetAC1` | Gwet's AC1 / AC2 |
+| ` `[cronbachAlpha](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md) | Cronbach's Alpha |
+| ` `[kappaM](https://andrisignorell.github.io/DescToolsX/reference/kappaM.md) | Fleiss' and Light's Kappa |
+| ` `[krippAlpha](https://andrisignorell.github.io/DescToolsX/reference/krippAlpha.md) | Krippendorff's Alpha |
+| ` `[kendallW](https://andrisignorell.github.io/DescToolsX/reference/kendallW.md) | Kendall's W |
+| ` `[icc](https://andrisignorell.github.io/DescToolsX/reference/icc.md) | Intraclass Correlation (ICC) |
+| ` `[ccc](https://andrisignorell.github.io/DescToolsX/reference/ccc.md) | Lin's Concordance Correlation |
 
 ## References
 

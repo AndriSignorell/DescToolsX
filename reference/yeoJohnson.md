@@ -69,9 +69,11 @@ transformations to improve normality or symmetry. *Biometrika*,
 
 ## See also
 
-Other transform: [`boxCox()`](boxCox.md),
-[`boxCoxLambda()`](boxCoxLambda.md), [`logSt()`](logSt.md),
-[`scaleX()`](scaleX.md)
+Other transform:
+[`boxCox()`](https://andrisignorell.github.io/DescToolsX/reference/boxCox.md),
+[`boxCoxLambda()`](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md),
+[`logSt()`](https://andrisignorell.github.io/DescToolsX/reference/logSt.md),
+[`scaleX()`](https://andrisignorell.github.io/DescToolsX/reference/scaleX.md)
 
 ## Examples
 

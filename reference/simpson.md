@@ -106,8 +106,9 @@ https://doi.org/10.2307/270810
 
 ## See also
 
-Other diversity.concentration: [`entropy()`](entropy.md),
-[`herfindahl()`](herfindahl.md)
+Other diversity.concentration:
+[`entropy()`](https://andrisignorell.github.io/DescToolsX/reference/entropy.md),
+[`herfindahl()`](https://andrisignorell.github.io/DescToolsX/reference/herfindahl.md)
 
 ## Examples
 

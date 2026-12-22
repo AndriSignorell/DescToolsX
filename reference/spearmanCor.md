@@ -37,7 +37,7 @@ spearmanCor(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - na.rm:
 
@@ -86,12 +86,16 @@ Wiley
 
 ## See also
 
-[`Association()`](Association.md)
+[`Association()`](https://andrisignorell.github.io/DescToolsX/reference/Association.md)
 
-Other assoc.continuous: [`findCor()`](findCor.md),
-[`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),
-[`partialCor()`](partialCor.md), [`pearsonCor()`](pearsonCor.md),
-[`polychorCor()`](polychorCor.md), [`winsorCor()`](winsorCor.md)
+Other assoc.continuous:
+[`findCor()`](https://andrisignorell.github.io/DescToolsX/reference/findCor.md),
+[`hoeffdingD()`](https://andrisignorell.github.io/DescToolsX/reference/hoeffdingD.md),
+[`keepSig()`](https://andrisignorell.github.io/DescToolsX/reference/keepSig.md),
+[`partialCor()`](https://andrisignorell.github.io/DescToolsX/reference/partialCor.md),
+[`pearsonCor()`](https://andrisignorell.github.io/DescToolsX/reference/pearsonCor.md),
+[`polychorCor()`](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md),
+[`winsorCor()`](https://andrisignorell.github.io/DescToolsX/reference/winsorCor.md)
 
 ## Examples
 

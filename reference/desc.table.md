@@ -74,8 +74,11 @@ print(x, output = NULL, printHeader = TRUE, ...)
   character string controlling the amount of printed output, one of
   `"default"`, `"reduced"` or `"extended"`. `NULL` (default) falls back
   to the level stored in the object when printing, and to the option
-  `output` (see [`setDescToolsXOption()`](setDescToolsXOption.md)) in
-  [`desc()`](Desc.md). See Details for what each level produces.
+  `output` (see
+  [`setDescToolsXOption()`](https://andrisignorell.github.io/DescToolsX/reference/setDescToolsXOption.md))
+  in
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md).
+  See Details for what each level produces.
 
 - plotit:
 
@@ -165,23 +168,32 @@ among others.
 
 ## See also
 
-[`desc()`](Desc.md) for the generic function and formula interface,
-[`desc.qq()`](desc.qq.md) for categorical ~ categorical via the formula
-interface, [`desc.numeric()`](desc.numeric.md) for univariate numeric
-descriptions, [`desc.factor()`](Desc.factor.md) for univariate factor
-descriptions,
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+for the generic function and formula interface,
+[`desc.qq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md)
+for categorical ~ categorical via the formula interface,
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md)
+for univariate numeric descriptions,
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md)
+for univariate factor descriptions,
 [`stats::chisq.test()`](https://rdrr.io/r/stats/chisq.test.html),
 [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html),
-[`cramerV()`](cramerV.md), [`oddsRatio()`](oddsRatio.md)
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md)
 
 Plot method:
 [`pharos::plot.Desc.table()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.table.html)
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.factor()`](Desc.factor.md), [`desc.nn`](Desc.nn.md),
-[`desc.nq`](desc.nq.md), [`desc.numeric()`](desc.numeric.md),
-[`desc.qn`](desc.qn.md), [`desc.qq`](desc.qq.md),
-[`desc.ts()`](desc.ts.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md),
+[`desc.nn`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.nq`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md),
+[`desc.qn`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.qq`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
+[`desc.ts()`](https://andrisignorell.github.io/DescToolsX/reference/desc.ts.md)
 
 ## Examples
 

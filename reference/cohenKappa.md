@@ -38,7 +38,7 @@ cohenKappa(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - weighting:
 
@@ -99,7 +99,7 @@ an interval bounded below, with the upper limit fixed at 1, and
 `"right"` one bounded above, with the lower limit fixed at -1. Kappa is
 a bounded parameter, so the open side is reported at the range boundary
 rather than as \\\pm\infty\\ (design_rules.md 4.1), matching
-[`ccc()`](ccc.md).
+[`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md).
 
 ## Note
 
@@ -126,11 +126,15 @@ Technology*, *11*(3), 101–109.
 
 [`bedrock::pairApply()`](https://andrisignorell.github.io/pharos/reference/pairApply.html)
 
-Other assoc.agreement: [`ccc()`](ccc.md),
-[`cronbachAlpha()`](cronbachAlpha.md), [`icc()`](icc.md),
-[`kappaM()`](kappaM.md), [`krippAlpha()`](krippAlpha.md),
-[`pabak()`](pabak.md), [`percAgreement()`](percAgreement.md),
-[`randolphKappa()`](randolphKappa.md)
+Other assoc.agreement:
+[`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md),
+[`cronbachAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md),
+[`icc()`](https://andrisignorell.github.io/DescToolsX/reference/icc.md),
+[`kappaM()`](https://andrisignorell.github.io/DescToolsX/reference/kappaM.md),
+[`krippAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/krippAlpha.md),
+[`pabak()`](https://andrisignorell.github.io/DescToolsX/reference/pabak.md),
+[`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md),
+[`randolphKappa()`](https://andrisignorell.github.io/DescToolsX/reference/randolphKappa.md)
 
 ## Examples
 

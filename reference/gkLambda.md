@@ -42,7 +42,8 @@ gkLambda(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See details
-  in [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  in
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - direction:
 
@@ -53,8 +54,8 @@ gkLambda(
 - ...:
 
   further arguments, passed on to
-  [`normalizeToConfusion()`](normalizeToConfusion.md) and
-  [`table()`](https://rdrr.io/r/base/table.html) for building the
+  [`normalizeToConfusion()`](https://andrisignorell.github.io/DescToolsX/reference/normalizeToConfusion.md)
+  and [`table()`](https://rdrr.io/r/base/table.html) for building the
   table - `useNA` is the usual one.
 
 ## Value
@@ -104,13 +105,17 @@ Papers Series on Quantitative Applications in the Social Sciences,
 
 ## See also
 
-[`Association()`](Association.md)
+[`Association()`](https://andrisignorell.github.io/DescToolsX/reference/Association.md)
 
-Other assoc.nominal: [`contCoef()`](contCoef.md),
-[`cramerV()`](cramerV.md), [`gkTau()`](gkTau.md),
-[`mutInf()`](mutInf.md), [`phiCoef()`](phiCoef.md),
-[`tschuprowT()`](tschuprowT.md), [`uncertCoef()`](uncertCoef.md),
-[`yule`](yule.md)
+Other assoc.nominal:
+[`contCoef()`](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md),
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+[`gkTau()`](https://andrisignorell.github.io/DescToolsX/reference/gkTau.md),
+[`mutInf()`](https://andrisignorell.github.io/DescToolsX/reference/mutInf.md),
+[`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md),
+[`tschuprowT()`](https://andrisignorell.github.io/DescToolsX/reference/tschuprowT.md),
+[`uncertCoef()`](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md),
+[`yule`](https://andrisignorell.github.io/DescToolsX/reference/yule.md)
 
 ## Examples
 

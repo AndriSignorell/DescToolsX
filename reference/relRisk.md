@@ -46,7 +46,7 @@ relRisk(
   `"two.sided"` (default), `"left"`, or `"right"`. `"left"` retains the
   lower bound and sets the upper bound to `Inf`; `"right"` sets the
   lower bound to 0 and retains the upper bound. See also
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - method:
 
@@ -122,13 +122,14 @@ because it is degenerate. For a one-sided interval, the corresponding
 open endpoint is still applied.
 
 The `"use-or"` method transforms the Wald bounds returned by
-[`oddsRatio()`](oddsRatio.md) using `RR = OR / (1 - p2 + p2 * OR)`, with
-`p2 = x2 / n2` fixed at its observed value. This is a plug-in
-approximation: monotonicity of the transformation does not establish
-nominal coverage when `p2` is estimated. It requires `0 < p2 < 1`, and,
-like the Wald odds-ratio interval, positive cells unless `delta > 0`;
-otherwise a warning is issued and the interval bounds are `NA`. An
-infinite OR bound is mapped to its limit `1 / p2`.
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md)
+using `RR = OR / (1 - p2 + p2 * OR)`, with `p2 = x2 / n2` fixed at its
+observed value. This is a plug-in approximation: monotonicity of the
+transformation does not establish nominal coverage when `p2` is
+estimated. It requires `0 < p2 < 1`, and, like the Wald odds-ratio
+interval, positive cells unless `delta > 0`; otherwise a warning is
+issued and the interval bounds are `NA`. An infinite OR bound is mapped
+to its limit `1 / p2`.
 
 For unavailable intervals, one-sided output still uses the natural open
 endpoint (0 or `Inf`); the estimated endpoint remains `NA`. Rows or
@@ -150,10 +151,14 @@ Epidemiology* (3rd ed.). Lippincott Williams & Wilkins.
 
 ## See also
 
-Other effect.size: [`cliffDelta()`](cliffDelta.md),
-[`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
-[`smd()`](smd.md)
+Other effect.size:
+[`cliffDelta()`](https://andrisignorell.github.io/DescToolsX/reference/cliffDelta.md),
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`cohenH()`](https://andrisignorell.github.io/DescToolsX/reference/cohenH.md),
+[`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md),
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+[`smd()`](https://andrisignorell.github.io/DescToolsX/reference/smd.md)
 
 ## Examples
 

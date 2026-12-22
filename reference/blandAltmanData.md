@@ -124,8 +124,9 @@ between two methods of clinical measurement. *Lancet*, 327, 307-310.
 
 ## See also
 
-Other agreement: [`normalizeToConfusion()`](normalizeToConfusion.md),
-[`raterFrame()`](raterFrame.md)
+Other agreement:
+[`normalizeToConfusion()`](https://andrisignorell.github.io/DescToolsX/reference/normalizeToConfusion.md),
+[`raterFrame()`](https://andrisignorell.github.io/DescToolsX/reference/raterFrame.md)
 
 ## Examples
 

@@ -24,7 +24,7 @@ meanAbsDev(x, weights = NULL, center = meanX, na.rm = FALSE)
 
   a numeric center or a function applied to `x`. User-defined functions
   must accept `weights` when weights are supplied. Defaults to
-  [`meanX()`](meanX.md).
+  [`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md).
 
 - na.rm:
 
@@ -42,9 +42,10 @@ having removed `NA` values (if requested): \$\$\frac{1}{n} \cdot
 \sum\_{i=1}^{n}\left \| x\_{i}-c \right \| \\ \\ \\ \textup{where} \\
 c=mean(x) \\ \textup{or} \\ c=med(x)\$\$  
 The function supports the use of weights. The default function for the
-center value [`meanX()`](meanX.md) has a weights arguments, too. If a
-user defined function is used it must be assured that it has a weights
-argument.
+center value
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md)
+has a weights arguments, too. If a user defined function is used it must
+be assured that it has a weights argument.
 
 ## Note
 
@@ -55,9 +56,14 @@ package).
 
 [`mad()`](https://rdrr.io/r/stats/mad.html)
 
-Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
-[`madX()`](madX.md), [`meanSE()`](meanSE.md), [`rangeX()`](rangeX.md),
-[`scv()`](scv.md), [`varX()`](varX.md)
+Other dispersion:
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
+[`scv()`](https://andrisignorell.github.io/DescToolsX/reference/scv.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
 ## Examples
 

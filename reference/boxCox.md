@@ -56,11 +56,13 @@ Box, G. E. P. and Cox, D. R. (1964). An analysis of transformations.
 
 ## See also
 
-[`boxCoxLambda()`](boxCoxLambda.md)
+[`boxCoxLambda()`](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md)
 
-Other transform: [`boxCoxLambda()`](boxCoxLambda.md),
-[`logSt()`](logSt.md), [`scaleX()`](scaleX.md),
-[`yeoJohnson()`](yeoJohnson.md)
+Other transform:
+[`boxCoxLambda()`](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md),
+[`logSt()`](https://andrisignorell.github.io/DescToolsX/reference/logSt.md),
+[`scaleX()`](https://andrisignorell.github.io/DescToolsX/reference/scaleX.md),
+[`yeoJohnson()`](https://andrisignorell.github.io/DescToolsX/reference/yeoJohnson.md)
 
 ## Examples
 

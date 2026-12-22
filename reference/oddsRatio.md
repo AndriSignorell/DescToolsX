@@ -63,10 +63,10 @@ print(x, digits = 3, ...)
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md). An odds ratio is
-  bounded below by 0 and unbounded above, so the open side is reported
-  at 0 or `Inf` accordingly. Ignored, with a warning, for
-  `method = "profile"`.
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
+  An odds ratio is bounded below by 0 and unbounded above, so the open
+  side is reported at 0 or `Inf` accordingly. Ignored, with a warning,
+  for `method = "profile"`.
 
 - method:
 
@@ -195,8 +195,9 @@ would be less informative than
 
 No short alias is exported by default to avoid conflicts with rlang and
 base R naming conventions. Call
-[`attachAliases()`](attach-detach-aliases.md) once per session (or
-script) to make `or()` available as a convenient shorthand.
+[`attachAliases()`](https://andrisignorell.github.io/DescToolsX/reference/attach-detach-aliases.md)
+once per session (or script) to make `or()` available as a convenient
+shorthand.
 
 ## References
 
@@ -213,14 +214,19 @@ Hall/CRC.
 
 ## See also
 
-[attachAliases](attach-detach-aliases.md), [relRisk](relRisk.md),
+[attachAliases](https://andrisignorell.github.io/DescToolsX/reference/attach-detach-aliases.md),
+[relRisk](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md),
 [`stats::fisher.test()`](https://rdrr.io/r/stats/fisher.test.html),
 [`stats::confint.glm()`](https://rdrr.io/r/stats/confint.html)
 
-Other effect.size: [`cliffDelta()`](cliffDelta.md),
-[`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`glassDelta()`](glassDelta.md), [`relRisk()`](relRisk.md),
-[`smd()`](smd.md)
+Other effect.size:
+[`cliffDelta()`](https://andrisignorell.github.io/DescToolsX/reference/cliffDelta.md),
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`cohenH()`](https://andrisignorell.github.io/DescToolsX/reference/cohenH.md),
+[`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md),
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+[`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md),
+[`smd()`](https://andrisignorell.github.io/DescToolsX/reference/smd.md)
 
 ## Examples
 

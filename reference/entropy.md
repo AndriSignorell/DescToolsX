@@ -76,8 +76,9 @@ Technical Journal, 27, 379-423.
 
 ## See also
 
-Other diversity.concentration: [`herfindahl()`](herfindahl.md),
-[`simpson()`](simpson.md)
+Other diversity.concentration:
+[`herfindahl()`](https://andrisignorell.github.io/DescToolsX/reference/herfindahl.md),
+[`simpson()`](https://andrisignorell.github.io/DescToolsX/reference/simpson.md)
 
 ## Examples
 

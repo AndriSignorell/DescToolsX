@@ -130,8 +130,11 @@ variables.
 [`table()`](https://rdrr.io/r/base/table.html),
 [`prop.table()`](https://rdrr.io/r/base/proportions.html)
 
-Other frequency: [`expFreq()`](expFreq.md), [`freq2D()`](freq2D.md),
-[`percTable()`](percTable.md), [`tOne()`](tOne.md)
+Other frequency:
+[`expFreq()`](https://andrisignorell.github.io/DescToolsX/reference/expFreq.md),
+[`freq2D()`](https://andrisignorell.github.io/DescToolsX/reference/freq2D.md),
+[`percTable()`](https://andrisignorell.github.io/DescToolsX/reference/percTable.md),
+[`tOne()`](https://andrisignorell.github.io/DescToolsX/reference/tOne.md)
 
 ## Examples
 

@@ -35,9 +35,10 @@ krippAlpha(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See details
-  in [`ConfidenceIntervals()`](ConfidenceIntervals.md). Alpha lies in
-  \\\[-1, 1\]\\, so the open side is reported at that boundary rather
-  than at an infinity it cannot reach.
+  in
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
+  Alpha lies in \\\[-1, 1\]\\, so the open side is reported at that
+  boundary rather than at an infinity it cannot reach.
 
 - metric:
 
@@ -145,11 +146,15 @@ Methodology*. Sage Publications.
 
 [`lumen::bootCI()`](https://andrisignorell.github.io/lumen/reference/bootCI.html)
 
-Other assoc.agreement: [`ccc()`](ccc.md),
-[`cohenKappa()`](cohenKappa.md), [`cronbachAlpha()`](cronbachAlpha.md),
-[`icc()`](icc.md), [`kappaM()`](kappaM.md), [`pabak()`](pabak.md),
-[`percAgreement()`](percAgreement.md),
-[`randolphKappa()`](randolphKappa.md)
+Other assoc.agreement:
+[`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md),
+[`cohenKappa()`](https://andrisignorell.github.io/DescToolsX/reference/cohenKappa.md),
+[`cronbachAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md),
+[`icc()`](https://andrisignorell.github.io/DescToolsX/reference/icc.md),
+[`kappaM()`](https://andrisignorell.github.io/DescToolsX/reference/kappaM.md),
+[`pabak()`](https://andrisignorell.github.io/DescToolsX/reference/pabak.md),
+[`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md),
+[`randolphKappa()`](https://andrisignorell.github.io/DescToolsX/reference/randolphKappa.md)
 
 ## Examples
 

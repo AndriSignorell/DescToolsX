@@ -72,7 +72,7 @@ varX(x, breaks, estimator = c("unbiased", "ml"), ...)
 - breaks:
 
   breaks for calculating the variance for classified data as composed by
-  [`freq()`](freq.md).
+  [`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md).
 
 ## Value
 
@@ -100,15 +100,17 @@ are set to the \\(g+1)\\-th smallest, the \\g\\ largest to the
 positions as `meanX(x, trim = )` and
 [`mean()`](https://rdrr.io/r/base/mean.html), so the winsorized variance
 is the one belonging to the trimmed mean: it enters its standard error
-(see [`meanSE()`](meanSE.md)) and Yuen's test
+(see
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md))
+and Yuen's test
 ([`lumen::yuenTTest()`](https://andrisignorell.github.io/lumen/reference/yuenTTest.html)).
 It estimates the variance of the winsorized distribution, *not*
 \\\sigma^2\\ - under normality and `trim = 0.2` it is about
 \\0.41\\\sigma^2\\. For matrices and data frames every column is
 winsorized separately, which yields the winsorized covariance matrix
 (and with [`cov2cor()`](https://rdrr.io/r/stats/cor.html) the matrix of
-[`winsorCor()`](winsorCor.md) values). `trim` and `weights` cannot be
-combined.
+[`winsorCor()`](https://andrisignorell.github.io/DescToolsX/reference/winsorCor.md)
+values). `trim` and `weights` cannot be combined.
 
 These functions return `NA` when there is only one observation and when
 `x` has length zero. With weights, "one observation" means a total
@@ -147,9 +149,14 @@ for tests and base R's implementations
 [`sd()`](https://rdrr.io/r/stats/sd.html),
 [`cov()`](https://rdrr.io/r/stats/cor.html)
 
-Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
-[`madX()`](madX.md), [`meanAbsDev()`](meanAbsDev.md),
-[`meanSE()`](meanSE.md), [`rangeX()`](rangeX.md), [`scv()`](scv.md)
+Other dispersion:
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
+[`scv()`](https://andrisignorell.github.io/DescToolsX/reference/scv.md)
 
 ## Examples
 

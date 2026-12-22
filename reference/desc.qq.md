@@ -32,15 +32,17 @@ plot(x, main = x$meta$main, which = 1, ...)
 
   character string controlling the amount of printed output, one of
   `"default"`, `"reduced"` or `"extended"`, see
-  [`desc.table()`](desc.table.md). `NULL` (default) uses the level given
-  to [`desc()`](Desc.md).
+  [`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md).
+  `NULL` (default) uses the level given to
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md).
 
 - ...:
 
-  further arguments. In `.descQQ()` passed to [`desc()`](Desc.md), in
-  [`print()`](https://rdrr.io/r/base/print.html) to
-  [`print.Desc.table()`](desc.table.md), in
-  [`plot()`](https://rdrr.io/r/graphics/plot.default.html) to
+  further arguments. In `.descQQ()` passed to
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+  in [`print()`](https://rdrr.io/r/base/print.html) to
+  [`print.Desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+  in [`plot()`](https://rdrr.io/r/graphics/plot.default.html) to
   [`pharos::plot.Desc.table()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.table.html).
 
 - main:
@@ -66,7 +68,8 @@ method returns the value of
 
 ## Details
 
-This function is a wrapper around [`desc.table()`](desc.table.md)
+This function is a wrapper around
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md)
 applied to the contingency table `table(x, y)`.
 
 It summarizes the joint distribution of two categorical variables and
@@ -105,18 +108,25 @@ among others.
 
 ## See also
 
-[`desc()`](Desc.md), [`desc.table()`](desc.table.md),
-[`desc.qn()`](desc.qn.md), [`desc.nq()`](desc.nq.md),
-[`desc.nn()`](Desc.nn.md)
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+[`desc.qn()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.nq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.nn()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md)
 
 Plot method:
 [`pharos::plot.Desc.table()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.table.html)
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.factor()`](Desc.factor.md), [`desc.nn`](Desc.nn.md),
-[`desc.nq`](desc.nq.md), [`desc.numeric()`](desc.numeric.md),
-[`desc.qn`](desc.qn.md), [`desc.table()`](desc.table.md),
-[`desc.ts()`](desc.ts.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md),
+[`desc.nn`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.nq`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md),
+[`desc.qn`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+[`desc.ts()`](https://andrisignorell.github.io/DescToolsX/reference/desc.ts.md)
 
 ## Examples
 

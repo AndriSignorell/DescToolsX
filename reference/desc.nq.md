@@ -31,7 +31,8 @@ plot(x, main = x$meta$main, which = 1, ...)
 - output:
 
   accepted for consistency with the other descriptions, see
-  [`desc()`](Desc.md); this one has a single level.
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md);
+  this one has a single level.
 
 - ...:
 
@@ -127,8 +128,10 @@ plot.
 
 ## See also
 
-[`desc()`](Desc.md), [`desc.qn()`](desc.qn.md),
-[`desc.nn()`](Desc.nn.md), [`desc.qq()`](desc.qq.md),
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.qn()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.nn()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.qq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
 [`kruskal.test()`](https://rdrr.io/r/stats/kruskal.test.html),
 [`lumen::leveneTest()`](https://andrisignorell.github.io/lumen/reference/leveneTest.html)
 
@@ -137,11 +140,16 @@ Plot functions:
 [`pharos::plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.html),
 [`pharos::plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.html)
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.factor()`](Desc.factor.md), [`desc.nn`](Desc.nn.md),
-[`desc.numeric()`](desc.numeric.md), [`desc.qn`](desc.qn.md),
-[`desc.qq`](desc.qq.md), [`desc.table()`](desc.table.md),
-[`desc.ts()`](desc.ts.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md),
+[`desc.nn`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md),
+[`desc.qn`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.qq`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+[`desc.ts()`](https://andrisignorell.github.io/DescToolsX/reference/desc.ts.md)
 
 ## Examples
 

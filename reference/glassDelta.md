@@ -37,7 +37,7 @@ glassDelta(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - useControlSd:
 
@@ -76,7 +76,8 @@ otherwise the vector has elements:
 In both cases the result carries the attribute `"magnitude"` with the
 conventional interpretation of the estimate's absolute size
 (`"negligible"` \< 0.2 \\\le\\ `"small"` \< 0.5 \\\le\\ `"medium"` \<
-0.8 \\\le\\ `"large"`), analogous to [`cohenD()`](cohenD.md).
+0.8 \\\le\\ `"large"`), analogous to
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md).
 
 ## Details
 
@@ -118,10 +119,14 @@ Software*, 20(8), 1-24.
 
 ## See also
 
-Other effect.size: [`cliffDelta()`](cliffDelta.md),
-[`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md), [`etaSq()`](etaSq.md),
-[`oddsRatio()`](oddsRatio.md), [`relRisk()`](relRisk.md),
-[`smd()`](smd.md)
+Other effect.size:
+[`cliffDelta()`](https://andrisignorell.github.io/DescToolsX/reference/cliffDelta.md),
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`cohenH()`](https://andrisignorell.github.io/DescToolsX/reference/cohenH.md),
+[`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md),
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+[`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md),
+[`smd()`](https://andrisignorell.github.io/DescToolsX/reference/smd.md)
 
 ## Examples
 

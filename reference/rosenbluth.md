@@ -54,9 +54,12 @@ American Statistical Association*, 62, 162-168.
 
 ## See also
 
-Other inequality: [`atkinson()`](atkinson.md),
-[`divCoef()`](divCoef.md), [`gini()`](gini.md), [`lc()`](Lc.md),
-[`theil()`](theil.md)
+Other inequality:
+[`atkinson()`](https://andrisignorell.github.io/DescToolsX/reference/atkinson.md),
+[`divCoef()`](https://andrisignorell.github.io/DescToolsX/reference/divCoef.md),
+[`gini()`](https://andrisignorell.github.io/DescToolsX/reference/gini.md),
+[`lc()`](https://andrisignorell.github.io/DescToolsX/reference/Lc.md),
+[`theil()`](https://andrisignorell.github.io/DescToolsX/reference/theil.md)
 
 ## Examples
 

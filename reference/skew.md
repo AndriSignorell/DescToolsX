@@ -1,7 +1,8 @@
 # Skewness
 
-`skew` computes the skewness, [kurt](kurt.md) the excess kurtosis of the
-values in x.
+`skew` computes the skewness,
+[kurt](https://andrisignorell.github.io/DescToolsX/reference/kurt.md)
+the excess kurtosis of the values in x.
 
 ## Usage
 
@@ -35,7 +36,7 @@ skew(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - method:
 
@@ -43,7 +44,7 @@ skew(
   (default) uses a nonparametric bootstrap, with BCa intervals unless
   another bootstrap type is supplied through `\dots`; `"classic"` uses a
   Wald interval based on the asymptotic standard error. See Details and
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - estimator:
 
@@ -159,10 +160,13 @@ and kurtosis. *The Statistician*, 47, 183-189.
 
 ## See also
 
-[kurt](kurt.md), [meanX](meanX.md), [sdX](varX.md), similar code in
-e1071
+[kurt](https://andrisignorell.github.io/DescToolsX/reference/kurt.md),
+[meanX](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[sdX](https://andrisignorell.github.io/DescToolsX/reference/varX.md),
+similar code in e1071
 
-Other shape: [`kurt()`](kurt.md)
+Other shape:
+[`kurt()`](https://andrisignorell.github.io/DescToolsX/reference/kurt.md)
 
 ## Examples
 

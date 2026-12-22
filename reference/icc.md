@@ -35,11 +35,11 @@ icc(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md). The open side of a
-  one-sided interval is reported at 1 above and at `-Inf` below: the
-  F-based bounds of the ANOVA method are not restricted to \\\[0, 1\]\\,
-  and clamping them would change two-sided results. One-sided intervals
-  require `conf.level > 0.5`.
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
+  The open side of a one-sided interval is reported at 1 above and at
+  `-Inf` below: the F-based bounds of the ANOVA method are not
+  restricted to \\\[0, 1\]\\, and clamping them would change two-sided
+  results. One-sided intervals require `conf.level > 0.5`.
 
 - method:
 
@@ -148,11 +148,15 @@ intraclass correlation coefficients. *Psychological Methods*, 1, 30–46.
 
 ## See also
 
-Other assoc.agreement: [`ccc()`](ccc.md),
-[`cohenKappa()`](cohenKappa.md), [`cronbachAlpha()`](cronbachAlpha.md),
-[`kappaM()`](kappaM.md), [`krippAlpha()`](krippAlpha.md),
-[`pabak()`](pabak.md), [`percAgreement()`](percAgreement.md),
-[`randolphKappa()`](randolphKappa.md)
+Other assoc.agreement:
+[`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md),
+[`cohenKappa()`](https://andrisignorell.github.io/DescToolsX/reference/cohenKappa.md),
+[`cronbachAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md),
+[`kappaM()`](https://andrisignorell.github.io/DescToolsX/reference/kappaM.md),
+[`krippAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/krippAlpha.md),
+[`pabak()`](https://andrisignorell.github.io/DescToolsX/reference/pabak.md),
+[`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md),
+[`randolphKappa()`](https://andrisignorell.github.io/DescToolsX/reference/randolphKappa.md)
 
 ## Examples
 

@@ -67,15 +67,17 @@ The function handles the following input formats:
 - `table`:
 
   A pre-computed 2D contingency table which is validated via
-  [`isConfusionTable()`](isConfusionTable.md). For `mode = "agreement"`,
-  the table must be square with identical row and column names.
+  [`isConfusionTable()`](https://andrisignorell.github.io/DescToolsX/reference/isConfusionTable.md).
+  For `mode = "agreement"`, the table must be square with identical row
+  and column names.
 
 - `matrix`:
 
   Either a pre-computed contingency matrix (square, passing
-  [`isConfusionTable()`](isConfusionTable.md) validation) or a two-rater
-  matrix with exactly 2 columns. A 2-column non-square matrix is always
-  treated as a rater matrix; each column is one rater's ratings.
+  [`isConfusionTable()`](https://andrisignorell.github.io/DescToolsX/reference/isConfusionTable.md)
+  validation) or a two-rater matrix with exactly 2 columns. A 2-column
+  non-square matrix is always treated as a rater matrix; each column is
+  one rater's ratings.
 
 - two vectors:
 
@@ -93,12 +95,13 @@ column levels may differ and the table may be rectangular.
 
 ## See also
 
-[`isConfusionTable()`](isConfusionTable.md),
-[`raterFrame()`](raterFrame.md),
+[`isConfusionTable()`](https://andrisignorell.github.io/DescToolsX/reference/isConfusionTable.md),
+[`raterFrame()`](https://andrisignorell.github.io/DescToolsX/reference/raterFrame.md),
 [`pairApply()`](https://andrisignorell.github.io/pharos/reference/pairApply.html)
 
-Other agreement: [`blandAltmanData()`](blandAltmanData.md),
-[`raterFrame()`](raterFrame.md)
+Other agreement:
+[`blandAltmanData()`](https://andrisignorell.github.io/DescToolsX/reference/blandAltmanData.md),
+[`raterFrame()`](https://andrisignorell.github.io/DescToolsX/reference/raterFrame.md)
 
 ## Examples
 

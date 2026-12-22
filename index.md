@@ -12,9 +12,11 @@ is fitted: frequency and contingency tables, measures of location,
 dispersion, shape and concentration, association and agreement
 coefficients, effect sizes, and metrics for evaluating classifiers.
 
-A single [`desc()`](reference/Desc.md) generic dispatches on the type of
-the input, so a numeric vector, a factor, a pair of variables or a whole
-data frame are all described through the same entry point.
+A single
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+generic dispatches on the type of the input, so a numeric vector, a
+factor, a pair of variables or a whole data frame are all described
+through the same entry point.
 
 📖 **Documentation:** <https://andrisignorell.github.io/DescToolsX/>
 
@@ -36,118 +38,143 @@ remotes::install_github("AndriSignorell/DescToolsX")
 
 ### 🔹 Describing Data
 
-- [`desc()`](reference/Desc.md) — one generic, dispatching on vector,
-  factor, date, numeric pair, table or data frame
-- [`abstract()`](reference/abstract.md) — compact structure of a data
-  frame including labels
-- [`freq()`](reference/freq.md), [`freq2D()`](reference/freq2D.md),
-  [`percTable()`](reference/percTable.md),
-  [`expFreq()`](reference/expFreq.md) — frequency and contingency tables
-- [`tOne()`](reference/tOne.md) — “table one” style summaries
+- [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+  — one generic, dispatching on vector, factor, date, numeric pair,
+  table or data frame
+- [`abstract()`](https://andrisignorell.github.io/DescToolsX/reference/abstract.md)
+  — compact structure of a data frame including labels
+- [`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md),
+  [`freq2D()`](https://andrisignorell.github.io/DescToolsX/reference/freq2D.md),
+  [`percTable()`](https://andrisignorell.github.io/DescToolsX/reference/percTable.md),
+  [`expFreq()`](https://andrisignorell.github.io/DescToolsX/reference/expFreq.md)
+  — frequency and contingency tables
+- [`tOne()`](https://andrisignorell.github.io/DescToolsX/reference/tOne.md)
+  — “table one” style summaries
 
 ### 🔹 Location, Dispersion and Shape
 
-- [`meanX()`](reference/meanX.md), [`medianX()`](reference/medianX.md),
-  [`modeX()`](reference/modeX.md),
-  [`quantileX()`](reference/quantileX.md),
-  [`rangeX()`](reference/rangeX.md)
-- [`gmean()`](reference/gmean.md), [`hmean()`](reference/hmean.md),
-  [`huberM()`](reference/huberM.md),
-  [`tukeyBiweight()`](reference/tukeyBiweight.md),
-  [`hodgesLehmann()`](reference/hodgesLehmann.md)
-- [`varX()`](reference/varX.md), [`madX()`](reference/madX.md),
-  [`iqrX()`](reference/iqrX.md),
-  [`meanAbsDev()`](reference/meanAbsDev.md),
-  [`meanSE()`](reference/meanSE.md), [`coefVar()`](reference/coefVar.md)
-- [`skew()`](reference/skew.md), [`kurt()`](reference/kurt.md)
+- [`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+  [`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+  [`modeX()`](https://andrisignorell.github.io/DescToolsX/reference/modeX.md),
+  [`quantileX()`](https://andrisignorell.github.io/DescToolsX/reference/quantileX.md),
+  [`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md)
+- [`gmean()`](https://andrisignorell.github.io/DescToolsX/reference/gmean.md),
+  [`hmean()`](https://andrisignorell.github.io/DescToolsX/reference/hmean.md),
+  [`huberM()`](https://andrisignorell.github.io/DescToolsX/reference/huberM.md),
+  [`tukeyBiweight()`](https://andrisignorell.github.io/DescToolsX/reference/tukeyBiweight.md),
+  [`hodgesLehmann()`](https://andrisignorell.github.io/DescToolsX/reference/hodgesLehmann.md)
+- [`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md),
+  [`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+  [`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+  [`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+  [`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+  [`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md)
+- [`skew()`](https://andrisignorell.github.io/DescToolsX/reference/skew.md),
+  [`kurt()`](https://andrisignorell.github.io/DescToolsX/reference/kurt.md)
 
 ### 🔹 Association and Correlation
 
-- Nominal: [`cramerV()`](reference/cramerV.md),
-  [`contCoef()`](reference/contCoef.md),
-  [`phiCoef()`](reference/phiCoef.md),
-  [`tschuprowT()`](reference/tschuprowT.md),
-  [`gkLambda()`](reference/gkLambda.md),
-  [`uncertCoef()`](reference/uncertCoef.md),
-  [`gkTau()`](reference/gkTau.md), [`yule()`](reference/yule.md)
-- Ordinal: [`ordAssocs()`](reference/ordAssocs.md),
-  [`conDisPairs()`](reference/conDisPairs.md),
-  [`kendallW()`](reference/kendallW.md)
-- Continuous: [`pearsonCor()`](reference/pearsonCor.md),
-  [`spearmanCor()`](reference/spearmanCor.md),
-  [`partialCor()`](reference/partialCor.md),
-  [`polychorCor()`](reference/polychorCor.md),
-  [`hoeffdingD()`](reference/hoeffdingD.md),
-  [`findCor()`](reference/findCor.md)
-- [`Association()`](reference/Association.md) — common interface across
-  the measures
+- Nominal:
+  [`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+  [`contCoef()`](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md),
+  [`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md),
+  [`tschuprowT()`](https://andrisignorell.github.io/DescToolsX/reference/tschuprowT.md),
+  [`gkLambda()`](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md),
+  [`uncertCoef()`](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md),
+  [`gkTau()`](https://andrisignorell.github.io/DescToolsX/reference/gkTau.md),
+  [`yule()`](https://andrisignorell.github.io/DescToolsX/reference/yule.md)
+- Ordinal:
+  [`ordAssocs()`](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md),
+  [`conDisPairs()`](https://andrisignorell.github.io/DescToolsX/reference/conDisPairs.md),
+  [`kendallW()`](https://andrisignorell.github.io/DescToolsX/reference/kendallW.md)
+- Continuous:
+  [`pearsonCor()`](https://andrisignorell.github.io/DescToolsX/reference/pearsonCor.md),
+  [`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md),
+  [`partialCor()`](https://andrisignorell.github.io/DescToolsX/reference/partialCor.md),
+  [`polychorCor()`](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md),
+  [`hoeffdingD()`](https://andrisignorell.github.io/DescToolsX/reference/hoeffdingD.md),
+  [`findCor()`](https://andrisignorell.github.io/DescToolsX/reference/findCor.md)
+- [`Association()`](https://andrisignorell.github.io/DescToolsX/reference/Association.md)
+  — common interface across the measures
 
 ### 🔹 Agreement and Reliability
 
-- [`cohenKappa()`](reference/cohenKappa.md),
-  [`kappaM()`](reference/kappaM.md),
-  [`randolphKappa()`](reference/randolphKappa.md),
-  [`krippAlpha()`](reference/krippAlpha.md)
-- [`icc()`](reference/icc.md), [`ccc()`](reference/ccc.md),
-  [`percAgreement()`](reference/percAgreement.md),
-  [`pabak()`](reference/pabak.md),
-  [`raterFrame()`](reference/raterFrame.md)
-- [`cronbachAlpha()`](reference/cronbachAlpha.md),
-  [`blandAltmanData()`](reference/blandAltmanData.md)
-- [`Agreement()`](reference/Agreement.md) — common interface across the
-  measures
+- [`cohenKappa()`](https://andrisignorell.github.io/DescToolsX/reference/cohenKappa.md),
+  [`kappaM()`](https://andrisignorell.github.io/DescToolsX/reference/kappaM.md),
+  [`randolphKappa()`](https://andrisignorell.github.io/DescToolsX/reference/randolphKappa.md),
+  [`krippAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/krippAlpha.md)
+- [`icc()`](https://andrisignorell.github.io/DescToolsX/reference/icc.md),
+  [`ccc()`](https://andrisignorell.github.io/DescToolsX/reference/ccc.md),
+  [`percAgreement()`](https://andrisignorell.github.io/DescToolsX/reference/percAgreement.md),
+  [`pabak()`](https://andrisignorell.github.io/DescToolsX/reference/pabak.md),
+  [`raterFrame()`](https://andrisignorell.github.io/DescToolsX/reference/raterFrame.md)
+- [`cronbachAlpha()`](https://andrisignorell.github.io/DescToolsX/reference/cronbachAlpha.md),
+  [`blandAltmanData()`](https://andrisignorell.github.io/DescToolsX/reference/blandAltmanData.md)
+- [`Agreement()`](https://andrisignorell.github.io/DescToolsX/reference/Agreement.md)
+  — common interface across the measures
 
 ### 🔹 Effect Sizes
 
-- [`cohenD()`](reference/cohenD.md), [`cohenH()`](reference/cohenH.md),
-  [`glassDelta()`](reference/glassDelta.md),
-  [`etaSq()`](reference/etaSq.md)
+- [`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+  [`cohenH()`](https://andrisignorell.github.io/DescToolsX/reference/cohenH.md),
+  [`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+  [`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md)
 
 ### 🔹 Model and Classifier Metrics
 
-- [`auc()`](reference/auc.md), [`cStat()`](reference/cStat.md),
-  [`brierScore()`](reference/brierScore.md)
-- [`mae()`](reference/mae.md), [`mape()`](reference/mape.md),
-  [`mse()`](reference/mse.md), [`rmse()`](reference/rmse.md),
-  [`nmae()`](reference/nmae.md), [`nmse()`](reference/nmse.md),
-  [`smape()`](reference/smape.md)
-- [`isConfusionTable()`](reference/isConfusionTable.md),
-  [`normalizeToConfusion()`](reference/normalizeToConfusion.md)
-- [`oddsRatio()`](reference/oddsRatio.md),
-  [`relRisk()`](reference/relRisk.md)
+- [`auc()`](https://andrisignorell.github.io/DescToolsX/reference/auc.md),
+  [`cStat()`](https://andrisignorell.github.io/DescToolsX/reference/cStat.md),
+  [`brierScore()`](https://andrisignorell.github.io/DescToolsX/reference/brierScore.md)
+- [`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md),
+  [`mape()`](https://andrisignorell.github.io/DescToolsX/reference/mape.md),
+  [`mse()`](https://andrisignorell.github.io/DescToolsX/reference/mse.md),
+  [`rmse()`](https://andrisignorell.github.io/DescToolsX/reference/rmse.md),
+  [`nmae()`](https://andrisignorell.github.io/DescToolsX/reference/nmae.md),
+  [`nmse()`](https://andrisignorell.github.io/DescToolsX/reference/nmse.md),
+  [`smape()`](https://andrisignorell.github.io/DescToolsX/reference/smape.md)
+- [`isConfusionTable()`](https://andrisignorell.github.io/DescToolsX/reference/isConfusionTable.md),
+  [`normalizeToConfusion()`](https://andrisignorell.github.io/DescToolsX/reference/normalizeToConfusion.md)
+- [`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+  [`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md)
 
 ### 🔹 Inequality and Diversity
 
-- [`gini()`](reference/gini.md), [`atkinson()`](reference/atkinson.md),
-  [`theil()`](reference/theil.md), [`lc()`](reference/Lc.md) (Lorenz
-  curve)
-- [`herfindahl()`](reference/herfindahl.md),
-  [`rosenbluth()`](reference/rosenbluth.md),
-  [`simpson()`](reference/simpson.md),
-  [`divCoef()`](reference/divCoef.md)
-- [`entropy()`](reference/entropy.md), [`mutInf()`](reference/mutInf.md)
+- [`gini()`](https://andrisignorell.github.io/DescToolsX/reference/gini.md),
+  [`atkinson()`](https://andrisignorell.github.io/DescToolsX/reference/atkinson.md),
+  [`theil()`](https://andrisignorell.github.io/DescToolsX/reference/theil.md),
+  [`lc()`](https://andrisignorell.github.io/DescToolsX/reference/Lc.md)
+  (Lorenz curve)
+- [`herfindahl()`](https://andrisignorell.github.io/DescToolsX/reference/herfindahl.md),
+  [`rosenbluth()`](https://andrisignorell.github.io/DescToolsX/reference/rosenbluth.md),
+  [`simpson()`](https://andrisignorell.github.io/DescToolsX/reference/simpson.md),
+  [`divCoef()`](https://andrisignorell.github.io/DescToolsX/reference/divCoef.md)
+- [`entropy()`](https://andrisignorell.github.io/DescToolsX/reference/entropy.md),
+  [`mutInf()`](https://andrisignorell.github.io/DescToolsX/reference/mutInf.md)
 
 ### 🔹 Dates and Time
 
-- [`addMonths()`](reference/AddMonths.md),
-  [`asYm()`](reference/asYm.md),
-  [`countWorkDays()`](reference/countWorkDays.md),
-  [`generation()`](reference/generation.md),
-  [`zodiac()`](reference/zodiac.md)
-- date predicates and conversions, [`cutAge()`](reference/cutAge.md)
+- [`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md),
+  [`asYm()`](https://andrisignorell.github.io/DescToolsX/reference/asYm.md),
+  [`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md),
+  [`generation()`](https://andrisignorell.github.io/DescToolsX/reference/generation.md),
+  [`zodiac()`](https://andrisignorell.github.io/DescToolsX/reference/zodiac.md)
+- date predicates and conversions,
+  [`cutAge()`](https://andrisignorell.github.io/DescToolsX/reference/cutAge.md)
 
 ### 🔹 Transformation, Binning and Missing Values
 
-- [`boxCox()`](reference/boxCox.md),
-  [`boxCoxLambda()`](reference/boxCoxLambda.md),
-  [`yeoJohnson()`](reference/yeoJohnson.md),
-  [`logSt()`](reference/logSt.md), [`scaleX()`](reference/scaleX.md)
-- [`cutQ()`](reference/cutQ.md),
-  [`cut.integer()`](reference/cut.integer.md)
-- [`impute()`](reference/impute.md),
-  [`imputeKnn()`](reference/imputeKnn.md)
-- [`outlier()`](reference/outlier.md),
-  [`extremes()`](reference/extremes.md), [`lof()`](reference/lof.md)
+- [`boxCox()`](https://andrisignorell.github.io/DescToolsX/reference/boxCox.md),
+  [`boxCoxLambda()`](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md),
+  [`yeoJohnson()`](https://andrisignorell.github.io/DescToolsX/reference/yeoJohnson.md),
+  [`logSt()`](https://andrisignorell.github.io/DescToolsX/reference/logSt.md),
+  [`scaleX()`](https://andrisignorell.github.io/DescToolsX/reference/scaleX.md)
+- [`cutQ()`](https://andrisignorell.github.io/DescToolsX/reference/cutQ.md),
+  [`cut.integer()`](https://andrisignorell.github.io/DescToolsX/reference/cut.integer.md)
+- [`impute()`](https://andrisignorell.github.io/DescToolsX/reference/impute.md),
+  [`imputeKnn()`](https://andrisignorell.github.io/DescToolsX/reference/imputeKnn.md)
+- [`outlier()`](https://andrisignorell.github.io/DescToolsX/reference/outlier.md),
+  [`extremes()`](https://andrisignorell.github.io/DescToolsX/reference/extremes.md),
+  [`lof()`](https://andrisignorell.github.io/DescToolsX/reference/lof.md)
 
 ## 🚀 Design Principles
 

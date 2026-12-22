@@ -60,11 +60,15 @@ Based on code by Tyler Rinker, adapted to conform to package standards.
 
 `chron::times()`
 
-Other date.time: [`addMonths()`](AddMonths.md),
-[`countWorkDays()`](countWorkDays.md),
-[`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
-[`generation()`](generation.md), [`zodiac()`](zodiac.md)
+Other date.time:
+[`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md),
+[`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md),
+[`date-time-predicates`](https://andrisignorell.github.io/DescToolsX/reference/date-time-predicates.md),
+[`date_functions`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+[`episodes()`](https://andrisignorell.github.io/DescToolsX/reference/episodes.md),
+[`gapTimes()`](https://andrisignorell.github.io/DescToolsX/reference/gapTimes.md),
+[`generation()`](https://andrisignorell.github.io/DescToolsX/reference/generation.md),
+[`zodiac()`](https://andrisignorell.github.io/DescToolsX/reference/zodiac.md)
 
 ## Examples
 

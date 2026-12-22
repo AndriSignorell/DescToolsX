@@ -43,8 +43,8 @@ percBendCor(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md). The open side is
-  \\\pm 1\\.
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
+  The open side is \\\pm 1\\.
 
 - trim:
 
@@ -133,14 +133,20 @@ Testing*, 5th ed. Academic Press.
 
 ## See also
 
-[`pearsonCor()`](pearsonCor.md), [`spearmanCor()`](spearmanCor.md),
-[`varX()`](varX.md) for the winsorized covariance matrix,
+[`pearsonCor()`](https://andrisignorell.github.io/DescToolsX/reference/pearsonCor.md),
+[`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
+for the winsorized covariance matrix,
 [`bedrock::winsorize()`](https://andrisignorell.github.io/pharos/reference/winsorize.html)
 
-Other assoc.continuous: [`findCor()`](findCor.md),
-[`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),
-[`partialCor()`](partialCor.md), [`pearsonCor()`](pearsonCor.md),
-[`polychorCor()`](polychorCor.md), [`spearmanCor()`](spearmanCor.md)
+Other assoc.continuous:
+[`findCor()`](https://andrisignorell.github.io/DescToolsX/reference/findCor.md),
+[`hoeffdingD()`](https://andrisignorell.github.io/DescToolsX/reference/hoeffdingD.md),
+[`keepSig()`](https://andrisignorell.github.io/DescToolsX/reference/keepSig.md),
+[`partialCor()`](https://andrisignorell.github.io/DescToolsX/reference/partialCor.md),
+[`pearsonCor()`](https://andrisignorell.github.io/DescToolsX/reference/pearsonCor.md),
+[`polychorCor()`](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md),
+[`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md)
 
 ## Examples
 

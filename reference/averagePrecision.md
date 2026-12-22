@@ -45,10 +45,17 @@ restricted to the interval \[0, 1\].
 
 ## See also
 
-Other model.metrics: [`auc()`](auc.md), [`brierScore()`](brierScore.md),
-[`logLoss()`](logLoss.md), [`mae()`](mae.md), [`mape()`](mape.md),
-[`mse()`](mse.md), [`nmae()`](nmae.md), [`nmse()`](nmse.md),
-[`rmse()`](rmse.md), [`smape()`](smape.md)
+Other model.metrics:
+[`auc()`](https://andrisignorell.github.io/DescToolsX/reference/auc.md),
+[`brierScore()`](https://andrisignorell.github.io/DescToolsX/reference/brierScore.md),
+[`logLoss()`](https://andrisignorell.github.io/DescToolsX/reference/logLoss.md),
+[`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md),
+[`mape()`](https://andrisignorell.github.io/DescToolsX/reference/mape.md),
+[`mse()`](https://andrisignorell.github.io/DescToolsX/reference/mse.md),
+[`nmae()`](https://andrisignorell.github.io/DescToolsX/reference/nmae.md),
+[`nmse()`](https://andrisignorell.github.io/DescToolsX/reference/nmse.md),
+[`rmse()`](https://andrisignorell.github.io/DescToolsX/reference/rmse.md),
+[`smape()`](https://andrisignorell.github.io/DescToolsX/reference/smape.md)
 
 ## Examples
 

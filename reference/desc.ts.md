@@ -52,12 +52,13 @@ plot(x, ...)
   character string controlling the amount of printed output, one of
   `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
   option `output` (see
-  [`setDescToolsXOption()`](setDescToolsXOption.md)), and `"default"` if
-  that is not set. Everything is computed in any case, so the level can
-  also be chosen when printing: `print(x, output = "extended")`. The
-  levels differ for dates, tables and the variable pairs numeric ~
-  numeric, categorical ~ numeric and categorical ~ categorical; the
-  other descriptions accept the argument but have a single level.
+  [`setDescToolsXOption()`](https://andrisignorell.github.io/DescToolsX/reference/setDescToolsXOption.md)),
+  and `"default"` if that is not set. Everything is computed in any
+  case, so the level can also be chosen when printing:
+  `print(x, output = "extended")`. The levels differ for dates, tables
+  and the variable pairs numeric ~ numeric, categorical ~ numeric and
+  categorical ~ categorical; the other descriptions accept the argument
+  but have a single level.
 
 - digits:
 
@@ -100,7 +101,7 @@ unit root (p \< 0.05) and the KPSS test does not reject the null
 hypothesis of stationarity (p \> 0.05).
 
 The Box-Cox transformation parameter is estimated using
-[`boxCoxLambda()`](boxCoxLambda.md).
+[`boxCoxLambda()`](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md).
 
 Missing values are allowed. The autocorrelation and the Ljung-Box test
 keep the time structure (`na.action = na.pass`), the ADF and KPSS tests
@@ -119,16 +120,21 @@ Practice.
 
 [stats::acf](https://rdrr.io/r/stats/acf.html),
 [stats::Box.test](https://rdrr.io/r/stats/box.test.html),
-[boxCoxLambda](boxCoxLambda.md),
+[boxCoxLambda](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md),
 [lumen::adfTest](https://andrisignorell.github.io/lumen/reference/adfTest.html),
 [lumen::kpssTest](https://andrisignorell.github.io/lumen/reference/kpssTest.html),
 [pharos::plotTimeSeries](https://andrisignorell.github.io/pharos/reference/plotTimeSeries.html)
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.factor()`](Desc.factor.md), [`desc.nn`](Desc.nn.md),
-[`desc.nq`](desc.nq.md), [`desc.numeric()`](desc.numeric.md),
-[`desc.qn`](desc.qn.md), [`desc.qq`](desc.qq.md),
-[`desc.table()`](desc.table.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md),
+[`desc.nn`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.nq`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md),
+[`desc.qn`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md),
+[`desc.qq`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md)
 
 ## Examples
 

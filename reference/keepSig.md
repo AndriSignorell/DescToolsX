@@ -70,10 +70,14 @@ matrix with the same dimensions and dimnames as `m`, with `NA` wherever
 [lumen::corTest](https://andrisignorell.github.io/lumen/reference/corTest.html),
 [stats::cor.test](https://rdrr.io/r/stats/cor.test.html)
 
-Other assoc.continuous: [`findCor()`](findCor.md),
-[`hoeffdingD()`](hoeffdingD.md), [`partialCor()`](partialCor.md),
-[`pearsonCor()`](pearsonCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
+Other assoc.continuous:
+[`findCor()`](https://andrisignorell.github.io/DescToolsX/reference/findCor.md),
+[`hoeffdingD()`](https://andrisignorell.github.io/DescToolsX/reference/hoeffdingD.md),
+[`partialCor()`](https://andrisignorell.github.io/DescToolsX/reference/partialCor.md),
+[`pearsonCor()`](https://andrisignorell.github.io/DescToolsX/reference/pearsonCor.md),
+[`polychorCor()`](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md),
+[`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md),
+[`winsorCor()`](https://andrisignorell.github.io/DescToolsX/reference/winsorCor.md)
 
 ## Examples
 

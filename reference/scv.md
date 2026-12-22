@@ -165,11 +165,16 @@ performance. *Statistics in Medicine*, 24(8), 1185-1202.
 [`lumen::poissonCI()`](https://andrisignorell.github.io/lumen/reference/poissonCI.html)
 for the interval of a single ratio,
 [`lumen::stdRateCI()`](https://andrisignorell.github.io/lumen/reference/stdRateCI.html),
-[`coefVar()`](coefVar.md)
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md)
 
-Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
-[`madX()`](madX.md), [`meanAbsDev()`](meanAbsDev.md),
-[`meanSE()`](meanSE.md), [`rangeX()`](rangeX.md), [`varX()`](varX.md)
+Other dispersion:
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
 ## Examples
 

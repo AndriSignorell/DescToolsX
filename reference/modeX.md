@@ -32,10 +32,10 @@ integer vectors.
 
 For numeric vectors, the interest lies less in central tendency than in
 conspicuous accumulation points, which can indicate data errors.
-[`desc()`](Desc.md) therefore reports it within the numeric description
-once the frequency of a single value exceeds a threshold, since ties are
-generally unexpected in numeric data unless the generating process
-explains them.
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+therefore reports it within the numeric description once the frequency
+of a single value exceeds a threshold, since ties are generally
+unexpected in numeric data unless the generating process explains them.
 
 `NA` handling follows the package standard: a single `NA` yields `NA`.
 This is conservative, as the mode is sometimes determined unambiguously
@@ -71,10 +71,14 @@ Great Rcpp part contributed by Joseph Wood and Ralf Stubner.
 
 ## See also
 
-Other location: [`gmean()`](gmean.md), [`hmean()`](hmean.md),
-[`hodgesLehmann()`](hodgesLehmann.md), [`huberM()`](huberM.md),
-[`meanX()`](meanX.md), [`medianX()`](medianX.md),
-[`tukeyBiweight()`](tukeyBiweight.md)
+Other location:
+[`gmean()`](https://andrisignorell.github.io/DescToolsX/reference/gmean.md),
+[`hmean()`](https://andrisignorell.github.io/DescToolsX/reference/hmean.md),
+[`hodgesLehmann()`](https://andrisignorell.github.io/DescToolsX/reference/hodgesLehmann.md),
+[`huberM()`](https://andrisignorell.github.io/DescToolsX/reference/huberM.md),
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`tukeyBiweight()`](https://andrisignorell.github.io/DescToolsX/reference/tukeyBiweight.md)
 
 ## Examples
 

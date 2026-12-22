@@ -91,9 +91,14 @@ Robust range contributed by Werner Stahel.
 [`min()`](https://rdrr.io/r/base/Extremes.html),
 [`max()`](https://rdrr.io/r/base/Extremes.html)
 
-Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
-[`madX()`](madX.md), [`meanAbsDev()`](meanAbsDev.md),
-[`meanSE()`](meanSE.md), [`scv()`](scv.md), [`varX()`](varX.md)
+Other dispersion:
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+[`scv()`](https://andrisignorell.github.io/DescToolsX/reference/scv.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
 ## Examples
 

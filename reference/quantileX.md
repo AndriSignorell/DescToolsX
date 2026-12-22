@@ -147,11 +147,13 @@ packages. *The American Statistician*, 50(4), 361–365.
 
 ## See also
 
-[`medianX()`](medianX.md), [`iqrX()`](iqrX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
 [`stats::quantile()`](https://rdrr.io/r/stats/quantile.html),
 [`lumen::quantileCI()`](https://andrisignorell.github.io/lumen/reference/quantileCI.html)
 
-Other quantile: [`extremes`](extremes.md)
+Other quantile:
+[`extremes`](https://andrisignorell.github.io/DescToolsX/reference/extremes.md)
 
 ## Examples
 

@@ -30,7 +30,9 @@ Common arguments and conventions for formula interfaces in DescToolsX.
   The resolver's default
   [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html) keeps
   incomplete cases in the model frame, so the function itself can count
-  and report them (as [`desc()`](Desc.md) does) before removing them.
+  and report them (as
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+  does) before removing them.
   [`stats::na.omit()`](https://rdrr.io/r/stats/na.fail.html) drops them
   beforehand.
 
@@ -74,17 +76,17 @@ external vectors with the model frame (e.g. an ordering variable after
 
   two numeric variables (response and predictor)
 
-**[`desc()`](Desc.md)** accepts `y ~ x` for any combination of numeric
-and categorical variables and dispatches on the types of the two columns
-of the model frame:
+**[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)**
+accepts `y ~ x` for any combination of numeric and categorical variables
+and dispatches on the types of the two columns of the model frame:
 
-|             |             |                           |
-|-------------|-------------|---------------------------|
-| **y**       | **x**       | **method**                |
-| numeric     | numeric     | [`desc.nn()`](Desc.nn.md) |
-| numeric     | categorical | [`desc.nq()`](desc.nq.md) |
-| categorical | numeric     | [`desc.qn()`](desc.qn.md) |
-| categorical | categorical | [`desc.qq()`](desc.qq.md) |
+|  |  |  |
+|----|----|----|
+| **y** | **x** | **method** |
+| numeric | numeric | [`desc.nn()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md) |
+| numeric | categorical | [`desc.nq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md) |
+| categorical | numeric | [`desc.qn()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qn.md) |
+| categorical | categorical | [`desc.qq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md) |
 
 ## See also
 
@@ -92,4 +94,4 @@ of the model frame:
 [`stats::formula()`](https://rdrr.io/r/stats/formula.html),
 [`stats::model.frame()`](https://rdrr.io/r/stats/model.frame.html),
 [`stats::Pair()`](https://rdrr.io/r/stats/Pair.html),
-[`desc()`](Desc.md)
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)

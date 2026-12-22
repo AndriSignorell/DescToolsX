@@ -50,7 +50,7 @@ brierScore(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - method:
 
@@ -160,11 +160,17 @@ American Statistical Association*, **82**(397), 171–185.
 
 [`stats::predict()`](https://rdrr.io/r/stats/predict.html)
 
-Other model.metrics: [`auc()`](auc.md),
-[`averagePrecision()`](averagePrecision.md), [`logLoss()`](logLoss.md),
-[`mae()`](mae.md), [`mape()`](mape.md), [`mse()`](mse.md),
-[`nmae()`](nmae.md), [`nmse()`](nmse.md), [`rmse()`](rmse.md),
-[`smape()`](smape.md)
+Other model.metrics:
+[`auc()`](https://andrisignorell.github.io/DescToolsX/reference/auc.md),
+[`averagePrecision()`](https://andrisignorell.github.io/DescToolsX/reference/averagePrecision.md),
+[`logLoss()`](https://andrisignorell.github.io/DescToolsX/reference/logLoss.md),
+[`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md),
+[`mape()`](https://andrisignorell.github.io/DescToolsX/reference/mape.md),
+[`mse()`](https://andrisignorell.github.io/DescToolsX/reference/mse.md),
+[`nmae()`](https://andrisignorell.github.io/DescToolsX/reference/nmae.md),
+[`nmse()`](https://andrisignorell.github.io/DescToolsX/reference/nmse.md),
+[`rmse()`](https://andrisignorell.github.io/DescToolsX/reference/rmse.md),
+[`smape()`](https://andrisignorell.github.io/DescToolsX/reference/smape.md)
 
 ## Examples
 

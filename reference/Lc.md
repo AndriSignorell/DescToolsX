@@ -138,7 +138,8 @@ predict(
 
   `Gini`
 
-  :   estimated Gini coefficient, see [`gini()`](gini.md).
+  :   estimated Gini coefficient, see
+      [`gini()`](https://andrisignorell.github.io/DescToolsX/reference/gini.md).
 
   `x`
 
@@ -200,9 +201,12 @@ Lorenz, M. O. (1905). Methods of measuring the concentration of wealth.
 [pharos::plot.Lc](https://andrisignorell.github.io/pharos/reference/plot.lc.html)
 for visualization.
 
-Other inequality: [`atkinson()`](atkinson.md),
-[`divCoef()`](divCoef.md), [`gini()`](gini.md),
-[`rosenbluth()`](rosenbluth.md), [`theil()`](theil.md)
+Other inequality:
+[`atkinson()`](https://andrisignorell.github.io/DescToolsX/reference/atkinson.md),
+[`divCoef()`](https://andrisignorell.github.io/DescToolsX/reference/divCoef.md),
+[`gini()`](https://andrisignorell.github.io/DescToolsX/reference/gini.md),
+[`rosenbluth()`](https://andrisignorell.github.io/DescToolsX/reference/rosenbluth.md),
+[`theil()`](https://andrisignorell.github.io/DescToolsX/reference/theil.md)
 
 ## Examples
 

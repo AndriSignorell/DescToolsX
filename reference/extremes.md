@@ -101,7 +101,8 @@ article](https://gallery.rcpp.org/articles/top-elements-from-vectors-using-prior
 [`sort()`](https://rdrr.io/r/base/sort.html),
 [`rank()`](https://rdrr.io/r/base/rank.html)
 
-Other quantile: [`quantileX()`](quantileX.md)
+Other quantile:
+[`quantileX()`](https://andrisignorell.github.io/DescToolsX/reference/quantileX.md)
 
 ## Examples
 

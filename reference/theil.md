@@ -59,9 +59,12 @@ Theil, H. (1967). Economics and Information Theory.
 
 ## See also
 
-Other inequality: [`atkinson()`](atkinson.md),
-[`divCoef()`](divCoef.md), [`gini()`](gini.md), [`lc()`](Lc.md),
-[`rosenbluth()`](rosenbluth.md)
+Other inequality:
+[`atkinson()`](https://andrisignorell.github.io/DescToolsX/reference/atkinson.md),
+[`divCoef()`](https://andrisignorell.github.io/DescToolsX/reference/divCoef.md),
+[`gini()`](https://andrisignorell.github.io/DescToolsX/reference/gini.md),
+[`lc()`](https://andrisignorell.github.io/DescToolsX/reference/Lc.md),
+[`rosenbluth()`](https://andrisignorell.github.io/DescToolsX/reference/rosenbluth.md)
 
 ## Examples
 

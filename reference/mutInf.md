@@ -69,13 +69,17 @@ Wiley.
 
 ## See also
 
-[`entropy()`](entropy.md)
+[`entropy()`](https://andrisignorell.github.io/DescToolsX/reference/entropy.md)
 
-Other assoc.nominal: [`contCoef()`](contCoef.md),
-[`cramerV()`](cramerV.md), [`gkLambda()`](gkLambda.md),
-[`gkTau()`](gkTau.md), [`phiCoef()`](phiCoef.md),
-[`tschuprowT()`](tschuprowT.md), [`uncertCoef()`](uncertCoef.md),
-[`yule`](yule.md)
+Other assoc.nominal:
+[`contCoef()`](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md),
+[`cramerV()`](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md),
+[`gkLambda()`](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md),
+[`gkTau()`](https://andrisignorell.github.io/DescToolsX/reference/gkTau.md),
+[`phiCoef()`](https://andrisignorell.github.io/DescToolsX/reference/phiCoef.md),
+[`tschuprowT()`](https://andrisignorell.github.io/DescToolsX/reference/tschuprowT.md),
+[`uncertCoef()`](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md),
+[`yule`](https://andrisignorell.github.io/DescToolsX/reference/yule.md)
 
 ## Examples
 

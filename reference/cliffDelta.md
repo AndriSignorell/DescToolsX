@@ -31,8 +31,8 @@ cliffDelta(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md). The open side is
-  \\\pm 1\\.
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
+  The open side is \\\pm 1\\.
 
 - na.rm:
 
@@ -98,15 +98,20 @@ Testing*, 5th ed. Academic Press, sec. 5.7.
 
 ## See also
 
-[`cohenD()`](cohenD.md), [`glassDelta()`](glassDelta.md),
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
 [`lumen::brunnerMunzelTest()`](https://andrisignorell.github.io/lumen/reference/brunnerMunzelTest.html)
 for the test of \\p = 1/2\\,
 [`stats::wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html)
 
-Other effect.size: [`cohenD()`](cohenD.md), [`cohenH()`](cohenH.md),
-[`etaSq()`](etaSq.md), [`glassDelta()`](glassDelta.md),
-[`oddsRatio()`](oddsRatio.md), [`relRisk()`](relRisk.md),
-[`smd()`](smd.md)
+Other effect.size:
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`cohenH()`](https://andrisignorell.github.io/DescToolsX/reference/cohenH.md),
+[`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md),
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+[`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md),
+[`smd()`](https://andrisignorell.github.io/DescToolsX/reference/smd.md)
 
 ## Examples
 

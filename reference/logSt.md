@@ -102,9 +102,11 @@ transformations for gene-expression microarray data, *Bioinformatics*.
 [`log()`](https://rdrr.io/r/base/Log.html),
 [`log10()`](https://rdrr.io/r/base/Log.html)
 
-Other transform: [`boxCox()`](boxCox.md),
-[`boxCoxLambda()`](boxCoxLambda.md), [`scaleX()`](scaleX.md),
-[`yeoJohnson()`](yeoJohnson.md)
+Other transform:
+[`boxCox()`](https://andrisignorell.github.io/DescToolsX/reference/boxCox.md),
+[`boxCoxLambda()`](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md),
+[`scaleX()`](https://andrisignorell.github.io/DescToolsX/reference/scaleX.md),
+[`yeoJohnson()`](https://andrisignorell.github.io/DescToolsX/reference/yeoJohnson.md)
 
 ## Examples
 

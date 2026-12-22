@@ -113,9 +113,10 @@ calculated depending on the width of the screen as given by
 [`utils::str()`](https://rdrr.io/r/utils/str.html),
 [`base::summary()`](https://rdrr.io/r/base/summary.html),
 [`columnWrap()`](https://andrisignorell.github.io/pharos/reference/columnWrap.html),
-[`desc()`](Desc.md)
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
 
-Other data.inspection: [`outlier()`](outlier.md)
+Other data.inspection:
+[`outlier()`](https://andrisignorell.github.io/DescToolsX/reference/outlier.md)
 
 ## Examples
 

@@ -60,9 +60,14 @@ Testing*, 5th ed. Academic Press.
 
 [lumen::meanCI](https://andrisignorell.github.io/lumen/reference/meanCI.html)
 
-Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
-[`madX()`](madX.md), [`meanAbsDev()`](meanAbsDev.md),
-[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
+Other dispersion:
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
+[`scv()`](https://andrisignorell.github.io/DescToolsX/reference/scv.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
 ## Examples
 

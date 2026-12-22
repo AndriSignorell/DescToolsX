@@ -85,10 +85,14 @@ whether `m` is a covariance or a correlation matrix.
 [`stats::cor()`](https://rdrr.io/r/stats/cor.html),
 [`stats::cov()`](https://rdrr.io/r/stats/cor.html)
 
-Other assoc.continuous: [`findCor()`](findCor.md),
-[`hoeffdingD()`](hoeffdingD.md), [`keepSig()`](keepSig.md),
-[`pearsonCor()`](pearsonCor.md), [`polychorCor()`](polychorCor.md),
-[`spearmanCor()`](spearmanCor.md), [`winsorCor()`](winsorCor.md)
+Other assoc.continuous:
+[`findCor()`](https://andrisignorell.github.io/DescToolsX/reference/findCor.md),
+[`hoeffdingD()`](https://andrisignorell.github.io/DescToolsX/reference/hoeffdingD.md),
+[`keepSig()`](https://andrisignorell.github.io/DescToolsX/reference/keepSig.md),
+[`pearsonCor()`](https://andrisignorell.github.io/DescToolsX/reference/pearsonCor.md),
+[`polychorCor()`](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md),
+[`spearmanCor()`](https://andrisignorell.github.io/DescToolsX/reference/spearmanCor.md),
+[`winsorCor()`](https://andrisignorell.github.io/DescToolsX/reference/winsorCor.md)
 
 ## Examples
 

@@ -89,12 +89,14 @@ are subsequently dropped.
 [`base::scale()`](https://rdrr.io/r/base/scale.html),
 [`base::sweep()`](https://rdrr.io/r/base/sweep.html),
 [`stats::mad()`](https://rdrr.io/r/stats/mad.html),
-[`rangeX()`](rangeX.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
 [`bedrock::linScale()`](https://andrisignorell.github.io/pharos/reference/linScale.html)
 
-Other transform: [`boxCox()`](boxCox.md),
-[`boxCoxLambda()`](boxCoxLambda.md), [`logSt()`](logSt.md),
-[`yeoJohnson()`](yeoJohnson.md)
+Other transform:
+[`boxCox()`](https://andrisignorell.github.io/DescToolsX/reference/boxCox.md),
+[`boxCoxLambda()`](https://andrisignorell.github.io/DescToolsX/reference/boxCoxLambda.md),
+[`logSt()`](https://andrisignorell.github.io/DescToolsX/reference/logSt.md),
+[`yeoJohnson()`](https://andrisignorell.github.io/DescToolsX/reference/yeoJohnson.md)
 
 ## Examples
 

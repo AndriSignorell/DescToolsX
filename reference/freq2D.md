@@ -100,8 +100,11 @@ standards.
 [`print.table()`](https://rdrr.io/r/base/print.html) are the basic
 underlying functions.
 
-Other frequency: [`expFreq()`](expFreq.md), [`freq()`](freq.md),
-[`percTable()`](percTable.md), [`tOne()`](tOne.md)
+Other frequency:
+[`expFreq()`](https://andrisignorell.github.io/DescToolsX/reference/expFreq.md),
+[`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md),
+[`percTable()`](https://andrisignorell.github.io/DescToolsX/reference/percTable.md),
+[`tOne()`](https://andrisignorell.github.io/DescToolsX/reference/tOne.md)
 
 ## Examples
 

@@ -79,7 +79,8 @@ either way, apart from the resolution of exact ties.
 
 ## See also
 
-Other impute: [`impute()`](impute.md)
+Other impute:
+[`impute()`](https://andrisignorell.github.io/DescToolsX/reference/impute.md)
 
 ## Examples
 

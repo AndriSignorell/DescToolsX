@@ -41,13 +41,20 @@ The RMSE is defined as: \$\$ \sqrt{\frac{1}{n} \sum (ref - x)^2} \$\$
 
 ## See also
 
-[`mse()`](mse.md), [`mae()`](mae.md)
+[`mse()`](https://andrisignorell.github.io/DescToolsX/reference/mse.md),
+[`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md)
 
-Other model.metrics: [`auc()`](auc.md),
-[`averagePrecision()`](averagePrecision.md),
-[`brierScore()`](brierScore.md), [`logLoss()`](logLoss.md),
-[`mae()`](mae.md), [`mape()`](mape.md), [`mse()`](mse.md),
-[`nmae()`](nmae.md), [`nmse()`](nmse.md), [`smape()`](smape.md)
+Other model.metrics:
+[`auc()`](https://andrisignorell.github.io/DescToolsX/reference/auc.md),
+[`averagePrecision()`](https://andrisignorell.github.io/DescToolsX/reference/averagePrecision.md),
+[`brierScore()`](https://andrisignorell.github.io/DescToolsX/reference/brierScore.md),
+[`logLoss()`](https://andrisignorell.github.io/DescToolsX/reference/logLoss.md),
+[`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md),
+[`mape()`](https://andrisignorell.github.io/DescToolsX/reference/mape.md),
+[`mse()`](https://andrisignorell.github.io/DescToolsX/reference/mse.md),
+[`nmae()`](https://andrisignorell.github.io/DescToolsX/reference/nmae.md),
+[`nmse()`](https://andrisignorell.github.io/DescToolsX/reference/nmse.md),
+[`smape()`](https://andrisignorell.github.io/DescToolsX/reference/smape.md)
 
 ## Examples
 

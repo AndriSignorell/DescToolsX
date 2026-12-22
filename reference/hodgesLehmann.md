@@ -38,7 +38,7 @@ hodgesLehmann(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - method:
 
@@ -181,10 +181,14 @@ Application*. Cambridge University Press.
 
 [`stats::wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html)
 
-Other location: [`gmean()`](gmean.md), [`hmean()`](hmean.md),
-[`huberM()`](huberM.md), [`meanX()`](meanX.md),
-[`medianX()`](medianX.md), [`modeX()`](modeX.md),
-[`tukeyBiweight()`](tukeyBiweight.md)
+Other location:
+[`gmean()`](https://andrisignorell.github.io/DescToolsX/reference/gmean.md),
+[`hmean()`](https://andrisignorell.github.io/DescToolsX/reference/hmean.md),
+[`huberM()`](https://andrisignorell.github.io/DescToolsX/reference/huberM.md),
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`modeX()`](https://andrisignorell.github.io/DescToolsX/reference/modeX.md),
+[`tukeyBiweight()`](https://andrisignorell.github.io/DescToolsX/reference/tukeyBiweight.md)
 
 ## Examples
 

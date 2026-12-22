@@ -48,11 +48,17 @@ If the denominator is zero, `NA` is returned.
 [`mean()`](https://rdrr.io/r/base/mean.html),
 [`abs()`](https://rdrr.io/r/base/MathFun.html)
 
-Other model.metrics: [`auc()`](auc.md),
-[`averagePrecision()`](averagePrecision.md),
-[`brierScore()`](brierScore.md), [`logLoss()`](logLoss.md),
-[`mae()`](mae.md), [`mape()`](mape.md), [`mse()`](mse.md),
-[`nmse()`](nmse.md), [`rmse()`](rmse.md), [`smape()`](smape.md)
+Other model.metrics:
+[`auc()`](https://andrisignorell.github.io/DescToolsX/reference/auc.md),
+[`averagePrecision()`](https://andrisignorell.github.io/DescToolsX/reference/averagePrecision.md),
+[`brierScore()`](https://andrisignorell.github.io/DescToolsX/reference/brierScore.md),
+[`logLoss()`](https://andrisignorell.github.io/DescToolsX/reference/logLoss.md),
+[`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md),
+[`mape()`](https://andrisignorell.github.io/DescToolsX/reference/mape.md),
+[`mse()`](https://andrisignorell.github.io/DescToolsX/reference/mse.md),
+[`nmse()`](https://andrisignorell.github.io/DescToolsX/reference/nmse.md),
+[`rmse()`](https://andrisignorell.github.io/DescToolsX/reference/rmse.md),
+[`smape()`](https://andrisignorell.github.io/DescToolsX/reference/smape.md)
 
 ## Examples
 

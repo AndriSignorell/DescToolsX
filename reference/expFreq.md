@@ -42,8 +42,11 @@ Based on code by David Meyer previously published as
 
 [`chisq.test()`](https://rdrr.io/r/stats/chisq.test.html)
 
-Other frequency: [`freq()`](freq.md), [`freq2D()`](freq2D.md),
-[`percTable()`](percTable.md), [`tOne()`](tOne.md)
+Other frequency:
+[`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md),
+[`freq2D()`](https://andrisignorell.github.io/DescToolsX/reference/freq2D.md),
+[`percTable()`](https://andrisignorell.github.io/DescToolsX/reference/percTable.md),
+[`tOne()`](https://andrisignorell.github.io/DescToolsX/reference/tOne.md)
 
 ## Examples
 

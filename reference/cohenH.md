@@ -36,10 +36,10 @@ cohenH(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md). Since \\h\\ lies in
-  \\\[-\pi, \pi\]\\, the open side is reported at \\\pm\pi\\ and the
-  two-sided interval is clamped to that range. One-sided intervals
-  require `conf.level > 0.5`.
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
+  Since \\h\\ lies in \\\[-\pi, \pi\]\\, the open side is reported at
+  \\\pm\pi\\ and the two-sided interval is clamped to that range.
+  One-sided intervals require `conf.level > 0.5`.
 
 - ...:
 
@@ -100,10 +100,14 @@ Cohen J (1988). Statistical Power Analysis for the Behavioral Sciences
 
 ## See also
 
-Other effect.size: [`cliffDelta()`](cliffDelta.md),
-[`cohenD()`](cohenD.md), [`etaSq()`](etaSq.md),
-[`glassDelta()`](glassDelta.md), [`oddsRatio()`](oddsRatio.md),
-[`relRisk()`](relRisk.md), [`smd()`](smd.md)
+Other effect.size:
+[`cliffDelta()`](https://andrisignorell.github.io/DescToolsX/reference/cliffDelta.md),
+[`cohenD()`](https://andrisignorell.github.io/DescToolsX/reference/cohenD.md),
+[`etaSq()`](https://andrisignorell.github.io/DescToolsX/reference/etaSq.md),
+[`glassDelta()`](https://andrisignorell.github.io/DescToolsX/reference/glassDelta.md),
+[`oddsRatio()`](https://andrisignorell.github.io/DescToolsX/reference/oddsRatio.md),
+[`relRisk()`](https://andrisignorell.github.io/DescToolsX/reference/relRisk.md),
+[`smd()`](https://andrisignorell.github.io/DescToolsX/reference/smd.md)
 
 ## Examples
 

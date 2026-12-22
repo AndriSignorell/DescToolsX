@@ -27,8 +27,9 @@ iqrX(x, weights = NULL, na.rm = FALSE, type = NULL)
 - type:
 
   integer selecting the quantile algorithm, see
-  [`quantileX()`](quantileX.md). The default `NULL` picks the one that
-  suits the branch taken: `7` without weights, as in
+  [`quantileX()`](https://andrisignorell.github.io/DescToolsX/reference/quantileX.md).
+  The default `NULL` picks the one that suits the branch taken: `7`
+  without weights, as in
   [`stats::IQR()`](https://rdrr.io/r/stats/IQR.html); `2` with weights,
   which reads them as *relative* weights and depends only on their
   ratios. Pass `type = 7` explicitly to read the weights as replication
@@ -41,20 +42,27 @@ numeric scalar containing the interquartile range
 ## Details
 
 The IQR is the difference of the 0.75 and the 0.25 quantile as computed
-by [`quantileX()`](quantileX.md). Without weights the result is
-identical to [`stats::IQR()`](https://rdrr.io/r/stats/IQR.html), except
-that a missing value yields `NA` instead of an error when
-`na.rm = FALSE`.
+by
+[`quantileX()`](https://andrisignorell.github.io/DescToolsX/reference/quantileX.md).
+Without weights the result is identical to
+[`stats::IQR()`](https://rdrr.io/r/stats/IQR.html), except that a
+missing value yields `NA` instead of an error when `na.rm = FALSE`.
 
 ## See also
 
-[`medianX()`](medianX.md), [`quantileX()`](quantileX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`quantileX()`](https://andrisignorell.github.io/DescToolsX/reference/quantileX.md),
 [`stats::IQR()`](https://rdrr.io/r/stats/IQR.html),
 [`stats::quantile()`](https://rdrr.io/r/stats/quantile.html)
 
-Other dispersion: [`coefVar()`](coefVar.md), [`madX()`](madX.md),
-[`meanAbsDev()`](meanAbsDev.md), [`meanSE()`](meanSE.md),
-[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
+Other dispersion:
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md),
+[`madX()`](https://andrisignorell.github.io/DescToolsX/reference/madX.md),
+[`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
+[`scv()`](https://andrisignorell.github.io/DescToolsX/reference/scv.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
 ## Examples
 

@@ -33,7 +33,7 @@ gini(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - unbiased:
 
@@ -138,9 +138,12 @@ reproducible intervals.
 
 ## See also
 
-Other inequality: [`atkinson()`](atkinson.md),
-[`divCoef()`](divCoef.md), [`lc()`](Lc.md),
-[`rosenbluth()`](rosenbluth.md), [`theil()`](theil.md)
+Other inequality:
+[`atkinson()`](https://andrisignorell.github.io/DescToolsX/reference/atkinson.md),
+[`divCoef()`](https://andrisignorell.github.io/DescToolsX/reference/divCoef.md),
+[`lc()`](https://andrisignorell.github.io/DescToolsX/reference/Lc.md),
+[`rosenbluth()`](https://andrisignorell.github.io/DescToolsX/reference/rosenbluth.md),
+[`theil()`](https://andrisignorell.github.io/DescToolsX/reference/theil.md)
 
 ## Examples
 

@@ -13,7 +13,9 @@ zodiac(x, lang = .getOption("lang"), stringsAsFactors = TRUE)
 - x:
 
   the date to transform, a `Date` or anything that
-  [`month()`](date_functions.md) and [`day()`](date_functions.md)
+  [`month()`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md)
+  and
+  [`day()`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md)
   accept.
 
 - lang:
@@ -21,9 +23,11 @@ zodiac(x, lang = .getOption("lang"), stringsAsFactors = TRUE)
   language of the zodiac names: `"en"` (English), `"de"` (German) or
   `"local"`, which gives the German names in a German locale and the
   English ones everywhere else. Falls back to the `"lang"` option
-  (`options(DescToolsX.lang = )`) as in [`month()`](date_functions.md)
-  and [`weekday()`](date_functions.md), and to `"local"` if the option
-  is not set.
+  (`options(DescToolsX.lang = )`) as in
+  [`month()`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md)
+  and
+  [`weekday()`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+  and to `"local"` if the option is not set.
 
 - stringsAsFactors:
 
@@ -57,12 +61,15 @@ standards.
 
 ## See also
 
-Other date.time: [`addMonths()`](AddMonths.md),
-[`countWorkDays()`](countWorkDays.md),
-[`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
-[`generation()`](generation.md),
-[`time-conversions`](time-conversions.md)
+Other date.time:
+[`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md),
+[`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md),
+[`date-time-predicates`](https://andrisignorell.github.io/DescToolsX/reference/date-time-predicates.md),
+[`date_functions`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+[`episodes()`](https://andrisignorell.github.io/DescToolsX/reference/episodes.md),
+[`gapTimes()`](https://andrisignorell.github.io/DescToolsX/reference/gapTimes.md),
+[`generation()`](https://andrisignorell.github.io/DescToolsX/reference/generation.md),
+[`time-conversions`](https://andrisignorell.github.io/DescToolsX/reference/time-conversions.md)
 
 ## Examples
 

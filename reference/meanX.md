@@ -32,7 +32,7 @@ meanX(x, weights = NULL, trim = 0, na.rm = FALSE, ...)
 - breaks:
 
   breaks for calculating the mean for classified data as composed by
-  [`freq()`](freq.md)
+  [`freq()`](https://andrisignorell.github.io/DescToolsX/reference/freq.md)
 
 - weights:
 
@@ -92,10 +92,14 @@ means,
 [`lumen::meanCI()`](https://andrisignorell.github.io/lumen/reference/meanCI.html)
 for confidence intervals.
 
-Other location: [`gmean()`](gmean.md), [`hmean()`](hmean.md),
-[`hodgesLehmann()`](hodgesLehmann.md), [`huberM()`](huberM.md),
-[`medianX()`](medianX.md), [`modeX()`](modeX.md),
-[`tukeyBiweight()`](tukeyBiweight.md)
+Other location:
+[`gmean()`](https://andrisignorell.github.io/DescToolsX/reference/gmean.md),
+[`hmean()`](https://andrisignorell.github.io/DescToolsX/reference/hmean.md),
+[`hodgesLehmann()`](https://andrisignorell.github.io/DescToolsX/reference/hodgesLehmann.md),
+[`huberM()`](https://andrisignorell.github.io/DescToolsX/reference/huberM.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`modeX()`](https://andrisignorell.github.io/DescToolsX/reference/modeX.md),
+[`tukeyBiweight()`](https://andrisignorell.github.io/DescToolsX/reference/tukeyBiweight.md)
 
 ## Examples
 

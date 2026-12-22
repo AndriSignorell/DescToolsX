@@ -22,7 +22,8 @@ print(x, output = NULL, ...)
 
   character string controlling the amount of printed output, one of
   `"default"`, `"reduced"` or `"extended"`. `NULL` (default) uses the
-  level given to [`desc()`](Desc.md).
+  level given to
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md).
 
 - ...:
 
@@ -165,19 +166,26 @@ arguments. It draws one of the following displays:
 
 ## See also
 
-[`desc()`](Desc.md), [`desc.nn()`](Desc.nn.md),
-[`desc.nq()`](desc.nq.md), [`desc.qq()`](desc.qq.md),
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.nn()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.nq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.qq()`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
 [`kruskal.test()`](https://rdrr.io/r/stats/kruskal.test.html),
 [`lumen::leveneTest()`](https://andrisignorell.github.io/lumen/reference/leveneTest.html)
 
 Plot method:
 [`pharos::plot.Desc.qn()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.qn.html)
 
-Other desc: [`desc()`](Desc.md), [`desc.Date()`](Desc.Date.md),
-[`desc.factor()`](Desc.factor.md), [`desc.nn`](Desc.nn.md),
-[`desc.nq`](desc.nq.md), [`desc.numeric()`](desc.numeric.md),
-[`desc.qq`](desc.qq.md), [`desc.table()`](desc.table.md),
-[`desc.ts()`](desc.ts.md)
+Other desc:
+[`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md),
+[`desc.Date()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.Date.md),
+[`desc.factor()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.factor.md),
+[`desc.nn`](https://andrisignorell.github.io/DescToolsX/reference/Desc.nn.md),
+[`desc.nq`](https://andrisignorell.github.io/DescToolsX/reference/desc.nq.md),
+[`desc.numeric()`](https://andrisignorell.github.io/DescToolsX/reference/desc.numeric.md),
+[`desc.qq`](https://andrisignorell.github.io/DescToolsX/reference/desc.qq.md),
+[`desc.table()`](https://andrisignorell.github.io/DescToolsX/reference/desc.table.md),
+[`desc.ts()`](https://andrisignorell.github.io/DescToolsX/reference/desc.ts.md)
 
 ## Examples
 

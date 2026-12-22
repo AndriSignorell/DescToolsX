@@ -44,7 +44,8 @@ confidence intervals can be controlled using the `sides` argument. It
 names the side on which the *finite* bound lies, which is NOT the
 convention used for the alternative hypothesis of a test: `"left"`
 yields an interval bounded below and corresponds to an alternative of
-`"greater"`. See [ConfidenceIntervals](ConfidenceIntervals.md).
+`"greater"`. See
+[ConfidenceIntervals](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 Frequently there is a classic and a bootstrap approach (`"classic"`,
 `"boot"`). However most measures have their own specific confidence
 intervals methods.
@@ -62,20 +63,20 @@ respective functions.
 
 Following association measures are implemented in **DescToolsX**:
 
-|                                  |                                   |
-|----------------------------------|-----------------------------------|
-| ` `[cramerV](cramerV.md)         | Cramer's V                        |
-| ` `[contCoef](contCoef.md)       | Pearson's Contingency Coefficient |
-| ` `[gkLambda](gkLambda.md)       | Goodman's Lambda                  |
-| ` `[gkTau](gkTau.md)             | Goodman Kruskal's Tau             |
-| ` `[gkGamma](ordAssocs.md)       | Goodman Kruskal's Gamma           |
-| ` `[kendallTauB](ordAssocs.md)   | Kendall's Tau-b                   |
-| ` `[stuartTauC](ordAssocs.md)    | Stuart's Tau-c                    |
-| ` `[somersDelta](ordAssocs.md)   | Somers' Delta                     |
-| ` `[uncertCoef](uncertCoef.md)   | Theil's Uncertainty Coefficient   |
-| ` `[mutInf](mutInf.md)           | Mutual Information                |
-| ` `[hoeffdingD](hoeffdingD.md)   | Hoeffding's D                     |
-| ` `[polychorCor](polychorCor.md) | Polychoric Correlation            |
+|  |  |
+|----|----|
+| ` `[cramerV](https://andrisignorell.github.io/DescToolsX/reference/cramerV.md) | Cramer's V |
+| ` `[contCoef](https://andrisignorell.github.io/DescToolsX/reference/contCoef.md) | Pearson's Contingency Coefficient |
+| ` `[gkLambda](https://andrisignorell.github.io/DescToolsX/reference/gkLambda.md) | Goodman's Lambda |
+| ` `[gkTau](https://andrisignorell.github.io/DescToolsX/reference/gkTau.md) | Goodman Kruskal's Tau |
+| ` `[gkGamma](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md) | Goodman Kruskal's Gamma |
+| ` `[kendallTauB](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md) | Kendall's Tau-b |
+| ` `[stuartTauC](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md) | Stuart's Tau-c |
+| ` `[somersDelta](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md) | Somers' Delta |
+| ` `[uncertCoef](https://andrisignorell.github.io/DescToolsX/reference/uncertCoef.md) | Theil's Uncertainty Coefficient |
+| ` `[mutInf](https://andrisignorell.github.io/DescToolsX/reference/mutInf.md) | Mutual Information |
+| ` `[hoeffdingD](https://andrisignorell.github.io/DescToolsX/reference/hoeffdingD.md) | Hoeffding's D |
+| ` `[polychorCor](https://andrisignorell.github.io/DescToolsX/reference/polychorCor.md) | Polychoric Correlation |
 
 ## References
 

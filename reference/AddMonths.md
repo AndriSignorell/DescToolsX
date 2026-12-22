@@ -68,14 +68,19 @@ package standards.
 
 ## See also
 
-[`asYm()`](asYm.md), [`year()`](date_functions.md),
-[`month()`](date_functions.md)
+[`asYm()`](https://andrisignorell.github.io/DescToolsX/reference/asYm.md),
+[`year()`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+[`month()`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md)
 
-Other date.time: [`countWorkDays()`](countWorkDays.md),
-[`date-time-predicates`](date-time-predicates.md),
-[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
-[`generation()`](generation.md),
-[`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
+Other date.time:
+[`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md),
+[`date-time-predicates`](https://andrisignorell.github.io/DescToolsX/reference/date-time-predicates.md),
+[`date_functions`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+[`episodes()`](https://andrisignorell.github.io/DescToolsX/reference/episodes.md),
+[`gapTimes()`](https://andrisignorell.github.io/DescToolsX/reference/gapTimes.md),
+[`generation()`](https://andrisignorell.github.io/DescToolsX/reference/generation.md),
+[`time-conversions`](https://andrisignorell.github.io/DescToolsX/reference/time-conversions.md),
+[`zodiac()`](https://andrisignorell.github.io/DescToolsX/reference/zodiac.md)
 
 ## Examples
 

@@ -37,9 +37,9 @@ huberM(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md). The location is
-  unbounded, so the open side is \\\pm\\`Inf`. One-sided intervals
-  require `conf.level > 0.5`.
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
+  The location is unbounded, so the open side is \\\pm\\`Inf`. One-sided
+  intervals require `conf.level > 0.5`.
 
 - method:
 
@@ -64,10 +64,12 @@ huberM(
 
   optional non-negative frequency weights of the same length as `x`. The
   starting values then become the weighted median and the weighted MAD
-  (both via [`medianX()`](medianX.md), the MAD with the usual constant
-  1.4826), and \\n\\ in the Wald interval is `sum(weights)`, so integer
-  weights give exactly the result of the replicated data. The bootstrap
-  resamples observations together with their weights.
+  (both via
+  [`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+  the MAD with the usual constant 1.4826), and \\n\\ in the Wald
+  interval is `sum(weights)`, so integer weights give exactly the result
+  of the replicated data. The bootstrap resamples observations together
+  with their weights.
 
 - na.rm:
 
@@ -160,12 +162,16 @@ Wiley.
 
 [`MASS::huber()`](https://rdrr.io/pkg/MASS/man/huber.html),
 [`mad()`](https://rdrr.io/r/stats/mad.html),
-[`tukeyBiweight()`](tukeyBiweight.md)
+[`tukeyBiweight()`](https://andrisignorell.github.io/DescToolsX/reference/tukeyBiweight.md)
 
-Other location: [`gmean()`](gmean.md), [`hmean()`](hmean.md),
-[`hodgesLehmann()`](hodgesLehmann.md), [`meanX()`](meanX.md),
-[`medianX()`](medianX.md), [`modeX()`](modeX.md),
-[`tukeyBiweight()`](tukeyBiweight.md)
+Other location:
+[`gmean()`](https://andrisignorell.github.io/DescToolsX/reference/gmean.md),
+[`hmean()`](https://andrisignorell.github.io/DescToolsX/reference/hmean.md),
+[`hodgesLehmann()`](https://andrisignorell.github.io/DescToolsX/reference/hodgesLehmann.md),
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`modeX()`](https://andrisignorell.github.io/DescToolsX/reference/modeX.md),
+[`tukeyBiweight()`](https://andrisignorell.github.io/DescToolsX/reference/tukeyBiweight.md)
 
 ## Examples
 

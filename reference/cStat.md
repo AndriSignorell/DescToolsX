@@ -37,7 +37,7 @@ cStat(x, ref, conf.level = NA, sides = c("two.sided", "left", "right"), ...)
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). The open side
   is reported at the range boundary, 0 or 1. See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 ## Value
 
@@ -90,8 +90,10 @@ reproducible intervals.
 
 ## See also
 
-Other assoc.ordinal: [`conDisPairs()`](conDisPairs.md),
-[`kendallW()`](kendallW.md), [`ordAssocs()`](ordAssocs.md)
+Other assoc.ordinal:
+[`conDisPairs()`](https://andrisignorell.github.io/DescToolsX/reference/conDisPairs.md),
+[`kendallW()`](https://andrisignorell.github.io/DescToolsX/reference/kendallW.md),
+[`ordAssocs()`](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md)
 
 ## Examples
 

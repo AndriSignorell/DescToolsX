@@ -67,11 +67,15 @@ reported as not varying.
 [`base::inherits()`](https://rdrr.io/r/base/class.html),
 [`base::DateTimeClasses()`](https://rdrr.io/r/base/DateTimeClasses.html)
 
-Other date.time: [`addMonths()`](AddMonths.md),
-[`countWorkDays()`](countWorkDays.md),
-[`date_functions`](date_functions.md), [`episodes()`](episodes.md),
-[`generation()`](generation.md),
-[`time-conversions`](time-conversions.md), [`zodiac()`](zodiac.md)
+Other date.time:
+[`addMonths()`](https://andrisignorell.github.io/DescToolsX/reference/AddMonths.md),
+[`countWorkDays()`](https://andrisignorell.github.io/DescToolsX/reference/countWorkDays.md),
+[`date_functions`](https://andrisignorell.github.io/DescToolsX/reference/date_functions.md),
+[`episodes()`](https://andrisignorell.github.io/DescToolsX/reference/episodes.md),
+[`gapTimes()`](https://andrisignorell.github.io/DescToolsX/reference/gapTimes.md),
+[`generation()`](https://andrisignorell.github.io/DescToolsX/reference/generation.md),
+[`time-conversions`](https://andrisignorell.github.io/DescToolsX/reference/time-conversions.md),
+[`zodiac()`](https://andrisignorell.github.io/DescToolsX/reference/zodiac.md)
 
 ## Examples
 

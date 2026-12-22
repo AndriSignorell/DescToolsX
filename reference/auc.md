@@ -87,11 +87,17 @@ is not performed.
 [`stats::splinefun()`](https://rdrr.io/r/stats/splinefun.html),
 [`stats::integrate()`](https://rdrr.io/r/stats/integrate.html)
 
-Other model.metrics: [`averagePrecision()`](averagePrecision.md),
-[`brierScore()`](brierScore.md), [`logLoss()`](logLoss.md),
-[`mae()`](mae.md), [`mape()`](mape.md), [`mse()`](mse.md),
-[`nmae()`](nmae.md), [`nmse()`](nmse.md), [`rmse()`](rmse.md),
-[`smape()`](smape.md)
+Other model.metrics:
+[`averagePrecision()`](https://andrisignorell.github.io/DescToolsX/reference/averagePrecision.md),
+[`brierScore()`](https://andrisignorell.github.io/DescToolsX/reference/brierScore.md),
+[`logLoss()`](https://andrisignorell.github.io/DescToolsX/reference/logLoss.md),
+[`mae()`](https://andrisignorell.github.io/DescToolsX/reference/mae.md),
+[`mape()`](https://andrisignorell.github.io/DescToolsX/reference/mape.md),
+[`mse()`](https://andrisignorell.github.io/DescToolsX/reference/mse.md),
+[`nmae()`](https://andrisignorell.github.io/DescToolsX/reference/nmae.md),
+[`nmse()`](https://andrisignorell.github.io/DescToolsX/reference/nmse.md),
+[`rmse()`](https://andrisignorell.github.io/DescToolsX/reference/rmse.md),
+[`smape()`](https://andrisignorell.github.io/DescToolsX/reference/smape.md)
 
 ## Examples
 

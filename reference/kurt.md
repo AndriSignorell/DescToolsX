@@ -35,7 +35,7 @@ kurt(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - method:
 
@@ -43,7 +43,8 @@ kurt(
   (default) uses a nonparametric bootstrap, with BCa intervals unless
   another bootstrap type is supplied through `\dots`; `"classic"` uses a
   Wald interval based on the standard error under normality. See Details
-  and [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  and
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - estimator:
 
@@ -167,10 +168,13 @@ and kurtosis. *The Statistician*, 47, 183-189.
 
 ## See also
 
-[skew](skew.md), [meanX](meanX.md), [sdX](varX.md), similar code in
-e1071
+[skew](https://andrisignorell.github.io/DescToolsX/reference/skew.md),
+[meanX](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[sdX](https://andrisignorell.github.io/DescToolsX/reference/varX.md),
+similar code in e1071
 
-Other shape: [`skew()`](skew.md)
+Other shape:
+[`skew()`](https://andrisignorell.github.io/DescToolsX/reference/skew.md)
 
 ## Examples
 

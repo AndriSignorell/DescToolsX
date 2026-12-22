@@ -75,7 +75,9 @@ standards.
 [`cut()`](https://rdrr.io/r/base/cut.html),
 [`quantile()`](https://rdrr.io/r/stats/quantile.html)
 
-Other cut: [`cut.integer()`](cut.integer.md), [`cutAge()`](cutAge.md)
+Other cut:
+[`cut.integer()`](https://andrisignorell.github.io/DescToolsX/reference/cut.integer.md),
+[`cutAge()`](https://andrisignorell.github.io/DescToolsX/reference/cutAge.md)
 
 ## Examples
 

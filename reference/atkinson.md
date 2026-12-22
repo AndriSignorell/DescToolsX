@@ -78,8 +78,12 @@ Economic Theory*, 2(3), 244–263.
 
 ## See also
 
-Other inequality: [`divCoef()`](divCoef.md), [`gini()`](gini.md),
-[`lc()`](Lc.md), [`rosenbluth()`](rosenbluth.md), [`theil()`](theil.md)
+Other inequality:
+[`divCoef()`](https://andrisignorell.github.io/DescToolsX/reference/divCoef.md),
+[`gini()`](https://andrisignorell.github.io/DescToolsX/reference/gini.md),
+[`lc()`](https://andrisignorell.github.io/DescToolsX/reference/Lc.md),
+[`rosenbluth()`](https://andrisignorell.github.io/DescToolsX/reference/rosenbluth.md),
+[`theil()`](https://andrisignorell.github.io/DescToolsX/reference/theil.md)
 
 ## Examples
 

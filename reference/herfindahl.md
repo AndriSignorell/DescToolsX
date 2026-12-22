@@ -64,10 +64,12 @@ Hirschman, A. O. (1964). The paternity of an index.
 
 ## See also
 
-[`gini()`](gini.md), [`atkinson()`](atkinson.md)
+[`gini()`](https://andrisignorell.github.io/DescToolsX/reference/gini.md),
+[`atkinson()`](https://andrisignorell.github.io/DescToolsX/reference/atkinson.md)
 
-Other diversity.concentration: [`entropy()`](entropy.md),
-[`simpson()`](simpson.md)
+Other diversity.concentration:
+[`entropy()`](https://andrisignorell.github.io/DescToolsX/reference/entropy.md),
+[`simpson()`](https://andrisignorell.github.io/DescToolsX/reference/simpson.md)
 
 ## Examples
 

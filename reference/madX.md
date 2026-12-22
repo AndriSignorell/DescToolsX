@@ -76,16 +76,23 @@ Confidence intervals are provided by
 ## See also
 
 [`IQR()`](https://rdrr.io/r/stats/IQR.html) which is simpler but less
-robust, [`iqrX()`](iqrX.md) for the same using weights,  
+robust,
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md)
+for the same using weights,  
 [`mad()`](https://rdrr.io/r/stats/mad.html),
 [`median()`](https://rdrr.io/r/stats/median.html),
 [`var()`](https://rdrr.io/r/stats/cor.html) the base R equivalents  
 [`lumen::madCI()`](https://andrisignorell.github.io/lumen/reference/mad-confints.html)
 (confidence intervals).
 
-Other dispersion: [`coefVar()`](coefVar.md), [`iqrX()`](iqrX.md),
-[`meanAbsDev()`](meanAbsDev.md), [`meanSE()`](meanSE.md),
-[`rangeX()`](rangeX.md), [`scv()`](scv.md), [`varX()`](varX.md)
+Other dispersion:
+[`coefVar()`](https://andrisignorell.github.io/DescToolsX/reference/coefVar.md),
+[`iqrX()`](https://andrisignorell.github.io/DescToolsX/reference/iqrX.md),
+[`meanAbsDev()`](https://andrisignorell.github.io/DescToolsX/reference/meanAbsDev.md),
+[`meanSE()`](https://andrisignorell.github.io/DescToolsX/reference/meanSE.md),
+[`rangeX()`](https://andrisignorell.github.io/DescToolsX/reference/rangeX.md),
+[`scv()`](https://andrisignorell.github.io/DescToolsX/reference/scv.md),
+[`varX()`](https://andrisignorell.github.io/DescToolsX/reference/varX.md)
 
 ## Examples
 

@@ -67,7 +67,8 @@ estimation, *Journal of the American Statistical Association*, 69,
 
 [`boxplot()`](https://rdrr.io/r/graphics/boxplot.html)
 
-Other data.inspection: [`abstract()`](abstract.md)
+Other data.inspection:
+[`abstract()`](https://andrisignorell.github.io/DescToolsX/reference/abstract.md)
 
 ## Examples
 

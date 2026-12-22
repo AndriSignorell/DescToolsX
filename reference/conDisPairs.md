@@ -76,7 +76,7 @@ ignores all ties, Kendall's tau-b corrects for `Ties_X` and `Ties_Y`
 separately, Somers' \\D\\ for one of them only, and the \\c\\ statistic
 scores half a point for a tie in \\y\\. All of them are therefore a
 short formula on top of this one function - see
-[`ordAssocs()`](ordAssocs.md).
+[`ordAssocs()`](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md).
 
 ### Two input modes
 
@@ -124,12 +124,17 @@ Wiley.
 
 ## See also
 
-[ordAssocs](ordAssocs.md), [gkGamma](ordAssocs.md),
-[kendallTauA](ordAssocs.md), [kendallTauB](ordAssocs.md),
-[stuartTauC](ordAssocs.md), [somersDelta](ordAssocs.md)
+[ordAssocs](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md),
+[gkGamma](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md),
+[kendallTauA](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md),
+[kendallTauB](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md),
+[stuartTauC](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md),
+[somersDelta](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md)
 
-Other assoc.ordinal: [`cStat()`](cStat.md), [`kendallW()`](kendallW.md),
-[`ordAssocs()`](ordAssocs.md)
+Other assoc.ordinal:
+[`cStat()`](https://andrisignorell.github.io/DescToolsX/reference/cStat.md),
+[`kendallW()`](https://andrisignorell.github.io/DescToolsX/reference/kendallW.md),
+[`ordAssocs()`](https://andrisignorell.github.io/DescToolsX/reference/ordAssocs.md)
 
 ## Examples
 
@@ -165,6 +170,6 @@ set.seed(1)
 n <- 2e5
 system.time(conDisPairs(rnorm(n), rnorm(n)))
 #>    user  system elapsed 
-#>    0.08    0.00    0.08 
+#>   0.064   0.000   0.064 
 # }
 ```

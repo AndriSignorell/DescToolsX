@@ -31,7 +31,7 @@ tukeyBiweight(
 
   character string specifying the sidedness of the confidence interval
   (one of `"two.sided"` (default), `"left"` or `"right"`). See
-  [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+  [`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 - constant:
 
@@ -89,13 +89,19 @@ reproducible. Bootstrap arguments are passed through `...`:
 The biweight mean is a location estimator and therefore unbounded, so
 the open side of a one-sided interval is reported at \\\pm\infty\\ -
 unlike the bounded measures in this package, where it is reported at the
-range limit. See [`ConfidenceIntervals()`](ConfidenceIntervals.md).
+range limit. See
+[`ConfidenceIntervals()`](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md).
 
 ## See also
 
-Other location: [`gmean()`](gmean.md), [`hmean()`](hmean.md),
-[`hodgesLehmann()`](hodgesLehmann.md), [`huberM()`](huberM.md),
-[`meanX()`](meanX.md), [`medianX()`](medianX.md), [`modeX()`](modeX.md)
+Other location:
+[`gmean()`](https://andrisignorell.github.io/DescToolsX/reference/gmean.md),
+[`hmean()`](https://andrisignorell.github.io/DescToolsX/reference/hmean.md),
+[`hodgesLehmann()`](https://andrisignorell.github.io/DescToolsX/reference/hodgesLehmann.md),
+[`huberM()`](https://andrisignorell.github.io/DescToolsX/reference/huberM.md),
+[`meanX()`](https://andrisignorell.github.io/DescToolsX/reference/meanX.md),
+[`medianX()`](https://andrisignorell.github.io/DescToolsX/reference/medianX.md),
+[`modeX()`](https://andrisignorell.github.io/DescToolsX/reference/modeX.md)
 
 ## Examples
 
