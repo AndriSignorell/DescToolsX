@@ -259,7 +259,7 @@ week(x, method = "us")
 
 # day is both readable and writable
 day(x)
-#> [1] 22
+#> [1] 23
 day(x) <- 20
 x
 #> [1] "2026-12-20"
