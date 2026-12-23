@@ -121,13 +121,15 @@ Wilcoxon signed-rank (one-sample) resp. rank-sum (two-sample) test
 - Larger samples use the normal approximation with continuity and tie
   correction.
 
-The results agree with `wilcox.test(exact = TRUE, conf.int = TRUE)` (R
-\>= 4.6.0) in the two-sample case and in the one-sample case without
-ties. With ties,
-[`wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html) (R 4.6.1)
-takes the lower one-sample bound from \\P(V \> v)\\ instead of \\P(V \ge
-v)\\, one rank too narrow, with coverage below the nominal level;
-`hodgesLehmann()` uses \\P(V \ge v)\\. In the large-sample case
+Without ties (within or between the samples; in the one-sample case: in
+`abs(x)`, or zeros) the results agree with
+`wilcox.test(exact = TRUE, conf.int = TRUE)` (R \>= 4.6.0). With ties,
+the bounds agree with the p-values of
+`wilcox.test(mu = , exact = TRUE)`, but not always with its interval: R
+4.6 takes the lower one-sample bound from \\P(V \> v)\\ instead of \\P(V
+\ge v)\\, and R-devel (4.7.0, as of December 2026) uses the null
+distribution given the midranks at \\\mu = 0\\ for all \\\mu\\. In the
+large-sample case
 [`wilcox.test()`](https://rdrr.io/r/stats/wilcox.test.html) interpolates
 between Walsh averages with
 [`uniroot()`](https://rdrr.io/r/stats/uniroot.html), `hodgesLehmann()`

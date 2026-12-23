@@ -17,7 +17,7 @@ accept and refer here for what the values mean."><meta property="og:image" conte
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.977</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.978</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,36 +59,34 @@ accept and refer here for what the values mean.</p>
 
 
     <div class="section level2">
-    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
+<div class="section">
+<h3 id="common-arguments">Common arguments<a class="anchor" aria-label="anchor" href="#common-arguments"></a></h3>
 
-<dl><dt id="arg-conf-level">conf.level<a class="anchor" aria-label="anchor" href="#arg-conf-level"></a></dt>
-<dd><p>confidence level of the interval. <code>NA</code> returns only the
-point estimate. Dedicated interval functions such as <code><a href="https://andrisignorell.github.io/lumen/reference/meanCI.html" class="external-link">meanCI()</a></code> default
-to <code>0.95</code>; estimators that can add an interval to their result default
-to <code>NA</code>.</p></dd>
+<dl><dt><code>conf.level</code></dt>
+<dd><p>confidence level of the interval. <code>NA</code> returns only
+the point estimate. Dedicated interval functions such as
+<code><a href="https://andrisignorell.github.io/lumen/reference/meanCI.html" class="external-link">lumen::meanCI()</a></code> default to <code>0.95</code>; estimators that can add an
+interval to their result default to <code>NA</code>.</p></dd>
 
-
-<dt id="arg-sides">sides<a class="anchor" aria-label="anchor" href="#arg-sides"></a></dt>
-<dd><p>character string specifying the sidedness of the confidence
-interval. Must be one of <code>"two.sided"</code> (default), <code>"left"</code> or
-<code>"right"</code>. For a one-sided interval, the value names the side with
+<dt><code>sides</code></dt>
+<dd><p>character string specifying the sidedness of the
+confidence interval. Must be one of <code>"two.sided"</code> (default), <code>"left"</code>
+or <code>"right"</code>. For a one-sided interval, the value names the side with
 the finite bound. The initial letter is sufficient.</p></dd>
 
-
-<dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
+<dt><code>method</code></dt>
 <dd><p>character string specifying the interval method. The
 argument is present only where a function offers more than one method;
 the choices and the default are listed on the individual help page.</p></dd>
 
+<dt><code>...</code></dt>
+<dd><p>further arguments for the bootstrap: the number of
+resamples <code>R</code>, the interval type <code>type</code>, and <code>parallel</code> and <code>ncpus</code>.</p></dd>
 
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>further arguments for the bootstrap: the number of resamples
-<code>R</code>, the interval type <code>type</code>, and <code>parallel</code> and <code>ncpus</code>.</p></dd>
 
 </dl></div>
-    <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
 <div class="section">
 <h3 id="return-value">Return value<a class="anchor" aria-label="anchor" href="#return-value"></a></h3>

@@ -2,40 +2,6 @@
 
 Common arguments and conventions for formula interfaces in DescToolsX.
 
-## Arguments
-
-- formula:
-
-  formula describing the design, see section **Supported forms**. Which
-  forms a function accepts is documented on its own help page.
-
-- data:
-
-  optional matrix or data frame (or similar; see
-  [`stats::model.frame()`](https://rdrr.io/r/stats/model.frame.html))
-  containing the variables in the formula. A matrix is converted to a
-  data frame. If omitted or `NULL`, variables are taken from
-  `environment(formula)`.
-
-- subset:
-
-  optional expression specifying a subset of observations to be used in
-  the analysis. It is evaluated in `data` first, then in
-  `environment(formula)`, and applied before missing values are handled.
-
-- na.action:
-
-  function specifying how missing values are handled, passed to
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
-  The resolver's default
-  [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html) keeps
-  incomplete cases in the model frame, so the function itself can count
-  and report them (as
-  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
-  does) before removing them.
-  [`stats::na.omit()`](https://rdrr.io/r/stats/na.fail.html) drops them
-  beforehand.
-
 ## Details
 
 Formula interfaces in DescToolsX are resolved consistently by
@@ -52,6 +18,40 @@ Besides the model frame, the resolver returns the row positions of the
 retained observations in the original data. Functions that align
 external vectors with the model frame (e.g. an ordering variable after
 `subset` and `na.action`) use these instead of recomputing them.
+
+## Common arguments
+
+- `formula`:
+
+  formula describing the design, see section **Supported forms**. Which
+  forms a function accepts is documented on its own help page.
+
+- `data`:
+
+  optional matrix or data frame (or similar; see
+  [`stats::model.frame()`](https://rdrr.io/r/stats/model.frame.html))
+  containing the variables in the formula. A matrix is converted to a
+  data frame. If omitted or `NULL`, variables are taken from
+  `environment(formula)`.
+
+- `subset`:
+
+  optional expression specifying a subset of observations to be used in
+  the analysis. It is evaluated in `data` first, then in
+  `environment(formula)`, and applied before missing values are handled.
+
+- `na.action`:
+
+  function specifying how missing values are handled, passed to
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
+  The resolver's default
+  [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html) keeps
+  incomplete cases in the model frame, so the function itself can count
+  and report them (as
+  [`desc()`](https://andrisignorell.github.io/DescToolsX/reference/Desc.md)
+  does) before removing them.
+  [`stats::na.omit()`](https://rdrr.io/r/stats/na.fail.html) drops them
+  beforehand.
 
 ## Supported forms
 

@@ -87,32 +87,27 @@ plot(x, main = x$meta$main, ...)
 
 - formula:
 
-  formula describing the design, see section **Supported forms**. Which
-  forms a function accepts is documented on its own help page.
+  formula of the form `y ~ x`, or `y ~ 1` for a single variable. With
+  several terms on the right-hand side, `y` is described by each of them
+  in turn. See
+  [Formulas](https://andrisignorell.github.io/DescToolsX/reference/Formulas.md).
 
 - data:
 
-  optional matrix or data frame (or similar; see
-  [`stats::model.frame()`](https://rdrr.io/r/stats/model.frame.html))
-  containing the variables in the formula. A matrix is converted to a
-  data frame. If omitted or `NULL`, variables are taken from
-  `environment(formula)`.
+  optional matrix or data frame containing the variables in the formula.
+  If omitted, they are taken from `environment(formula)`.
 
 - subset:
 
-  optional expression specifying a subset of observations to be used in
-  the analysis. It is evaluated in `data` first, then in
-  `environment(formula)`, and applied before missing values are handled.
+  optional expression specifying a subset of observations, evaluated in
+  `data` and applied before missing values are handled.
 
 - na.action:
 
-  function specifying how missing values are handled, passed to
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
-  The resolver's default
-  [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html) keeps
-  incomplete cases in the model frame, so the function itself can count
-  and report them (as `desc()` does) before removing them.
-  [`stats::na.omit()`](https://rdrr.io/r/stats/na.fail.html) drops them
+  function specifying how missing values are handled. The default
+  [`na.pass()`](https://rdrr.io/r/stats/na.fail.html) keeps incomplete
+  cases, so that they are counted and reported;
+  [`na.omit()`](https://rdrr.io/r/stats/na.fail.html) drops them
   beforehand.
 
 - main:

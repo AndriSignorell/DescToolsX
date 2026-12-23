@@ -2,57 +2,6 @@
 
 All agreement measures in this package share a common interface.
 
-## Arguments
-
-- x:
-
-  matrix or data frame of ratings (subjects x raters), or a single
-  vector if `y` is provided.
-
-- y:
-
-  optional second vector for two raters.
-
-- conf.level:
-
-  confidence level for confidence intervals. If `NA`, no confidence
-  interval is computed.
-
-- sides:
-
-  character string specifying the side of the confidence interval, one
-  of `"two.sided"` (default), `"left"` or `"right"`. It names the side
-  on which the *finite* bound lies, not the direction of an alternative
-  hypothesis - see
-  [ConfidenceIntervals](https://andrisignorell.github.io/DescToolsX/reference/ConfidenceIntervals.md)
-  for the full definition and for the difference to DescTools.
-
-- method:
-
-  method used for inference; available methods depend on the measure.
-
-- weights:
-
-  optional weighting scheme for ordinal data (e.g. "linear",
-  "quadratic").
-
-- model:
-
-  model for the ICC, `"one-way"` or `"two-way"`.
-
-- type:
-
-  type of ICC, `"consistency"` or `"agreement"`.
-
-- unit:
-
-  unit of the ICC, `"single"` or `"average"`.
-
-- ...:
-
-  additional arguments passed to helper functions (e.g. bootstrap
-  routines).
-
 ## Details
 
 Agreement is defined between two or more raters evaluating the same
@@ -93,13 +42,14 @@ estimation procedures.
 
 Some agreement measures define additional parameters such as:
 
-- `weights` (for ordinal agreement)
+- `weights`, the weighting scheme for ordinal data (e.g. `"linear"`,
+  `"quadratic"`)
 
-- `model` (for ICC variants)
+- `model`, the model for the ICC (`"one-way"` or `"two-way"`)
 
-- `type` (consistency vs. absolute agreement)
+- `type`, the type of ICC (`"consistency"` or `"agreement"`)
 
-- `unit` (single vs. average rating)
+- `unit`, the unit of the ICC (`"single"` or `"average"`)
 
 **Function List**
 

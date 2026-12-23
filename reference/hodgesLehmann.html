@@ -17,7 +17,7 @@ by John Monahan (1984)."><meta property="og:image" content="https://andrisignore
 
     <a class="navbar-brand me-2" href="../index.html">DescToolsX</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.977</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.978</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -165,14 +165,17 @@ the exact null distribution: the classic one without ties, the
 conditional (permutation) distribution given the midranks with ties.</p></li>
 <li><p>Larger samples use the normal approximation with continuity and
 tie correction.</p></li>
-</ul><p>The results agree with <code>wilcox.test(exact = TRUE, conf.int = TRUE)</code>
-(R &gt;= 4.6.0) in the two-sample case and in the one-sample case without
-ties. With ties, <code><a href="https://rdrr.io/r/stats/wilcox.test.html" class="external-link">wilcox.test()</a></code> (R 4.6.1) takes the lower one-sample
-bound from \(P(V &gt; v)\) instead of \(P(V \ge v)\), one rank too
-narrow, with coverage below the nominal level; <code>hodgesLehmann()</code> uses
-\(P(V \ge v)\). In the large-sample case <code><a href="https://rdrr.io/r/stats/wilcox.test.html" class="external-link">wilcox.test()</a></code> interpolates
-between Walsh averages with <code><a href="https://rdrr.io/r/stats/uniroot.html" class="external-link">uniroot()</a></code>, <code>hodgesLehmann()</code> returns the
-order statistics that bound the inverted test.
+</ul><p>Without ties (within or between the samples; in the one-sample case: in
+<code>abs(x)</code>, or zeros) the results agree with
+<code>wilcox.test(exact = TRUE, conf.int = TRUE)</code> (R &gt;= 4.6.0). With ties, the
+bounds agree with the p-values of <code>wilcox.test(mu = , exact = TRUE)</code>, but
+not always with its interval: R 4.6 takes the lower one-sample bound from
+\(P(V &gt; v)\) instead of \(P(V \ge v)\), and R-devel (4.7.0, as of
+December 2026) uses the null distribution given the midranks at
+\(\mu = 0\) for all \(\mu\). In the large-sample case
+<code><a href="https://rdrr.io/r/stats/wilcox.test.html" class="external-link">wilcox.test()</a></code> interpolates between Walsh averages with <code><a href="https://rdrr.io/r/stats/uniroot.html" class="external-link">uniroot()</a></code>,
+<code>hodgesLehmann()</code> returns the order statistics that bound the inverted
+test.
 If the requested level is not attainable (very small samples, e.g.
 \(n \le 5\) at 95\<!-- %), the bound is infinite and a warning is issued. --></p>
 <p><strong>Bootstrap interval.</strong> If all bootstrap replicates coincide (e.g.

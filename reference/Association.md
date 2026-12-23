@@ -2,17 +2,6 @@
 
 All association measures in this package share a common interface.
 
-## Arguments
-
-- x:
-
-  either a contingency table, a two-column object (matrix, data.frame or
-  list), or a vector of observations (together with `y`).
-
-- y:
-
-  optional second vector. If `x` is not a vector, `y` must be `NULL`.
-
 ## Details
 
 The association is defined between two variables that can be provided to

@@ -4,35 +4,35 @@ Arguments shared by the confidence interval functions in this package,
 documented once. Individual functions describe only which values they
 accept and refer here for what the values mean.
 
-## Arguments
+## Details
 
-- conf.level:
+### Common arguments
+
+- `conf.level`:
 
   confidence level of the interval. `NA` returns only the point
   estimate. Dedicated interval functions such as
-  [`meanCI()`](https://andrisignorell.github.io/lumen/reference/meanCI.html)
+  [`lumen::meanCI()`](https://andrisignorell.github.io/lumen/reference/meanCI.html)
   default to `0.95`; estimators that can add an interval to their result
   default to `NA`.
 
-- sides:
+- `sides`:
 
   character string specifying the sidedness of the confidence interval.
   Must be one of `"two.sided"` (default), `"left"` or `"right"`. For a
   one-sided interval, the value names the side with the finite bound.
   The initial letter is sufficient.
 
-- method:
+- `method`:
 
   character string specifying the interval method. The argument is
   present only where a function offers more than one method; the choices
   and the default are listed on the individual help page.
 
-- ...:
+- `...`:
 
   further arguments for the bootstrap: the number of resamples `R`, the
   interval type `type`, and `parallel` and `ncpus`.
-
-## Details
 
 ### Return value
 
