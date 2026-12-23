@@ -40,10 +40,11 @@
 #'
 #' Some agreement measures define additional parameters such as:
 #' \itemize{
-#'   \item `weights` (for ordinal agreement)
-#'   \item `model` (for ICC variants)
-#'   \item `type` (consistency vs. absolute agreement)
-#'   \item `unit` (single vs. average rating)
+#'   \item `weights`, the weighting scheme for ordinal data
+#'     (e.g. `"linear"`, `"quadratic"`)
+#'   \item `model`, the model for the ICC (`"one-way"` or `"two-way"`)
+#'   \item `type`, the type of ICC (`"consistency"` or `"agreement"`)
+#'   \item `unit`, the unit of the ICC (`"single"` or `"average"`)
 #' }
 #'
 #'
@@ -63,27 +64,6 @@
 #'   \verb{  }[icc]              \tab Intraclass Correlation (ICC) \cr
 #'   \verb{  }[ccc]           \tab Lin's Concordance Correlation \cr
 #' }
-#'
-#' @param x matrix or data frame of ratings (subjects x raters),
-#'   or a single vector if `y` is provided.
-#' @param y optional second vector for two raters.
-#' @param conf.level confidence level for confidence intervals.
-#'   If `NA`, no confidence interval is computed.
-#' @param sides character string specifying the side of the confidence
-#'   interval, one of `"two.sided"` (default), `"left"` or
-#'   `"right"`. It names the side on which the *finite* bound
-#'   lies, not the direction of an alternative hypothesis - see
-#'   [ConfidenceIntervals] for the full definition and for the
-#'   difference to \pkg{DescTools}.
-#' @param method method used for inference; available methods depend on the
-#' measure.
-#' @param weights optional weighting scheme for ordinal data
-#'   (e.g. "linear", "quadratic").
-#' @param model model for the ICC, `"one-way"` or `"two-way"`.
-#' @param type type of ICC, `"consistency"` or `"agreement"`.
-#' @param unit unit of the ICC, `"single"` or `"average"`.
-#' @param ... additional arguments passed to helper functions
-#'   (e.g. bootstrap routines).
 #'
 #' @references
 #' Cohen, J. (1960) A coefficient of agreement for nominal scales.

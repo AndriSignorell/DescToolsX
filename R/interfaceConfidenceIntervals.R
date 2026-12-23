@@ -7,24 +7,25 @@
 #'
 #' @name ConfidenceIntervals
 #'
-#' @param conf.level confidence level of the interval. `NA` returns only the
-#'   point estimate. Dedicated interval functions such as [meanCI()] default
-#'   to `0.95`; estimators that can add an interval to their result default
-#'   to `NA`.
-#'
-#' @param sides character string specifying the sidedness of the confidence
-#'   interval. Must be one of `"two.sided"` (default), `"left"` or
-#'   `"right"`. For a one-sided interval, the value names the side with
-#'   the finite bound. The initial letter is sufficient.
-#'
-#' @param method character string specifying the interval method. The
-#'   argument is present only where a function offers more than one method;
-#'   the choices and the default are listed on the individual help page.
-#'
-#' @param ... further arguments for the bootstrap: the number of resamples
-#'   `R`, the interval type `type`, and `parallel` and `ncpus`.
-#'
 #' @details
+#' \subsection{Common arguments}{
+#' \describe{
+#'   \item{`conf.level`}{confidence level of the interval. `NA` returns only
+#'     the point estimate. Dedicated interval functions such as
+#'     [lumen::meanCI()] default to `0.95`; estimators that can add an
+#'     interval to their result default to `NA`.}
+#'   \item{`sides`}{character string specifying the sidedness of the
+#'     confidence interval. Must be one of `"two.sided"` (default), `"left"`
+#'     or `"right"`. For a one-sided interval, the value names the side with
+#'     the finite bound. The initial letter is sufficient.}
+#'   \item{`method`}{character string specifying the interval method. The
+#'     argument is present only where a function offers more than one method;
+#'     the choices and the default are listed on the individual help page.}
+#'   \item{`...`}{further arguments for the bootstrap: the number of
+#'     resamples `R`, the interval type `type`, and `parallel` and `ncpus`.}
+#' }
+#' }
+#'
 #' \subsection{Return value}{
 #' With `conf.level = NA` the functions return the point estimate as an
 #' unnamed scalar. With a confidence level they return a named numeric vector

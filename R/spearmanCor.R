@@ -23,7 +23,7 @@
 #' `[-1, uci]`. Since rho is bounded, the open side is reported at the
 #' range boundary rather than as infinite.
 #' 
-#' @inheritParams Association
+#' @inheritParams cramerV
 #' 
 #' @param conf.level confidence level of the interval. If set to `NA`
 #'   (the default), only the point estimate is returned.

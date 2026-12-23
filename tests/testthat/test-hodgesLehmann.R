@@ -353,7 +353,7 @@ test_that("degenerate bootstrap cases keep the documented shape", {
 
 # == exact (rank-based) interval ===============================================
 
-test_that("exact interval reproduces wilcox.test(exact = TRUE)", {
+test_that("exact interval reproduces wilcox.test(exact = TRUE) without ties", {
 
   set.seed(8)
   sidesMap <- c(two.sided = "two.sided", left = "greater", right = "less")
@@ -363,26 +363,77 @@ test_that("exact interval reproduces wilcox.test(exact = TRUE)", {
 
   for (i in 1:40) {
     # n >= 10: every level used here is attainable
-    x  <- round(rnorm(sample(10:30, 1), 1), 3)
-    y  <- round(rnorm(sample(6:30, 1)), 3)
-    xt <- sample(0:8, length(x), replace = TRUE) / 2     # with ties
-    yt <- sample(0:8, length(y), replace = TRUE) / 2
+    # (not rounded: a single tie, also between x and y, would switch
+    # wilcox.test() to its conditional branch)
+    x  <- rnorm(sample(10:30, 1), 1)
+    y  <- rnorm(sample(6:30, 1))
     cl <- sample(c(0.8, 0.9, 0.95, 0.99), 1)
 
     for (sd in names(sidesMap)) {
       hl <- function(...) unname(hodgesLehmann(..., conf.level = cl, sides = sd)[2:3])
 
-      # two-sample, also with ties (exact conditional branch)
-      expect_equal(hl(x, y),   wt(x, y,   cl = cl, sd = sd))
-      expect_equal(hl(xt, yt), wt(xt, yt, cl = cl, sd = sd))
+      expect_equal(hl(x, y), wt(x, y, cl = cl, sd = sd))
 
-      # one-sample only where wilcox.test() stays in its unconditional
-      # branch: its conditional branch (R 4.6) takes the lower bound from
-      # P(V > v) instead of P(V >= v), one rank too narrow - see the
-      # reference test below
-      if (!anyDuplicated(abs(x)) && all(x != 0))
-        expect_equal(hl(x), wt(x, cl = cl, sd = sd))
+      expect_equal(hl(x),    wt(x,    cl = cl, sd = sd))
     }
+  }
+})
+
+
+test_that("exact interval under ties inverts the p-values of wilcox.test()", {
+
+  # Compared with the p-values, not with wilcox.test()$conf.int: its
+  # conditional intervals do not invert its own test - R 4.6 uses P(V > v)
+  # for the lower one-sample bound, R-devel (r91143) the midranks at mu = 0
+  # for all mu.
+  # A bound is correct if the test rejects just outside and accepts just
+  # inside, "just" being the midpoint to the neighbouring candidate.
+  expectInverts <- function(x, y = NULL, cl) {
+
+    d <- if (is.null(y)) { w <- outer(x, x, "+") / 2; w[upper.tri(w, TRUE)] }
+         else outer(x, y, "-")
+    u <- sort(unique(as.vector(d)))
+    u <- c(u[1L] - 2, u, u[length(u)] + 2)
+    p <- function(mu, alt)
+      wilcox.test(x, y, mu = mu, alternative = alt, exact = TRUE)$p.value
+    tol <- 1e-10
+
+    for (sd in c("two.sided", "left", "right")) {
+      ci    <- hodgesLehmann(x, y, conf.level = cl, sides = sd)
+      alpha <- (1 - cl) / if (sd == "two.sided") 2 else 1
+
+      if (sd != "right") {
+        k <- match(ci[["lci"]], u)
+        expect_lte(p((u[k - 1L] + u[k]) / 2, "greater"), alpha + tol)
+        expect_gt( p((u[k] + u[k + 1L]) / 2, "greater"), alpha + tol)
+      }
+      if (sd != "left") {
+        k <- match(ci[["uci"]], u)
+        expect_lte(p((u[k] + u[k + 1L]) / 2, "less"), alpha + tol)
+        expect_gt( p((u[k - 1L] + u[k]) / 2, "less"), alpha + tol)
+      }
+    }
+  }
+
+  # the two cases (99%, left) that differ from wilcox.test()$conf.int in
+  # R-devel
+  expectInverts(c(4, 2, 0.5, 0, 2, 3, 1, 1, 1, 0.5, 2.5, 3.5, 4, 3.5, 2, 1.5,
+                  4, 3.5, 3.5, 0, 2.5, 3, 0, 0, 1, 4),
+                c(4, 1.5, 3, 1, 2, 3, 0.5, 1, 1, 0.5, 3.5, 1, 2, 1.5, 0.5),
+                cl = 0.99)
+  expectInverts(c(2, 2, 4, 2.5, 4, 1, 4, 0, 3.5, 1.5, 2, 0.5, 4, 1, 4, 3.5,
+                  0.5, 2, 0, 2.5, 3, 1.5, 1.5, 0),
+                c(1, 4, 0, 4, 2, 3.5, 1, 0.5, 4, 1.5, 2.5, 4, 3.5),
+                cl = 0.99)
+
+  # n >= 10: every level used here is attainable
+  set.seed(8)
+  for (i in 1:15) {
+    x  <- sample(0:8, sample(10:30, 1), replace = TRUE) / 2
+    y  <- sample(0:8, sample(6:30, 1), replace = TRUE) / 2
+    cl <- sample(c(0.8, 0.9, 0.95, 0.99), 1)
+    expectInverts(x, y, cl = cl)
+    expectInverts(x, cl = cl)
   }
 })
 

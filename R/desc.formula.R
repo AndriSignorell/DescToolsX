@@ -1,6 +1,15 @@
 
 
-#' @inheritParams Formulas
+#' @param formula formula of the form `y ~ x`, or `y ~ 1` for a single
+#'   variable. With several terms on the right-hand side, `y` is described
+#'   by each of them in turn. See [Formulas].
+#' @param data optional matrix or data frame containing the variables in the
+#'   formula. If omitted, they are taken from `environment(formula)`.
+#' @param subset optional expression specifying a subset of observations,
+#'   evaluated in `data` and applied before missing values are handled.
+#' @param na.action function specifying how missing values are handled. The
+#'   default [na.pass()] keeps incomplete cases, so that they are counted
+#'   and reported; [na.omit()] drops them beforehand.
 #' @rdname desc
 #' @method desc formula
 #' @export

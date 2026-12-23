@@ -2,7 +2,7 @@
 # Package Suite — Design Rules & Architecture
 
 Scope: DescToolsX · lumen · pharos · bedrock · alloy · pons · swissValet · helvetia  
-Version: 0.7.8  
+Version: 0.7.12  
 Maintainer: Andri Signorell
 
 ---
@@ -2865,8 +2865,8 @@ data-recode-overview
 
 The overview page is a `NULL`-documented roxygen block: it carries
 `@name`, a description with a short grouped table of member functions
-(one table per sub-group, if sub-groups exist), and the same `@family` tag
-as its members, but no `@export` and no function body.
+(one table per sub-group, if sub-groups exist), but no `@family`, no
+`@export` and no function body.
 
 ```r
 #' String Functions in pharos
@@ -2890,10 +2890,38 @@ as its members, but no `@export` and no function body.
 #' | [strLen()] | String length |
 #' | ... | ... |
 #'
-#' @family string
 #' @name string-overview
 NULL
 ```
+
+### No `@param` on `NULL` blocks
+
+An overview or interface page (`Association`, `Agreement`,
+`ConfidenceIntervals`, `Formulas`) never carries `@param`. It documents no
+function, so roxygen2 writes `\arguments` without `\usage`, and
+`R CMD check --as-cran` reports
+
+```text
+Rd files without \usage:
+\arguments should not be documented without \usage.
+```
+
+This NOTE has already led to a rejection by CRAN.
+
+- **Explaining shared arguments:** as a `\describe{}` list in a section
+  "Common arguments" of the page.
+- **Inheriting them:** `@inheritParams` points to a real function, never to
+  the overview page. `gkLambda()`, `contCoef()` and `spearmanCor()` inherit
+  `x` and `y` from `cramerV()`.
+- **`@noRd` blocks** are no source either: they produce no topic, so
+  nothing can be inherited from them.
+
+`@keywords internal` exempts a page from the check, but also removes it from
+the help index. It is acceptable for a page that only serves as a source for
+`@inheritParams` (`Formulas` in lumen), not for one that users are meant to
+find.
+
+*Decided 2026-12-23.*
 
 ### Linking member functions to the overview page
 
@@ -3139,9 +3167,9 @@ This separation is authoritative. Do not use `@concept` for navigation, and do n
 
 **Exemption:** functions documented under a §11.1d overview page carry
 **no** `@family` tag at all — the overview page's curated table replaces
-the auto-generated cross-link list. This is the only case where a
-function may have zero `@family` tags; every other exported function
-still requires exactly one.
+the auto-generated cross-link list. The overview page itself carries none
+either. This is the only case where a function may have zero `@family`
+tags; every other exported function still requires exactly one.
 
 ### Naming convention
 
@@ -3311,22 +3339,17 @@ Superseded a flat, pre-redesign taxonomy (`data.manipulation`, `data.inspection`
 
 | Family | Contents |
 |---|---|
-| `modelling` | fitMod, predict.FitMod, print.FitMod |
+| `modelling` | fitMod, logitFirth, predict.FitMod, predictSql, predictors, print.FitMod, plot.FitMod, classification-metrics, regression-metrics |
 | `model.comparison` | tMod, tModSummary |
-| `regression.utils` | coefCI, pseudoRSq, rSq, vif, refLevel, varImp, … |
-| `roc` | roc, bestCut, confint.roc |
+| `roc` | roc, confint.roc, rocTest, bestCut, lift |
 | `tree` | bestTree, cParam, leafRates, node, rules, splits, plot.rpart |
-| `data.split` | splitTrainTest |
+| `data.split` | splitTrainTest, crossVal |
+| *(none — see `regression-overview`)* | coefCI, pseudoRSq, rSq, coefDiffCI, vif, model.matrix.gls, refLevel, response, varImp, plot.varImp |
+| *(none — see `model-diagnostics-overview`)* | plotBinnedResid, plotCalibration, quantileResid, plotInfluence, plotSeparation, plotPartialResid, binnedResid, panelBinnedResid |
 
-
-**alloy**
-
-| Family | Contents |
-|---|---|
-| `modelling` | `fitMod`, `predict.FitMod`, `print.FitMod`, `plot.FitMod` |
-| `model.metrics` | `auc`, `brierScore`, `cStat`, prediction error |
-| `roc` | `roc`, `confint.roc`, `bestCut` |
-| `model.selection` | `drop1`-Varianten, `vif`, stepwise helpers |
+*Verified against the `@family` tags in source, 2026-12-23 (alloy
+0.0.0.932 with the corrections of that day). `regression.utils` was retired
+in favour of its overview page.*
 
 
 **helvetia**

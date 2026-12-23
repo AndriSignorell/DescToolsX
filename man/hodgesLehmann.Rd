@@ -100,14 +100,17 @@ conditional (permutation) distribution given the midranks with ties.
 \item Larger samples use the normal approximation with continuity and
 tie correction.
 }
-The results agree with \code{wilcox.test(exact = TRUE, conf.int = TRUE)}
-(R >= 4.6.0) in the two-sample case and in the one-sample case without
-ties. With ties, \code{wilcox.test()} (R 4.6.1) takes the lower one-sample
-bound from \eqn{P(V > v)} instead of \eqn{P(V \ge v)}, one rank too
-narrow, with coverage below the nominal level; \code{hodgesLehmann()} uses
-\eqn{P(V \ge v)}. In the large-sample case \code{wilcox.test()} interpolates
-between Walsh averages with \code{\link[=uniroot]{uniroot()}}, \code{hodgesLehmann()} returns the
-order statistics that bound the inverted test.
+Without ties (within or between the samples; in the one-sample case: in
+\code{abs(x)}, or zeros) the results agree with
+\code{wilcox.test(exact = TRUE, conf.int = TRUE)} (R >= 4.6.0). With ties, the
+bounds agree with the p-values of \code{wilcox.test(mu = , exact = TRUE)}, but
+not always with its interval: R 4.6 takes the lower one-sample bound from
+\eqn{P(V > v)} instead of \eqn{P(V \ge v)}, and R-devel (4.7.0, as of
+December 2026) uses the null distribution given the midranks at
+\eqn{\mu = 0} for all \eqn{\mu}. In the large-sample case
+\code{wilcox.test()} interpolates between Walsh averages with \code{\link[=uniroot]{uniroot()}},
+\code{hodgesLehmann()} returns the order statistics that bound the inverted
+test.
 If the requested level is not attainable (very small samples, e.g.
 \eqn{n \le 5} at 95\\%), the bound is infinite and a warning is issued.
 

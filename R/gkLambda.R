@@ -15,7 +15,7 @@
 #' lambda(C|R) and lambda(R|C). lambda (asymmetric and symmetric) has a scale
 #' ranging from 0 to 1. 
 #' 
-#' @inheritParams Association
+#' @inheritParams cramerV
 #' 
 #' @param direction type of lambda. Can be one out of `"symmetric"`
 #' (default), `"row"`, `"column"` (abbreviations are allowed).  If

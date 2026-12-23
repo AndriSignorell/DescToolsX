@@ -3,37 +3,6 @@
 \name{Agreement}
 \alias{Agreement}
 \title{Agreement Measures - Common Interface}
-\arguments{
-\item{x}{matrix or data frame of ratings (subjects x raters),
-or a single vector if \code{y} is provided.}
-
-\item{y}{optional second vector for two raters.}
-
-\item{conf.level}{confidence level for confidence intervals.
-If \code{NA}, no confidence interval is computed.}
-
-\item{sides}{character string specifying the side of the confidence
-interval, one of \code{"two.sided"} (default), \code{"left"} or
-\code{"right"}. It names the side on which the \emph{finite} bound
-lies, not the direction of an alternative hypothesis - see
-\link{ConfidenceIntervals} for the full definition and for the
-difference to \pkg{DescTools}.}
-
-\item{method}{method used for inference; available methods depend on the
-measure.}
-
-\item{weights}{optional weighting scheme for ordinal data
-(e.g. "linear", "quadratic").}
-
-\item{model}{model for the ICC, \code{"one-way"} or \code{"two-way"}.}
-
-\item{type}{type of ICC, \code{"consistency"} or \code{"agreement"}.}
-
-\item{unit}{unit of the ICC, \code{"single"} or \code{"average"}.}
-
-\item{...}{additional arguments passed to helper functions
-(e.g. bootstrap routines).}
-}
 \description{
 All agreement measures in this package share a common interface.
 }
@@ -74,10 +43,11 @@ additional estimation procedures.
 
 Some agreement measures define additional parameters such as:
 \itemize{
-\item \code{weights} (for ordinal agreement)
-\item \code{model} (for ICC variants)
-\item \code{type} (consistency vs. absolute agreement)
-\item \code{unit} (single vs. average rating)
+\item \code{weights}, the weighting scheme for ordinal data
+(e.g. \code{"linear"}, \code{"quadratic"})
+\item \code{model}, the model for the ICC (\code{"one-way"} or \code{"two-way"})
+\item \code{type}, the type of ICC (\code{"consistency"} or \code{"agreement"})
+\item \code{unit}, the unit of the ICC (\code{"single"} or \code{"average"})
 }
 
 \strong{Function List}

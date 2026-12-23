@@ -5,25 +5,25 @@
 #'
 #' @name Formulas
 #'
-#' @param formula formula describing the design, see section
-#'   **Supported forms**. Which forms a function accepts is documented on
-#'   its own help page.
-#'
-#' @param data optional matrix or data frame (or similar; see
-#'   [stats::model.frame()]) containing the variables in the formula.
-#'   A matrix is converted to a data frame. If omitted or `NULL`,
-#'   variables are taken from `environment(formula)`.
-#'
-#' @param subset optional expression specifying a subset of observations
-#'   to be used in the analysis. It is evaluated in `data` first, then in
-#'   `environment(formula)`, and applied before missing values are
-#'   handled.
-#'
-#' @param na.action function specifying how missing values are handled,
-#'   passed to [bedrock::resolveFormula()]. The resolver's default
-#'   [stats::na.pass()] keeps incomplete cases in the model frame, so the
-#'   function itself can count and report them (as [desc()] does) before
-#'   removing them. [stats::na.omit()] drops them beforehand.
+#' @section Common arguments:
+#' \describe{
+#'   \item{`formula`}{formula describing the design, see section
+#'     **Supported forms**. Which forms a function accepts is documented on
+#'     its own help page.}
+#'   \item{`data`}{optional matrix or data frame (or similar; see
+#'     [stats::model.frame()]) containing the variables in the formula.
+#'     A matrix is converted to a data frame. If omitted or `NULL`,
+#'     variables are taken from `environment(formula)`.}
+#'   \item{`subset`}{optional expression specifying a subset of observations
+#'     to be used in the analysis. It is evaluated in `data` first, then in
+#'     `environment(formula)`, and applied before missing values are
+#'     handled.}
+#'   \item{`na.action`}{function specifying how missing values are handled,
+#'     passed to [bedrock::resolveFormula()]. The resolver's default
+#'     [stats::na.pass()] keeps incomplete cases in the model frame, so the
+#'     function itself can count and report them (as [desc()] does) before
+#'     removing them. [stats::na.omit()] drops them beforehand.}
+#' }
 #'
 #' @section Supported forms:
 #' \describe{

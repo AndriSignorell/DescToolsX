@@ -3,27 +3,6 @@
 \name{Formulas}
 \alias{Formulas}
 \title{Formula Interfaces - Common Arguments}
-\arguments{
-\item{formula}{formula describing the design, see section
-\strong{Supported forms}. Which forms a function accepts is documented on
-its own help page.}
-
-\item{data}{optional matrix or data frame (or similar; see
-\code{\link[stats:model.frame]{stats::model.frame()}}) containing the variables in the formula.
-A matrix is converted to a data frame. If omitted or \code{NULL},
-variables are taken from \code{environment(formula)}.}
-
-\item{subset}{optional expression specifying a subset of observations
-to be used in the analysis. It is evaluated in \code{data} first, then in
-\code{environment(formula)}, and applied before missing values are
-handled.}
-
-\item{na.action}{function specifying how missing values are handled,
-passed to \code{\link[bedrock:resolveFormula]{bedrock::resolveFormula()}}. The resolver's default
-\code{\link[stats:na.pass]{stats::na.pass()}} keeps incomplete cases in the model frame, so the
-function itself can count and report them (as \code{\link[=desc]{desc()}} does) before
-removing them. \code{\link[stats:na.omit]{stats::na.omit()}} drops them beforehand.}
-}
 \description{
 Common arguments and conventions for formula interfaces in DescToolsX.
 }
@@ -42,6 +21,28 @@ retained observations in the original data. Functions that align
 external vectors with the model frame (e.g. an ordering variable after
 \code{subset} and \code{na.action}) use these instead of recomputing them.
 }
+\section{Common arguments}{
+
+\describe{
+\item{\code{formula}}{formula describing the design, see section
+\strong{Supported forms}. Which forms a function accepts is documented on
+its own help page.}
+\item{\code{data}}{optional matrix or data frame (or similar; see
+\code{\link[stats:model.frame]{stats::model.frame()}}) containing the variables in the formula.
+A matrix is converted to a data frame. If omitted or \code{NULL},
+variables are taken from \code{environment(formula)}.}
+\item{\code{subset}}{optional expression specifying a subset of observations
+to be used in the analysis. It is evaluated in \code{data} first, then in
+\code{environment(formula)}, and applied before missing values are
+handled.}
+\item{\code{na.action}}{function specifying how missing values are handled,
+passed to \code{\link[bedrock:resolveFormula]{bedrock::resolveFormula()}}. The resolver's default
+\code{\link[stats:na.pass]{stats::na.pass()}} keeps incomplete cases in the model frame, so the
+function itself can count and report them (as \code{\link[=desc]{desc()}} does) before
+removing them. \code{\link[stats:na.omit]{stats::na.omit()}} drops them beforehand.}
+}
+}
+
 \section{Supported forms}{
 
 \describe{

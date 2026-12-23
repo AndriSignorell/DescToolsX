@@ -3,14 +3,6 @@
 \name{Association}
 \alias{Association}
 \title{Association Measures - Common Interface}
-\arguments{
-\item{x}{either a contingency table, a two-column object
-(matrix, data.frame or list), or a vector of observations
-(together with \code{y}).}
-
-\item{y}{optional second vector. If \code{x} is not a vector,
-\code{y} must be \code{NULL}.}
-}
 \description{
 All association measures in this package share a common interface.
 }

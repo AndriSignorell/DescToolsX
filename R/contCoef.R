@@ -5,7 +5,7 @@
 #' `x` and `y` are supplied, the table is constructed first; see
 #' [Association()].
 #'
-#' @inheritParams Association
+#' @inheritParams cramerV
 #'
 #' @param correct logical; whether Sakoda's adjusted Pearson's C should be
 #' returned; defaults to `FALSE`.

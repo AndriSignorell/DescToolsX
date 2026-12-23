@@ -3,30 +3,30 @@
 \name{ConfidenceIntervals}
 \alias{ConfidenceIntervals}
 \title{Confidence Interval Interface - Common Arguments}
-\arguments{
-\item{conf.level}{confidence level of the interval. \code{NA} returns only the
-point estimate. Dedicated interval functions such as \code{\link[lumen:meanCI]{meanCI()}} default
-to \code{0.95}; estimators that can add an interval to their result default
-to \code{NA}.}
-
-\item{sides}{character string specifying the sidedness of the confidence
-interval. Must be one of \code{"two.sided"} (default), \code{"left"} or
-\code{"right"}. For a one-sided interval, the value names the side with
-the finite bound. The initial letter is sufficient.}
-
-\item{method}{character string specifying the interval method. The
-argument is present only where a function offers more than one method;
-the choices and the default are listed on the individual help page.}
-
-\item{...}{further arguments for the bootstrap: the number of resamples
-\code{R}, the interval type \code{type}, and \code{parallel} and \code{ncpus}.}
-}
 \description{
 Arguments shared by the confidence interval functions in this package,
 documented once. Individual functions describe only which values they
 accept and refer here for what the values mean.
 }
 \details{
+\subsection{Common arguments}{
+\describe{
+\item{\code{conf.level}}{confidence level of the interval. \code{NA} returns only
+the point estimate. Dedicated interval functions such as
+\code{\link[lumen:meanCI]{lumen::meanCI()}} default to \code{0.95}; estimators that can add an
+interval to their result default to \code{NA}.}
+\item{\code{sides}}{character string specifying the sidedness of the
+confidence interval. Must be one of \code{"two.sided"} (default), \code{"left"}
+or \code{"right"}. For a one-sided interval, the value names the side with
+the finite bound. The initial letter is sufficient.}
+\item{\code{method}}{character string specifying the interval method. The
+argument is present only where a function offers more than one method;
+the choices and the default are listed on the individual help page.}
+\item{\code{...}}{further arguments for the bootstrap: the number of
+resamples \code{R}, the interval type \code{type}, and \code{parallel} and \code{ncpus}.}
+}
+}
+
 \subsection{Return value}{
 With \code{conf.level = NA} the functions return the point estimate as an
 unnamed scalar. With a confidence level they return a named numeric vector

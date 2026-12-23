@@ -78,14 +78,17 @@
 #'   \item Larger samples use the normal approximation with continuity and
 #'     tie correction.
 #' }
-#' The results agree with `wilcox.test(exact = TRUE, conf.int = TRUE)`
-#' (R >= 4.6.0) in the two-sample case and in the one-sample case without
-#' ties. With ties, `wilcox.test()` (R 4.6.1) takes the lower one-sample
-#' bound from \eqn{P(V > v)} instead of \eqn{P(V \ge v)}, one rank too
-#' narrow, with coverage below the nominal level; `hodgesLehmann()` uses
-#' \eqn{P(V \ge v)}. In the large-sample case `wilcox.test()` interpolates
-#' between Walsh averages with [uniroot()], `hodgesLehmann()` returns the
-#' order statistics that bound the inverted test.
+#' Without ties (within or between the samples; in the one-sample case: in
+#' `abs(x)`, or zeros) the results agree with
+#' `wilcox.test(exact = TRUE, conf.int = TRUE)` (R >= 4.6.0). With ties, the
+#' bounds agree with the p-values of `wilcox.test(mu = , exact = TRUE)`, but
+#' not always with its interval: R 4.6 takes the lower one-sample bound from
+#' \eqn{P(V > v)} instead of \eqn{P(V \ge v)}, and R-devel (4.7.0, as of
+#' December 2026) uses the null distribution given the midranks at
+#' \eqn{\mu = 0} for all \eqn{\mu}. In the large-sample case
+#' `wilcox.test()` interpolates between Walsh averages with [uniroot()],
+#' `hodgesLehmann()` returns the order statistics that bound the inverted
+#' test.
 #' If the requested level is not attainable (very small samples, e.g.
 #' \eqn{n \le 5} at 95\%), the bound is infinite and a warning is issued.
 #'
@@ -287,8 +290,10 @@ hodgesLehmann <- function(x,
 #   * only the exact conditional distribution depends on the
 #     arrangement of the tie groups, i.e. on mu, and needs a search.
 # The lower bound is the first d(k) beyond which the upper tail
-# P(T >= t) exceeds alpha, as in wilcox.test() (R >= 4.6.0) - except that
-# its one-sample conditional branch uses P(V > v) there (off by one).
+# P(T >= t) exceeds alpha, i.e. the inversion of the p-values of
+# wilcox.test(mu = , exact = TRUE). Its own conditional intervals deviate:
+# one-sample P(V > v) in R 4.6 (off by one), midranks frozen at mu = 0 in
+# R-devel (r91143), one- and two-sample.
 
 .hlTol <- 10 * .Machine$double.eps
 

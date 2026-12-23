@@ -65,13 +65,6 @@
 #'    \verb{  }[polychorCor]      \tab Polychoric Correlation \cr
 #'    }
 #'
-#' @param x either a contingency table, a two-column object
-#'   (matrix, data.frame or list), or a vector of observations 
-#'   (together with `y`).
-#' @param y optional second vector. If `x` is not a vector,
-#'   `y` must be `NULL`.
-#'   
-#'
 #' @references 
 #' Cramer, H. (1946) *Mathematical Methods of Statistics*. Princeton
 #' University Press

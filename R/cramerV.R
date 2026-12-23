@@ -7,7 +7,11 @@
 #'
 #' Cramer's V ranges from 0 to 1, with 0 indicating statistical independence.
 #'
-#' @inheritParams Association
+#' @param x either a contingency table, a two-column object
+#'   (matrix, data.frame or list), or a vector of observations
+#'   (together with `y`).
+#' @param y optional second vector. If `x` is not a vector,
+#'   `y` must be `NULL`.
 #'
 #' @param correct logical; whether to apply the bias correction of Bergsma
 #' (2013); defaults to `FALSE`.
