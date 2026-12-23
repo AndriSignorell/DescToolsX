@@ -255,16 +255,20 @@ chainedIndex <- function(p, id, period, q = NULL,
     i0 <- rows[[j - 1L]][m[!is.na(m)]]
 
     nMatched[j] <- length(i1)
-    if (nMatched[j] == 0L) {
-      warning(sprintf("no matched items between periods %s and %s, link is NA",
-                      format(periods[j - 1L]), format(periods[j])))
-    } else {
+    if (nMatched[j] > 0L)
       link[j] <- .indexDispatch(p[i0], p[i1], q[i0], q[i1],
                                 estimator = estimator, na.rm = na.rm,
                                 argNames = c("p", "p", "q", "q"))
-    }
 
   }
+
+  # a single warning, however many breaks there are
+  gap <- which(nMatched == 0L)
+  if (length(gap) > 0L)
+    warning("no matched items between periods ",
+            paste(as.character(periods[gap - 1L]), "and",
+                  as.character(periods[gap]), collapse = ", "),
+            ", link is NA")
 
   # chain forward and backward from the base period, so that a missing link
   # only affects the periods beyond it

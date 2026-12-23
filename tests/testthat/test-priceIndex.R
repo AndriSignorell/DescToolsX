@@ -258,7 +258,7 @@ test_that("a break in the panel gives NA with a warning", {
   expect_warning(
     res <- chainedIndex(c(1, 2, 3, 4), c("a", "b", "a", "b"),
                         c(1, 2, 3, 4), estimator = "jevons"),
-    "no matched items")
+    "no matched items between periods 1 and 2, 2 and 3, 3 and 4, link is NA")
   expect_equal(res$n, c(NA, 0L, 0L, 0L))
   expect_true(all(is.na(res$index[-1])))
 

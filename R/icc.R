@@ -228,22 +228,18 @@ icc <- function(x,
   ns <- nrow(ratings)
   nr <- ncol(ratings)
   
-  df_long <- data.frame(
-    value = as.vector(ratings),
-    subject = factor(rep(seq_len(ns), times = nr)),
-    rater   = factor(rep(seq_len(nr), each = ns))
-  )
-  
-  aov_tab <- summary(aov(value ~ subject + rater, data=df_long))[[1]]
-  
-  MSB <- aov_tab["subject","Mean Sq"]
-  MSJ <- aov_tab["rater","Mean Sq"]
-  MSE <- aov_tab["Residuals","Mean Sq"]
-  
-  MSW <- (aov_tab["rater","Sum Sq"] +
-            aov_tab["Residuals","Sum Sq"]) /
-    (aov_tab["rater","Df"] +
-       aov_tab["Residuals","Df"])
+  # Mean squares of the complete two-way layout in closed form. They are
+  # those of aov(), which is much slower in the bootstrap and warns of an
+  # "essentially perfect fit", if a resample leaves no residual variation.
+  rowM  <- rowMeans(ratings)
+  colM  <- colMeans(ratings)
+  resid <- ratings - outer(rowM, colM, "+") + mean(ratings)
+  SSE   <- sum(resid^2)
+
+  MSB <- nr * var(rowM)
+  MSJ <- ns * var(colM)
+  MSE <- SSE / ((ns - 1) * (nr - 1))
+  MSW <- ((nr - 1) * MSJ + SSE) / (ns * (nr - 1))
   
   icc1  <- (MSB - MSW) / (MSB + (nr - 1) * MSW)
   icc2  <- (MSB - MSE) /

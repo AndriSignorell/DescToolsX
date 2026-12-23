@@ -234,3 +234,26 @@ test_that("icc validates its input", {
     expect_error(icc(.sf, conf.level = cl), "conf.level")
   expect_error(icc(.sf, conf.level = 0.9, method = "boot", R = 0), "'R'")
 })
+
+test_that("the mean squares are those of aov()", {
+  set.seed(5)
+  for (r in 1:20) {
+    ns <- sample(2:12, 1)
+    nr <- sample(2:6, 1)
+    x  <- matrix(rnorm(ns * nr, 100, 5), ns, nr) + rnorm(ns, 0, 5)
+    d  <- data.frame(y = c(x), s = factor(row(x)), r = factor(col(x)))
+    a2 <- anova(lm(y ~ s + r, d))[["Mean Sq"]]
+    a1 <- anova(lm(y ~ s, d))[["Mean Sq"]]
+    m  <- .iccEstimateAnova(x, "two-way", "agreement", "single")
+    expect_equal(c(m$MSB, m$MSJ, m$MSE, m$MSW), c(a2, a1[2]))
+  }
+})
+
+test_that("a resample without residual variation gives no warning", {
+  # two subjects with parallel ratings: the fit of aov() was perfect
+  x <- rbind(1:4, 3:6)
+  expect_no_warning(res <- icc(x, definition = "consistency"))
+  expect_equal(res, 1)
+  set.seed(1)
+  expect_no_warning(icc(.sf, conf.level = 0.95, method = "boot", R = 500))
+})
